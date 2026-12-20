@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vượt ải Triết học</title>
-<meta name="claude:search" content="Trang ôn trắc nghiệm Triết học Mác – Lênin: dán hoặc tải file câu hỏi, chia theo các chặng của lộ trình ôn, làm bài với hai chế độ xem đáp án từng câu hoặc làm hết mới chấm điểm. Giao diện trò chơi đêm có phi thuyền UFO, thẻ màu kem và nút vàng. Giống một app luyện đề, quiz game hay ngân hàng câu hỏi trắc nghiệm.">
+<meta name="claude:search" content="Trang ôn trắc nghiệm Triết học Mác – Lênin: dán hoặc tải file câu hỏi, chia theo các chặng của lộ trình ôn, làm bài với hai chế độ xem đáp án từng câu hoặc làm hết mới chấm điểm. Giao diện trò chơi đêm có phi thuyền UFO, thẻ màu kem và nút vàng. Mỗi người nhập tên để có câu sai, câu phân vân và điểm riêng. Giống một app luyện đề, quiz game hay ngân hàng câu hỏi trắc nghiệm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -184,6 +184,16 @@ details.help li{font-size:14px;font-weight:600;margin:4px 0 0 18px}
 #pal button.f:after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#ff7a00}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#6b5b4a;margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.who{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;padding:.55em 1.1em;font-weight:800;font-size:15px;background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.3);min-height:44px}
+.who b{color:var(--yel)}
+.who:hover{background:rgba(255,255,255,.24)}
+.plist{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.prow{display:flex;align-items:center;gap:8px}
+.prow .pick{flex:1;text-align:left;border-radius:14px;padding:10px 14px;background:#fff;border:2px solid #e6d5b8;min-height:48px}
+.prow .pick:hover{border-color:#f4a300}
+.prow .pick b{display:block;font-size:16px;color:var(--ink)}
+.prow .pick span{font-size:13px;font-weight:600;color:#6b5b4a}
+.prow .del{border-radius:999px;padding:0 14px;min-height:44px;background:#fde3e4;color:#a4161a;font-weight:800;font-size:13.5px}
 #toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85}
@@ -204,6 +214,7 @@ details.help li{font-size:14px;font-weight:600;margin:4px 0 0 18px}
   </header>
   <main>
     <div class="stats" id="stats"></div>
+    <div class="acts" style="margin-bottom:-10px"><button class="who" type="button" id="bWho"></button></div>
     <div class="acts">
       <button class="bigbtn" id="bResume" type="button"></button>
       <button class="bigbtn" id="bImport" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Nhập câu hỏi</button>
@@ -340,6 +351,20 @@ A. Phương án thứ nhất   B. Phương án thứ hai
   </div>
 </div>
 
+<!-- who -->
+<div class="modal" id="mWho" role="dialog" aria-modal="true" aria-labelledby="mwT">
+  <div class="panel" style="width:min(520px,100%)">
+    <h2 id="mwT">Ai đang ôn bài?</h2>
+    <p class="sub">Nhập tên của bạn. Mỗi tên có bảng câu sai, câu phân vân và điểm riêng, người khác dùng chung máy cũng không bị lẫn. Tên chỉ lưu trên máy này.</p>
+    <form id="whoForm" class="fields" style="grid-template-columns:1fr auto;align-items:end">
+      <label class="fld">Họ và tên<input id="whoName" autocomplete="name" maxlength="40" placeholder="Ví dụ: Nguyễn Văn A"></label>
+      <button class="pbtn pgo" type="submit">Vào ôn</button>
+    </form>
+    <div id="whoList"></div>
+    <div class="row hide" id="whoClose"><button class="pbtn psoft" type="button" data-close>Đóng</button></div>
+  </div>
+</div>
+
 <!-- ask -->
 <div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="maT">
   <div class="panel" style="width:min(460px,100%)">
@@ -384,25 +409,45 @@ const now = () => Date.now();
 
 /* ================= STATE ================= */
 const KEY = 'triet300.v1';
-let S = {bank:{}, prog:{}, flag:{}, best:{}, pref:{mode:1, shufQ:false, shufO:false}, ct:{}, pt:0, cur:null};
-function loadLocal(){ try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.bank) S = Object.assign(S, j); } catch(e){} }
+let S = {bank:{}, prog:{}, flag:{}, best:{}, pref:{mode:1, shufQ:false, shufO:false}, ct:{}, pt:0, cur:null, users:{}, me:null};
+function loadLocal(){ try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.bank) S = Object.assign(S, j); } catch(e){}
+  S.users = S.users || {};
+  if (!S.me) { // progress saved before names existed goes to the first name entered
+    if (Object.keys(S.prog||{}).length || Object.keys(S.flag||{}).length) S.legacy = {prog:S.prog, flag:S.flag, best:S.best||{}, cur:S.cur, pt:S.pt||0};
+    S.prog = {}; S.flag = {}; S.best = {}; S.cur = null; S.pt = 0;
+  }
+}
 let saveT = 0;
-function saveLocal(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 250); }
+function saveLocal(){ stash(); clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 250); }
+/* ---- người dùng: mỗi tên một bảng tiến độ ---- */
+const cleanName = n => String(n || '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 40);
+const ukey = n => cleanName(n).toLowerCase();
+const hash = t => { let h = 2166136261; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+const pslug = n => 'p-' + (ukey(n).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'ban') + '-' + hash(ukey(n));
+function stash(){ if (S.me) S.users[ukey(S.me)] = {name:S.me, prog:S.prog, flag:S.flag, best:S.best, cur:S.cur, pt:S.pt || 0}; }
+function activate(name){
+  name = cleanName(name); if (!name) return;
+  stash(); const k = ukey(name); let u = S.users[k];
+  if (!u) { u = {name, prog:{}, flag:{}, best:{}, cur:null, pt:0}; if (S.legacy) { Object.assign(u, S.legacy, {name}); delete S.legacy; } S.users[k] = u; }
+  S.me = u.name; S.prog = u.prog || {}; S.flag = u.flag || {}; S.best = u.best || {}; S.cur = u.cur || null; S.pt = u.pt || 0;
+  saveLocal(); if (ready) { localNewer(); flush(); }
+}
 const cleanQ = q => { const o = {n:+q.n, q:String(q.q||''), o:q.o.map(String), a:(Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length ? q.a : null)}; if (q.chk) o.chk = 1; return o; };
 const SEED_T = Date.UTC(2026, 11, 20, 9);
 function seedBank(force){ let qs = []; try { qs = JSON.parse($('seed').textContent); } catch(e){ return 0; } const ns = []; qs.forEach(q => { if (force || !S.bank[q.n]) { S.bank[q.n] = cleanQ(q); ns.push(q.n); } }); new Set(ns.map(chunkOf)).forEach(k => { S.ct[k] = force ? now() : Math.max(S.ct[k] || 0, SEED_T); dirty('b'+k); }); S.seedV = 1; saveLocal(); return ns.length; }
 const chunkOf = n => Math.max(0, Math.floor((n - 1) / 50));
 const bankNs = () => Object.keys(S.bank).map(Number).sort((a,b)=>a-b);
 function touchChunks(ns){ const t = now(); new Set(ns.map(chunkOf)).forEach(k => { S.ct[k] = t; dirty('b'+k); }); saveLocal(); }
-function record(n, right){ const p = S.prog[n] || {r:0,w:0}; S.prog[n] = {r:p.r + (right?1:0), w:p.w + (right?0:1), l:right?1:0, t:now()}; S.pt = now(); dirty('prog'); saveLocal(); }
-function setFlag(n, v){ S.flag[n] = {v:v?1:0, t:now()}; S.pt = now(); dirty('prog'); saveLocal(); }
+function record(n, right){ const p = S.prog[n] || {r:0,w:0}; S.prog[n] = {r:p.r + (right?1:0), w:p.w + (right?0:1), l:right?1:0, t:now()}; S.pt = now(); dirty(PROG()); saveLocal(); }
+function setFlag(n, v){ S.flag[n] = {v:v?1:0, t:now()}; S.pt = now(); dirty(PROG()); saveLocal(); }
+const PROG = () => S.me ? pslug(S.me) : 'prog';
 const flagged = n => !!(S.flag[n] && S.flag[n].v);
 
 /* ================= SYNC (db, per-viewer private) ================= */
 let COL = null, ready = false, remoteT = {}, dirtySet = new Set(), flushT = 0, writing = false, syncState = 'local';
 function dirty(id){ dirtySet.add(id); if (ready) { clearTimeout(flushT); flushT = setTimeout(flush, 1500); } }
 function docBody(id){
-  if (id === 'prog') return {t:S.pt || now(), prog:S.prog, flag:S.flag, best:S.best};
+  if (id[0] === 'p') { stash(); const u = Object.values(S.users).find(u => pslug(u.name) === id); if (!u) return null; return {t:u.pt || now(), name:u.name, prog:u.prog, flag:u.flag, best:u.best}; }
   const k = +id.slice(1); return {t:S.ct[k] || now(), qs:bankNs().filter(n => chunkOf(n) === k).map(n => S.bank[n])};
 }
 async function flush(){
@@ -411,7 +456,7 @@ async function flush(){
   try {
     while (dirtySet.size) {
       const id = dirtySet.values().next().value; dirtySet.delete(id);
-      const body = docBody(id);
+      const body = docBody(id); if (!body) continue;
       try { await COL.doc(id).set(body); remoteT[id] = body.t; syncState = 'ok'; }
       catch(e){ if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { syncState = 'off'; COL = null; break; } dirtySet.add(id); syncState = 'retry'; setTimeout(flush, 5000); break; }
     }
@@ -428,19 +473,27 @@ function mergeSnap(snap){
         (x.qs || []).forEach(q => { if (q && q.n && Array.isArray(q.o)) S.bank[q.n] = cleanQ(q); });
         S.ct[k] = x.t; changed = true;
       }
-    } else if (d.id === 'prog') {
-      for (const [n, r] of Object.entries(x.prog || {})) if (!S.prog[n] || (r.t||0) > (S.prog[n].t||0)) { S.prog[n] = r; changed = true; }
-      for (const [n, r] of Object.entries(x.flag || {})) if (!S.flag[n] || (r.t||0) > (S.flag[n].t||0)) { S.flag[n] = r; changed = true; }
-      for (const [k, v] of Object.entries(x.best || {})) if (!(S.best[k] >= v)) { S.best[k] = v; changed = true; }
+    } else if (d.id === 'prog' || d.id.startsWith('p-')) {
+      stash();
+      let u;
+      if (d.id === 'prog') { const us = Object.values(S.users); u = us.length === 1 ? us[0] : null; if (!u && !S.me) { S.legacy = S.legacy || {prog:{}, flag:{}, best:{}, cur:null, pt:0}; u = S.legacy; } }
+      else { u = Object.values(S.users).find(v => pslug(v.name) === d.id); if (!u && x.name) { const nm = cleanName(x.name); u = S.users[ukey(nm)] = {name:nm, prog:{}, flag:{}, best:{}, cur:null, pt:0}; changed = true; } }
+      if (!u) return;
+      u.prog = u.prog || {}; u.flag = u.flag || {}; u.best = u.best || {};
+      for (const [n, r] of Object.entries(x.prog || {})) if (!u.prog[n] || (r.t||0) > (u.prog[n].t||0)) { u.prog[n] = r; changed = true; }
+      for (const [n, r] of Object.entries(x.flag || {})) if (!u.flag[n] || (r.t||0) > (u.flag[n].t||0)) { u.flag[n] = r; changed = true; }
+      for (const [k, v] of Object.entries(x.best || {})) if (!(u.best[k] >= v)) { u.best[k] = v; changed = true; }
+      u.pt = Math.max(u.pt || 0, x.t || 0);
+      if (S.me && u === S.users[ukey(S.me)]) { S.prog = u.prog; S.flag = u.flag; S.best = u.best; S.pt = u.pt; }
     }
   });
   return changed;
 }
 function localNewer(){
   Object.keys(S.ct).forEach(k => { if ((S.ct[k]||0) > (remoteT['b'+k]||0)) dirtySet.add('b'+k); });
-  const rp = remoteT.prog || 0;
-  const newer = Object.values(S.prog).some(r => (r.t||0) > rp) || Object.values(S.flag).some(r => (r.t||0) > rp);
-  if (newer) dirtySet.add('prog');
+  stash();
+  Object.values(S.users).forEach(u => { const id = pslug(u.name), rp = remoteT[id] || 0;
+    if (Object.values(u.prog || {}).some(r => (r.t||0) > rp) || Object.values(u.flag || {}).some(r => (r.t||0) > rp) || ((u.pt||0) > rp && Object.keys(u.best||{}).length)) dirtySet.add(id); });
 }
 function showSync(){
   const m = {local:'Tiến độ được lưu trong máy này.', wait:'Đang kết nối bản lưu trên tài khoản Claude của bạn…', ok:'Đã lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn còn.', retry:'Chưa lưu được lên tài khoản, trang sẽ thử lại. Dữ liệu vẫn còn trong máy này.', off:'Chỉ lưu được trong máy này. Nên bấm "Sao chép bản sao lưu" để giữ dữ liệu.', slow:'Chưa kết nối được bản lưu trên tài khoản, tạm dùng bản trong máy này.'};
@@ -697,6 +750,7 @@ function renderHome(){
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   $('stages').innerHTML = STAGES.map(st => podHTML(st, stageNs(st), st.to - st.from + 1, 'st')).join('');
   $('reviews').innerHTML = REVIEWS.map(r => podHTML(r, reviewNs(r.id), 0, 'rv')).join('');
+  $('bWho').innerHTML = S.me ? `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Đang ôn: <b>${esc(S.me)}</b> · Đổi người` : 'Nhập tên để bắt đầu';
   const c = S.cur;
   if (c && c.ns && c.ns.length && !c.fin) { $('bResume').classList.remove('hide'); $('bResume').textContent = `Làm tiếp: ${c.title} · câu ${c.i + 1}/${c.ns.length}`; }
   else $('bResume').classList.add('hide');
@@ -707,7 +761,7 @@ function renderHome(){
 const open = id => { $(id).classList.add('on'); const f = $(id).querySelector('.panel'); if (f) f.scrollTop = 0; };
 const close = id => $(id).classList.remove('on');
 document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m && m.id !== 'mRes') close(m.id); if (e.target.closest('[data-close]')) close(m.id); });
+  m.addEventListener('click', e => { if (e.target === m && m.id !== 'mRes' && m.id !== 'mWho') close(m.id); if (e.target.closest('[data-close]')) close(m.id); });
 });
 let askCb = null;
 function ask(title, text, yes, cb){ $('maT').textContent = title; $('maS').textContent = text; $('maYes').textContent = yes || 'Đồng ý'; askCb = cb; open('mAsk'); }
@@ -721,6 +775,7 @@ let pending = null;
 function pickMode(m){ S.pref.mode = m; document.querySelectorAll('.mcard').forEach(c => c.classList.toggle('on', +c.dataset.m === m)); }
 document.querySelectorAll('.mcard').forEach(c => c.onclick = () => pickMode(+c.dataset.m));
 function openMode(id){
+  if (!S.me) { openWho(); return; }
   const st = STAGES.find(s => s.id === id), rv = REVIEWS.find(r => r.id === id);
   const o = st || rv; let ns = st ? stageNs(st) : reviewNs(id);
   if (!bankNs().length) { openImport(); return; }
@@ -771,7 +826,7 @@ function drawQ(){
   const n = Q.ns[Q.i], q = S.bank[n];
   if (!q) { Q.ns.splice(Q.i, 1); if (!Q.ns.length) return quit(true); Q.i = Math.min(Q.i, Q.ns.length - 1); return drawQ(); }
   const p = Q.perm[n] || [...q.o.keys()];
-  $('qtitle').innerHTML = `${esc(Q.title)}<span>${Q.mode === 1 ? 'Xem đáp án từng câu' : 'Làm hết mới chấm'}</span>`;
+  $('qtitle').innerHTML = `${esc(Q.title)}<span>${S.me ? esc(S.me) + ' · ' : ''}${Q.mode === 1 ? 'Xem đáp án từng câu' : 'Làm hết mới chấm'}</span>`;
   $('qnum').textContent = 'Câu ' + n; $('qpos').textContent = `${Q.i + 1}/${Q.ns.length}`;
   $('qnokey').classList.toggle('hide', q.a != null);
   $('qchk').classList.toggle('hide', !q.chk);
@@ -853,10 +908,10 @@ function results(){
   const scored = Q.ns.filter(n => S.bank[n] && S.bank[n].a != null && (Q.mode === 2 || Q.lock[n]));
   const right = scored.filter(n => Q.pick[n] === S.bank[n].a), wrong = scored.filter(n => Q.pick[n] !== undefined && Q.pick[n] !== S.bank[n].a), blank = scored.filter(n => Q.pick[n] === undefined);
   const sc = scored.length ? right.length / scored.length * 10 : 0;
-  if (scored.length && (STAGES.some(s => s.id === Q.id) || Q.id === 'de')) { if (!(S.best[Q.id] >= sc)) S.best[Q.id] = sc; S.pt = now(); dirty('prog'); }
+  if (scored.length && (STAGES.some(s => s.id === Q.id) || Q.id === 'de')) { if (!(S.best[Q.id] >= sc)) S.best[Q.id] = sc; S.pt = now(); dirty(PROG()); }
   S.cur = null; saveLocal();
   const sec = Math.floor((Q.el || 0) / 1000);
-  $('mrT').textContent = `Hoàn thành ${Q.title}`;
+  $('mrT').textContent = `${S.me ? S.me + ' hoàn thành ' : 'Hoàn thành '}${Q.title}`;
   $('rScore').textContent = fmt10(sc);
   $('rMeta').innerHTML = [`Đúng ${right.length}/${scored.length}`, `Sai ${wrong.length}`, blank.length ? `Bỏ trống ${blank.length}` : '', `Thời gian ${pad(Math.floor(sec/60))}:${pad(sec%60)}`, scored.length < Q.ns.length && Q.mode === 2 ? `${Q.ns.length - scored.length} câu chưa có đáp án` : ''].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
   $('rCheer').textContent = !scored.length ? 'Các câu này chưa có đáp án để chấm.' : sc >= 9 ? 'Xuất sắc, phi thuyền cất cánh rồi!' : sc >= 7 ? 'Tốt lắm, làm lại câu sai một lượt nữa là chắc.' : sc >= 5 ? 'Qua ải rồi, giờ làm lại các câu sai để chắc điểm.' : 'Chưa sao, làm lại câu sai ngay bây giờ sẽ nhớ lâu hơn.';
@@ -999,16 +1054,41 @@ function restoreJSON(txt){
   for (const [n, r] of Object.entries(j.prog || {})) if (!S.prog[n] || (r.t||0) > (S.prog[n].t||0)) S.prog[n] = r;
   for (const [n, r] of Object.entries(j.flag || {})) if (!S.flag[n] || (r.t||0) > (S.flag[n].t||0)) S.flag[n] = r;
   for (const [k, v] of Object.entries(j.best || {})) if (!(S.best[k] >= v)) S.best[k] = v;
-  S.pt = now(); dirty('prog'); touchChunks(ns);
+  S.pt = now(); dirty(PROG()); touchChunks(ns);
   close('mImport'); $('src').value = ''; renderHome(); toast(`Đã khôi phục ${ns.length} câu và tiến độ.`);
 }
-$('bResetProg').onclick = () => ask('Xoá tiến độ làm bài?', 'Điểm, câu sai và câu phân vân sẽ được đặt lại. Câu hỏi vẫn giữ nguyên.', 'Xoá tiến độ', () => {
+$('bResetProg').onclick = () => ask('Xoá tiến độ làm bài?', `Điểm, câu sai và câu phân vân của ${S.me || 'bạn'} sẽ được đặt lại. Người khác và câu hỏi vẫn giữ nguyên.`, 'Xoá tiến độ', () => {
   const t = now(); Object.keys(S.prog).forEach(n => S.prog[n] = {r:0, w:0, l:null, t}); Object.keys(S.flag).forEach(n => S.flag[n] = {v:0, t});
   // keep tombstones so other devices also reset; drop them from counts
-  Object.keys(S.prog).forEach(n => { S.prog[n].l = undefined; }); S.best = {}; S.pt = t; S.cur = null; dirty('prog'); saveLocal(); renderHome(); drawBank(); toast('Đã xoá tiến độ.');
+  Object.keys(S.prog).forEach(n => { S.prog[n].l = undefined; }); S.best = {}; S.pt = t; S.cur = null; dirty(PROG()); saveLocal(); renderHome(); drawBank(); toast('Đã xoá tiến độ.');
 });
 $('bResetAll').onclick = () => ask('Xoá toàn bộ câu hỏi?', 'Tất cả câu hỏi và tiến độ sẽ bị xoá. Nên sao chép bản sao lưu trước.', 'Xoá hết', () => {
   const ns = bankNs(); S.bank = {}; touchChunks(ns); S.cur = null; saveLocal(); renderHome(); drawBank(); toast('Đã xoá toàn bộ câu hỏi.');
+});
+
+/* ================= NGƯỜI DÙNG ================= */
+function openWho(){
+  stash();
+  const us = Object.values(S.users).sort((a, b) => (b.pt || 0) - (a.pt || 0));
+  $('whoList').innerHTML = us.length ? `<h3>Đã ôn trên máy này</h3><div class="plist">${us.map(u => { const done = Object.values(u.prog || {}).filter(r => (r.r + r.w) > 0).length, wrong = Object.values(u.prog || {}).filter(r => r.l === 0).length;
+    return `<div class="prow"><button class="pick" type="button" data-k="${esc(ukey(u.name))}"><b>${esc(u.name)}${S.me && ukey(S.me) === ukey(u.name) ? ' (đang dùng)' : ''}</b><span>Đã làm ${done} câu · ${wrong} câu sai</span></button><button class="del" type="button" data-del="${esc(ukey(u.name))}">Xoá</button></div>`; }).join('')}</div>` : '';
+  $('whoClose').classList.toggle('hide', !S.me);
+  $('whoName').value = ''; open('mWho');
+}
+$('bWho').onclick = openWho;
+$('whoForm').addEventListener('submit', e => {
+  e.preventDefault(); const nm = cleanName($('whoName').value);
+  if (nm.length < 2) { toast('Hãy nhập tên của bạn.'); $('whoName').focus(); return; }
+  activate(nm); close('mWho'); renderHome(); toast(`Chào ${nm}, chúc bạn ôn tốt!`);
+});
+$('whoList').addEventListener('click', e => {
+  const p = e.target.closest('[data-k]'), d = e.target.closest('[data-del]');
+  if (p) { const u = S.users[p.dataset.k]; if (u) { activate(u.name); close('mWho'); renderHome(); toast(`Đang ôn: ${u.name}`); } }
+  if (d) { const u = S.users[d.dataset.del]; if (!u) return; close('mWho');
+    ask(`Xoá ${u.name}?`, 'Tiến độ, câu sai và câu phân vân của tên này trên máy này sẽ bị xoá.', 'Xoá', () => {
+      const wasMe = S.me && ukey(S.me) === ukey(u.name); delete S.users[ukey(u.name)]; dirtySet.delete(pslug(u.name)); if (COL) COL.doc(pslug(u.name)).delete().catch(() => {});
+      if (wasMe) { S.me = null; S.prog = {}; S.flag = {}; S.best = {}; S.cur = null; S.pt = 0; }
+      saveLocal(); renderHome(); openWho(); }); }
 });
 
 /* ================= HOME CLICKS ================= */
@@ -1058,7 +1138,7 @@ const hot = window.claude && window.claude.hot;
 function hotSave(){ try { hot && hot.snapshot && hot.snapshot(() => ({Q: Q && !Q.fin ? Q : null, draft: $('src').value.slice(0, 400000)})); } catch(e){} }
 function start(d){
   d = d || {};
-  loadLocal(); if (!S.seedV) seedBank(false); drawSky(); renderHome();
+  loadLocal(); if (!S.seedV) seedBank(false); drawSky(); if (S.me) activate(S.me); renderHome(); if (!S.me || (Object.keys(S.users).length > 1 && !(d && d.Q))) openWho();
   if (d.draft) $('src').value = d.draft;
   if (d.Q && d.Q.ns) { Q = d.Q; showQuiz(); }
   initSync();
