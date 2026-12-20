@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vượt ải Triết học</title>
+<meta name="claude:search" content="Trang ôn trắc nghiệm Triết học Mác – Lênin: dán hoặc tải file câu hỏi, chia theo các chặng của lộ trình ôn, làm bài với hai chế độ xem đáp án từng câu hoặc làm hết mới chấm điểm. Giao diện trò chơi đêm có phi thuyền UFO, thẻ màu kem và nút vàng. Giống một app luyện đề, quiz game hay ngân hàng câu hỏi trắc nghiệm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a4a;--cream:#fdf6e6;--sand:#f1e6c8;--night:#120f33;--panel:#1f1b4d;--panel2:#2b2668;--txt:#f3efff;--mut:#b9b2e6;--yel:#ffd23c;--ok:#2a9d55;--bad:#e63946;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='1.2' opacity='.6'/%3E%3Ccircle cx='130' cy='60' r='.9' opacity='.45'/%3E%3Ccircle cx='200' cy='20' r='1.4' opacity='.7'/%3E%3Ccircle cx='70' cy='140' r='1' opacity='.5'/%3E%3Ccircle cx='180' cy='170' r='1.2' opacity='.55'/%3E%3Ccircle cx='40' cy='210' r='.8' opacity='.4'/%3E%3Ccircle cx='110' cy='220' r='1.3' opacity='.6'/%3E%3Ccircle cx='230' cy='110' r='.9' opacity='.45'/%3E%3C/g%3E%3C/svg%3E");
+  color:var(--txt);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+svg.i{width:1.15em;height:1.15em;flex:none}
+.baloo{font-family:"Baloo 2","Trebuchet MS",sans-serif}
+.hide{display:none!important}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:min(50vh,430px);min-height:300px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sign{position:absolute;left:50%;top:calc(22px + var(--sat));transform:translateX(-50%);text-align:center;padding:10px 22px 12px;border-radius:16px;white-space:nowrap;
+  background:#7a4a26;border:4px solid #3d220f;box-shadow:0 7px 0 #3d220f,0 16px 24px rgba(0,0,0,.35);color:#ffe9b0;z-index:2}
+#sign:before,#sign:after{content:"";position:absolute;top:-26px;width:5px;height:26px;background:#3d220f}
+#sign:before{left:20%}#sign:after{right:20%}
+#sign h1{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(26px,7.4vw,46px);line-height:1;text-shadow:0 3px 0 #3d220f}
+#sign p{font-weight:700;font-size:clamp(12px,3.3vw,15px);opacity:.92;margin-top:4px}
+.bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.float{animation:flt 3s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-14px) rotate(-6deg)}}
+.tw{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+
+/* ===== HOME ===== */
+main{max-width:1180px;margin:0 auto;padding:18px 16px calc(40px + var(--sab))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:-34px;position:relative;z-index:3}
+.stat{background:var(--cream);color:var(--ink);border-radius:16px;padding:10px 12px 9px;box-shadow:0 6px 0 #c9b88f,0 12px 22px rgba(0,0,0,.35)}
+.stat b{display:block;font-family:"Baloo 2","Trebuchet MS",sans-serif;font-size:clamp(24px,6vw,34px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-weight:700;font-size:13px;color:#6e5e40;margin-top:3px}
+.acts{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:26px 0 6px}
+.bigbtn{display:inline-flex;align-items:center;gap:.5em;border-radius:999px;font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;
+  font-size:clamp(20px,5vw,26px);padding:.45em 1.35em .38em;background:var(--yel);color:#4a2c00;box-shadow:0 6px 0 #b88a00,0 12px 20px rgba(0,0,0,.3);transition:transform .15s;min-height:48px}
+.bigbtn:hover{transform:translateY(-3px)}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b88a00}
+.bigbtn:disabled{opacity:.45;cursor:default;transform:none}
+.roundbtn{width:56px;height:56px;border-radius:50%;background:#fff;color:#3d220f;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 0 #c9b88f,0 12px 20px rgba(0,0,0,.25);transition:transform .15s}
+.roundbtn:hover{transform:translateY(-3px) rotate(30deg)}
+.softbtn{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.7em 1.2em;font-weight:800;font-size:15px;background:var(--panel2);color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.35);min-height:44px}
+h2.sec{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(24px,6vw,32px);line-height:1.05;color:#fff;margin:28px 2px 4px}
+.secsub{color:var(--mut);font-weight:600;font-size:14px;margin:0 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pod{position:relative;display:flex;flex-direction:column;gap:7px;text-align:left;background:var(--panel);border:3px solid transparent;border-radius:18px;padding:16px 16px 14px;
+  box-shadow:inset 0 7px 0 var(--c);transition:transform .2s,background .2s,border-color .2s}
+.pod:hover{background:var(--panel2);transform:translateY(-3px)}
+.pod.today{border-color:var(--yel)}
+.pod .top{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.pod .nm{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:25px;line-height:1.05;color:#fff}
+.pod .rg{font-weight:800;color:color-mix(in srgb,var(--c) 40%,#fff);font-size:16px}
+.pod .badge{margin-left:auto;background:var(--yel);color:#3a2400;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.pod .when{display:flex;align-items:center;gap:6px;color:var(--mut);font-weight:700;font-size:13.5px}
+.pod .meta{color:var(--mut);font-weight:600;font-size:13.5px}
+.pod .meta b{color:#fff}
+.track{display:flex;height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.track i{display:block;height:100%}
+.track .g{background:#3ddc97}.track .r{background:#ff6b6b}
+.pod.empty{border-style:dashed;border-color:rgba(255,255,255,.22)}
+.note{color:var(--mut);font-weight:600;font-size:13.5px;text-align:center;margin-top:26px}
+.note b{color:#fff}
+
+/* ===== QUIZ ===== */
+#quiz{position:fixed;inset:0;display:none;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding:calc(12px + var(--sat)) 14px calc(12px + var(--sab));background:inherit;z-index:20;max-width:900px;margin:0 auto}
+body.inquiz{overflow:hidden}
+body.inquiz #quiz{display:grid}
+body.inquiz #home{visibility:hidden}
+#qtop{display:flex;align-items:center;gap:10px}
+.xbtn{display:inline-flex;align-items:center;gap:.4em;border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:.45em .9em;font-weight:800;font-size:14px;min-height:44px}
+.xbtn:hover{background:var(--bad);border-color:var(--bad)}
+#qtitle{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(19px,4.6vw,26px);line-height:1.05;color:#fff;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#qtitle span{display:block;font-family:"Be Vietnam Pro";font-weight:700;font-size:12.5px;color:var(--mut);margin-top:2px}
+#clock{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;color:#fff}
+#qbar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+#qbar i{display:block;height:100%;width:0;background:var(--yel);border-radius:inherit;transition:width .3s}
+#qcard{background:var(--cream);color:var(--ink);border-radius:22px;padding:18px 16px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto;box-shadow:0 16px 34px rgba(0,0,0,.4);-webkit-overflow-scrolling:touch}
+#qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#qnum{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:22px;line-height:1;background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px 4px}
+.chip{border-radius:999px;padding:4px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}
+.chip.warn{background:#ffe3b0;color:#7a3a12}
+#bFlag{margin-left:auto;display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.45em .95em;font-weight:800;font-size:14px;background:var(--sand);color:#7a4a26;min-height:40px}
+#bFlag.on{background:#ff9a3c;color:#fff}
+#qtext{font-weight:800;font-size:clamp(18px,4.4vw,23px);line-height:1.42}
+#opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;border-radius:16px;padding:12px 14px;background:#fff;font-weight:600;font-size:clamp(16px,3.9vw,19px);line-height:1.42;text-align:left;box-shadow:0 4px 0 #e8dcc0;transition:transform .2s,background .2s,opacity .2s;border:3px solid transparent;color:var(--ink)}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#4a2c00;font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:19px;margin-top:-2px}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:#f4a300;background:#fff4c7}
+.opt.ok{background:var(--ok);color:#fff;box-shadow:0 4px 0 #1b6b39}.opt.ok .k{background:#fff;color:#1b6b39}
+.opt.bad{background:var(--bad);color:#fff;box-shadow:0 4px 0 #a4161a}.opt.bad .k{background:#fff;color:#a4161a}
+.opt.dim{opacity:.45}
+.nudge{animation:nudge .4s}
+@keyframes nudge{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#fb{display:none;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px;line-height:1.45}
+#fb.on{display:block;animation:fadeUp .35s}
+#fb.ok{background:#e3f6ea;color:#1b6b39}#fb.bad{background:#fde3e4;color:#a4161a}#fb.nokey{background:var(--sand);color:#7a3a12}
+#fb button{margin-top:8px;border-radius:999px;padding:.5em 1em;font-weight:800;background:#7a4a26;color:#fff;min-height:40px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+#qctl{display:flex;gap:8px;align-items:center;justify-content:center}
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:.4em;border-radius:999px;padding:.7em 1.1em;font-weight:800;font-size:15px;background:var(--panel2);color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.35);min-height:48px;transition:transform .12s,opacity .2s}
+.cb:hover:not(:disabled){transform:translateY(-2px)}
+.cb:disabled{opacity:.3;cursor:default}
+.cb.go{background:var(--yel);color:#3a2400;flex:1;max-width:320px;font-family:"Baloo 2","Trebuchet MS",sans-serif;font-size:20px;padding:.45em 1.2em .35em}
+.cb.sq{width:52px;padding:0}
+.cb.sub{background:var(--ok)}
+.cb kbd{font:inherit;font-size:.75em;opacity:.55}
+
+/* ===== MODALS ===== */
+.modal{position:fixed;inset:0;background:rgba(10,6,30,.72);display:none;place-items:center;z-index:60;padding:calc(12px + var(--sat)) 12px calc(12px + var(--sab));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal.on{display:grid;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}}
+.panel{width:min(760px,100%);max-height:100%;overflow:auto;background:var(--cream);color:var(--ink);border-radius:22px;padding:22px 18px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.2,1.4,.4,1);-webkit-overflow-scrolling:touch}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.panel h2{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(26px,6.4vw,36px);line-height:1.05;color:#1b2a4a}
+.panel h3{font-size:16px;font-weight:800;margin:18px 0 8px;color:#1b2a4a}
+.panel .sub{color:#6b5b4a;font-size:14.5px;font-weight:600;margin-top:4px}
+.panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;justify-content:flex-end}
+.pbtn{font-weight:800;border-radius:999px;padding:12px 20px;font-size:15.5px;min-height:46px}
+.pgo{background:var(--yel);color:#4a2c00;box-shadow:0 4px 0 #b88a00}
+.pgo:disabled{opacity:.45;cursor:default}
+.psoft{background:var(--sand);color:#7a3a12}
+.pdang{background:#fde3e4;color:#a4161a}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.mcard{text-align:left;border-radius:18px;padding:14px;background:#fff;border:3px solid #eadcbc;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .15s}
+.mcard:hover{transform:translateY(-2px)}
+.mcard b{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-size:21px;line-height:1.1;color:#1b2a4a}
+.mcard span{font-size:14px;font-weight:600;color:#6b5b4a;line-height:1.4}
+.mcard .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#fff}
+.mcard.on{border-color:#f4a300;background:#fff7d6}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-top:12px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:#e2562a;flex:none}
+.chk small{display:block;font-weight:600;color:#6b5b4a;font-size:13px}
+.fld{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:14px;color:#6b5b4a}
+.fld input,.fld select{border:2px solid #e6d5b8;border-radius:12px;padding:10px 12px;font:600 16px/1.3 "Be Vietnam Pro",sans-serif;background:#fff;color:var(--ink);min-height:46px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+textarea{width:100%;min-height:210px;border:2px solid #e6d5b8;border-radius:14px;padding:12px;font:500 16px/1.5 "Be Vietnam Pro",sans-serif;background:#fff;color:var(--ink);resize:vertical}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:16px}
+details.help{margin-top:12px;background:var(--sand);border-radius:14px;padding:10px 14px}
+details.help summary{font-weight:800;cursor:pointer;color:#7a3a12}
+details.help pre{white-space:pre-wrap;font:600 14px/1.5 "Be Vietnam Pro",sans-serif;margin-top:8px;color:#3d2a12}
+details.help li{font-size:14px;font-weight:600;margin:4px 0 0 18px}
+#pv{margin-top:14px}
+.sumbox{background:#fff;border-radius:16px;padding:14px;border:2px solid #e6d5b8}
+.sumbox .big{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:28px;line-height:1.05}
+.sumbox ul{margin:8px 0 0 18px;font-weight:600;font-size:14.5px}
+.qrow{border-top:1px solid #eadcbc;padding:10px 0;display:flex;flex-direction:column;gap:6px}
+.qrow p{font-weight:700;font-size:15px}
+.qrow .ol{font-size:14px;font-weight:600;color:#4a3d2a}
+.qrow .ol div.c{color:#1b6b39;font-weight:800}
+.qrow .ol div.y{color:#a4161a;font-weight:800;text-decoration:line-through}
+.letters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.letters button{width:42px;height:42px;border-radius:50%;background:var(--sand);font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:18px;color:#7a3a12}
+.letters button.on{background:var(--ok);color:#fff}
+.letters .del{width:auto;border-radius:999px;padding:0 14px;font-family:"Be Vietnam Pro";font-size:13.5px;background:#fde3e4;color:#a4161a}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tabs button{border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;background:var(--sand);color:#7a3a12;min-height:40px}
+.tabs button.on{background:#1b2a4a;color:#fff}
+.score{display:flex;align-items:baseline;justify-content:center;gap:6px;margin-top:10px}
+.score b{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(64px,18vw,96px);line-height:.9;color:#b8321a}
+.score span{font-family:"Baloo 2","Trebuchet MS",sans-serif;font-weight:800;font-size:28px;color:#6e5e40}
+.meta2{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta2 span{background:var(--sand);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.cheer{text-align:center;font-weight:700;color:#6e5e40;margin-top:10px}
+#pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px;margin-top:14px}
+#pal button{position:relative;height:46px;border-radius:12px;background:#fff;border:2px solid #e6d5b8;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#pal button.a{background:#fff1b8;border-color:#f4a300}
+#pal button.g{background:var(--ok);border-color:var(--ok);color:#fff}
+#pal button.r{background:var(--bad);border-color:var(--bad);color:#fff}
+#pal button.cur{outline:3px solid #1b2a4a;outline-offset:1px}
+#pal button.f:after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#ff7a00}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#6b5b4a;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+#toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85}
+@media(max-width:560px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mcards{grid-template-columns:1fr}
+  .cb .lbl{display:none}
+}
+@media(min-width:720px){#qcard{padding:24px 26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="home">
+  <header class="hero">
+    <svg id="sky" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div id="sign"><h1>VƯỢT ẢI TRIẾT HỌC</h1><p>300 câu trắc nghiệm · Thi ngày 30/12</p></div>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <div class="acts">
+      <button class="bigbtn" id="bResume" type="button"></button>
+      <button class="bigbtn" id="bImport" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Nhập câu hỏi</button>
+      <button class="roundbtn" id="bBank" type="button" title="Ngân hàng câu hỏi và sao lưu" aria-label="Ngân hàng câu hỏi và sao lưu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg></button>
+    </div>
+    <h2 class="sec">Lộ trình 6 chặng</h2>
+    <p class="secsub">Đã có sẵn 300 câu và đáp án. Chia đúng theo lịch ôn, xong phần trắc nghiệm trước ngày 22/12.</p>
+    <div class="grid" id="stages"></div>
+    <h2 class="sec">Ôn lại và thi thử</h2>
+    <p class="secsub">Câu sai, câu đánh dấu phân vân và câu dễ nhầm được gom tự động khi bạn làm bài.</p>
+    <div class="grid" id="reviews"></div>
+    <p class="note" id="syncNote">Tiến độ được lưu trong máy này.</p>
+  </main>
+</div>
+
+<section id="quiz" aria-live="polite">
+  <div id="qtop">
+    <button class="xbtn" id="bQuit" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>Thoát</button>
+    <div id="qtitle"></div>
+    <div id="clock">00:00</div>
+  </div>
+  <div id="qbar"><i></i></div>
+  <div id="qcard">
+    <div id="qhead"><span id="qnum"></span><span id="qpos" class="chip" style="background:var(--sand);color:#7a3a12"></span><span id="qnokey" class="chip warn hide">Chưa có đáp án</span><span id="qchk" class="chip warn hide">Nên đối chiếu đáp án với cô</span>
+      <button id="bFlag" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Phân vân</button></div>
+    <div id="qtext"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+  </div>
+  <div id="qctl">
+    <button class="cb sq" id="bPrev" type="button" aria-label="Câu trước"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="cb" id="bPal" type="button"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Bảng câu</span></button>
+    <button class="cb go" id="bNext" type="button">Câu tiếp</button>
+    <button class="cb sub" id="bSubmit" type="button">Nộp bài</button>
+  </div>
+</section>
+
+<!-- mode chooser -->
+<div class="modal" id="mMode" role="dialog" aria-modal="true" aria-labelledby="mmT">
+  <div class="panel">
+    <h2 id="mmT"></h2>
+    <p class="sub" id="mmS"></p>
+    <div class="fields hide" id="mmRange">
+      <label class="fld">Từ câu<input type="number" id="rFrom" inputmode="numeric" min="1" value="1"></label>
+      <label class="fld">Đến câu<input type="number" id="rTo" inputmode="numeric" min="1" value="300"></label>
+    </div>
+    <div class="fields hide" id="mmCount">
+      <label class="fld">Số câu của đề<select id="deN"><option value="30">30 câu</option><option value="40" selected>40 câu</option><option value="50">50 câu</option><option value="60">60 câu</option><option value="100">100 câu</option><option value="0">Tất cả</option></select></label>
+      <label class="fld">Thời gian gợi ý<select id="deT"><option value="0">Không giới hạn</option><option value="30">30 phút</option><option value="45" selected>45 phút</option><option value="60">60 phút</option></select></label>
+    </div>
+    <div class="mcards">
+      <button class="mcard" type="button" data-m="1"><span class="ic" style="background:#2b6fd6">✓</span><b>Làm câu nào, xem đáp án câu đó</b><span>Chọn xong là biết đúng sai ngay, có đáp án đúng để học luôn.</span></button>
+      <button class="mcard" type="button" data-m="2"><span class="ic" style="background:#e63946">⏱</span><b>Làm hết mới xem đáp án</b><span>Như thi thật: làm hết rồi nộp bài mới chấm điểm và hiện đáp án.</span></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="shufQ"><span>Đảo thứ tự câu hỏi</span></label>
+    <label class="chk"><input type="checkbox" id="shufO"><span>Đảo thứ tự đáp án A, B, C, D<small>Tắt mục này nếu đề có đáp án kiểu "Cả A và B".</small></span></label>
+    <div class="row"><button class="pbtn psoft" type="button" data-close>Để sau</button><button class="pbtn pgo" type="button" id="bGo">Bắt đầu</button></div>
+  </div>
+</div>
+
+<!-- import -->
+<div class="modal" id="mImport" role="dialog" aria-modal="true" aria-labelledby="miT">
+  <div class="panel">
+    <h2 id="miT">Nhập câu hỏi</h2>
+    <p class="sub">Dán nội dung câu 1–300, hoặc chọn file Word (.docx) hay .txt. Có thể nhập từng phần, câu trùng số sẽ được thay bằng bản mới.</p>
+    <div class="row" style="justify-content:flex-start">
+      <label class="pbtn psoft filebtn">Chọn file .docx / .txt<input type="file" id="file" accept=".docx,.txt,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+      <button class="pbtn psoft" type="button" id="bClearTxt">Xoá ô nhập</button>
+    </div>
+    <h3>Nội dung câu hỏi</h3>
+    <textarea id="src" spellcheck="false" placeholder="Câu 1: Nội dung câu hỏi?&#10;A. Phương án A&#10;B. Phương án B&#10;C. Phương án C&#10;D. Phương án D&#10;Đáp án: B&#10;&#10;Câu 2: ..."></textarea>
+    <label class="chk"><input type="checkbox" id="renum"><span>Đánh số lại, bắt đầu từ câu <input type="number" id="renumFrom" inputmode="numeric" value="1" min="1" style="width:84px;border:2px solid #e6d5b8;border-radius:10px;padding:6px 8px;font:700 16px 'Be Vietnam Pro'"><small>Dùng khi file không ghi số câu hoặc bạn dán một phần giữa chừng.</small></span></label>
+    <details class="help"><summary>Các cách ghi đáp án mà trang đọc được</summary>
+      <ul>
+        <li>Dòng "Đáp án: B" ngay dưới câu hỏi.</li>
+        <li>Dấu * trước phương án đúng, ví dụ "*C. ...".</li>
+        <li>Bảng đáp án ở cuối, có tiêu đề "ĐÁP ÁN" rồi "1A 2C 3B..." hoặc "1-A, 2-C".</li>
+        <li>File Word: phương án đúng được in đậm, gạch chân, tô màu hoặc tô nền.</li>
+        <li>Các phương án có thể mỗi dòng một phương án, hoặc chung một dòng.</li>
+      </ul>
+      <pre>Câu 1: Ví dụ cách ghi
+A. Phương án thứ nhất   B. Phương án thứ hai
+*C. Phương án đúng      D. Phương án thứ tư</pre>
+    </details>
+    <div class="row"><button class="pbtn psoft" type="button" data-close>Đóng</button><button class="pbtn pgo" type="button" id="bParse">Đọc câu hỏi</button></div>
+    <div id="pv"></div>
+  </div>
+</div>
+
+<!-- bank -->
+<div class="modal" id="mBank" role="dialog" aria-modal="true" aria-labelledby="mbT">
+  <div class="panel">
+    <h2 id="mbT">Ngân hàng câu hỏi</h2>
+    <p class="sub" id="mbS"></p>
+    <div class="tabs" id="bankTabs"></div>
+    <div class="fields"><label class="fld">Tìm câu theo số hoặc chữ<input type="search" id="bankQ" placeholder="Ví dụ: 45 hoặc ý thức xã hội"></label></div>
+    <div id="bankList"></div>
+    <h3>Sao lưu và chuyển máy</h3>
+    <p class="sub" id="mbSync"></p>
+    <div class="row" style="justify-content:flex-start">
+      <button class="pbtn psoft" type="button" id="bCopy">Sao chép bản sao lưu</button>
+      <button class="pbtn psoft" type="button" id="bRestore">Khôi phục từ bản sao lưu</button>
+      <button class="pbtn psoft" type="button" id="bReseed">Nạp lại bộ 300 câu có sẵn</button>
+    </div>
+    <h3>Xoá dữ liệu</h3>
+    <div class="row" style="justify-content:flex-start">
+      <button class="pbtn pdang" type="button" id="bResetProg">Xoá tiến độ làm bài</button>
+      <button class="pbtn pdang" type="button" id="bResetAll">Xoá toàn bộ câu hỏi</button>
+    </div>
+    <div class="row"><button class="pbtn pgo" type="button" data-close>Xong</button></div>
+  </div>
+</div>
+
+<!-- palette -->
+<div class="modal" id="mPal" role="dialog" aria-modal="true" aria-labelledby="mpT">
+  <div class="panel">
+    <h2 id="mpT">Bảng câu hỏi</h2>
+    <div class="legend" id="palLeg"></div>
+    <div id="pal"></div>
+    <div class="row"><button class="pbtn psoft" type="button" data-close>Đóng</button></div>
+  </div>
+</div>
+
+<!-- results -->
+<div class="modal" id="mRes" role="dialog" aria-modal="true" aria-labelledby="mrT">
+  <div class="panel">
+    <h2 id="mrT" style="text-align:center"></h2>
+    <div class="score"><b id="rScore"></b><span>/ 10</span></div>
+    <div class="meta2" id="rMeta"></div>
+    <p class="cheer" id="rCheer"></p>
+    <div class="row" style="justify-content:center" id="rActs"></div>
+    <div class="tabs" id="rTabs"></div>
+    <div id="rList"></div>
+  </div>
+</div>
+
+<!-- ask -->
+<div class="modal" id="mAsk" role="dialog" aria-modal="true" aria-labelledby="maT">
+  <div class="panel" style="width:min(460px,100%)">
+    <h2 id="maT" style="font-size:26px"></h2>
+    <p class="sub" id="maS"></p>
+    <div class="row"><button class="pbtn psoft" type="button" id="maNo">Huỷ</button><button class="pbtn pgo" type="button" id="maYes">Đồng ý</button></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<!-- Bộ 300 câu trắc nghiệm Triết học Mác – Lênin 2026-2027 (file của bạn), đáp án do Claude xác định; chk = nên đối chiếu -->
+<script type="application/json" id="seed">[{"n":1,"q":"Điền cụm từ thích hợp để hoàn chỉnh định nghĩa vật chất của V.I.Lênin: “Vật chất là một…(1)… dùng để chỉ…(2)… được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác”?","o":["1- Phạm trù triết học, 2- Một vật thể.","1- Phạm trù triết học, 2- Thực tại khách quan.","1- Vật thể, 2- Hoạt động.","1- Phạm trù triết học, 2- Các sự vật."],"a":1},{"n":2,"q":"Yếu tố nào thể hiện rõ nhất trình độ phát triển của lực lượng sản xuất?","o":["Sự phát triển của đối tượng lao động.","Sự phát triển của giới tự nhiên.","Sự phát triển của trình độ người lao động và công cụ lao động.","Sự phát triển của phương tiện lao động."],"a":2},{"n":3,"q":"Điểm mới nổi bật trong Văn kiện Đại hội XIV của Đảng về Nhà nước pháp quyền XHCN Việt Nam là gì?","o":["Nâng cao năng lực quản trị quốc gia và kiến tạo phát triển.","Xóa bỏ nguyên tắc Đảng lãnh đạo Nhà nước.","Chuyển toàn bộ chức năng quản lý sang các tổ chức phi chính phủ.","Thực hiện phân chia tam quyền phân lập theo kiểu phương Tây."],"a":0},{"n":4,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nhận thức cảm tính có đặc điểm gì?","o":["Phản ánh được bản chất của sự vật, hiện tượng.","Là giai đoạn cao nhất của quá trình nhận thức.","Là sự phản ánh gián tiếp sự vật, hiện tượng.","Là sự phản ánh trực tiếp khách thể thông qua các giác quan."],"a":3},{"n":5,"q":"Hình thức đầu tiên của chủ nghĩa duy vật trong lịch sử triết học là hình thức nào?","o":["Chủ nghĩa duy tâm khách quan.","Chủ nghĩa duy vật chất phác thời cổ đại.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy vật siêu hình thế kỷ XVII – XVIII."],"a":1},{"n":6,"q":"Trong các kiểu nhà nước, nhà nước nào khác về bản chất so với các nhà nước trước đó?","o":["Nhà nước tư sản.","Nhà nước phong kiến.","Nhà nước xã hội chủ nghĩa.","Nhà nước chủ nô."],"a":2},{"n":7,"q":"Theo quan điểm của triết học Mác - Lênin, bản chất được hiểu là gì?","o":["Chỉ những biểu hiện của các mặt, mối liên hệ tất nhiên tương đối ổn định ở bên ngoài.","Chỉ phương thức tồn tại, biểu hiện và phát triển của sự vật, hiện tượng.","Chỉ những yếu tố không có tính ổn định và biến đổi rất nhanh của sự vật, hiện tượng.","Là phạm trù triết học dùng để chỉ tổng thể các mối liên hệ khách quan, tất nhiên, tương đối ổn định bên trong, quy định sự vận động, phát triển của đối tượng."],"a":3},{"n":8,"q":"Đâu là quan điểm của chủ nghĩa duy vật biện chứng về đấu tranh giữa các mặt đối lập?","o":["Đấu tranh giữa các mặt đối lập là tạm thời.","Đấu tranh giữa các mặt đối lập vừa tạm thời và tương đối.","Đấu tranh giữa các mặt đối lập là tuyệt đối.","Đấu tranh giữa các mặt đối lập là tương đối."],"a":2},{"n":9,"q":"Sự bùng nổ của mạng xã hội khiến một bộ phận cá nhân có xu hướng chìm đắm trong thế giới ảo, thờ ơ với cộng đồng. Nguy cơ lớn nhất của hiện tượng này là gì?","o":["Giúp cá nhân đạt được sự tự do tuyệt đối không bị ràng buộc bởi bất kỳ chuẩn mực đạo đức nào.","Làm mai một tính phong phú của \"tổng hòa các quan hệ xã hội\", khiến con người đánh mất bản chất thực sự của mình, trở nên cô lập và tha hóa trước các giá trị cộng đồng.","Làm suy giảm đáng kể các biểu hiện sinh học bẩm sinh của con người từ khi sinh ra.","Làm tăng tuyệt đối vai trò của ý chí chủ quan độc lập hoàn toàn với môi trường bên ngoài."],"a":1},{"n":10,"q":"Câu tục ngữ “Tích tiểu thành đại” thuộc về nội dung của quy luật nào?","o":["Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại.","Quy luật phủ định của phủ định.","Không thuộc về quy luật nào.","Quy luật thống nhất và đấu tranh của các mặt đối lập."],"a":0},{"n":11,"q":"Nguyên nhân trực tiếp của sự ra đời giai cấp trong xã hội là gì?","o":["Do sự phát triển của công cụ lao động.","Do sự xuất hiện chế độ tư hữu về tư liệu sản xuất.","Do sự chênh lệch giữa giàu và nghèo.","Do sự phát triển của quan hệ sản xuất."],"a":1},{"n":12,"q":"Trường phái triết học nào thừa nhận sự tồn tại của một thực thể tinh thần khách quan có trước và độc lập với con người?","o":["Chủ nghĩa duy tâm chủ quan.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy tâm khách quan.","Chủ nghĩa duy vật siêu hình."],"a":2},{"n":13,"q":"Khẳng định khuynh hướng phát triển của sự vật theo đường xoáy ốc thuộc về nội dung chính của quy luật nào?","o":["Quy luật mâu thuẫn.","Quy luật chuyển hoá từ những sự thay đổi về lượng dẫn đến những sự thay đổi về chất và ngược lại.","Quy luật phủ định của phủ định.","Quy luật thống nhất và đấu tranh của các mặt đối lập."],"a":2},{"n":14,"q":"C.Mác viết: “Cái cối xay quay bằng tay đưa lại xã hội có lãnh chúa phong kiến, cái cối xay chạy bằng máy hơi nước đưa lại xã hội tư bản công nghiệp” nhằm để chỉ luận điểm nào?","o":["Lực lượng sản xuất và quan hệ sản xuất luôn phù hợp với nhau.","Vai trò quyết định của lực lượng sản xuất đối với quan hệ sản xuất.","Lực lượng sản xuất và quan hệ sản xuất tồn tại độc lập với nhau.","Vai trò quyết định của quan hệ sản xuất đối với lực lượng sản xuất."],"a":1},{"n":15,"q":"Theo quan niệm của chủ nghĩa duy vật biện chứng, trong kết cấu của ý thức yếu tố nào là cơ bản và cốt lõi nhất?","o":["Niềm tin, ý chí.","Ý chí và tư tưởng.","Tình cảm.","Tri thức."],"a":3},{"n":16,"q":"Trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam, mâu thuẫn giữa thực trạng trình độ phát triển kinh tế còn thấp với mục tiêu xây dựng đất nước hiện đại thuộc loại mâu thuẫn nào?","o":["Mâu thuẫn đối kháng.","Mâu thuẫn không cơ bản.","Mâu thuẫn cơ bản.","Mâu thuẫn bên ngoài."],"a":2,"chk":1},{"n":17,"q":"Theo quan điểm duy vật biện chứng, cái chung là gì?","o":["Chỉ một sự vật, hiện tượng nhất định.","Dùng để chỉ một mặt, một thuộc tính không có ở bất kỳ sự vật, hiện tượng nào.","Dùng để chỉ những mặt, những thuộc tính không những có ở một sự vật, hiện tượng nào đó, mà còn lặp lại trong nhiều sự vật, hiện tượng khác.","Dùng để chỉ các mặt, các thuộc tính chỉ có ở một sự vật, hiện tượng."],"a":2},{"n":18,"q":"Bản chất của Nhà nước pháp quyền XHCN Việt Nam được khẳng định là gì?","o":["Mang bản chất của giai cấp công nhân, tính nhân dân rộng rãi và tính dân tộc sâu sắc.","Mang bản chất của liên minh giai cấp nông dân, đội ngũ trí thức và đội ngũ doanh nhân.","Mang bản chất trung lập, đứng trên mọi giai cấp và tầng lớp trong xã hội.","Mang bản chất của đội ngũ doanh nhân và các thành phần kinh tế tư nhân trong xã hội."],"a":0},{"n":19,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, đâu là hoạt động cơ bản và quan trọng nhất của thực tiễn?","o":["Hoạt động thực nghiệm khoa học.","Hoạt động giao tiếp cộng đồng.","Hoạt động sản xuất vật chất.","Hoạt động chính trị - xã hội."],"a":2},{"n":20,"q":"Triết học ra đời vào khoảng thời gian nào trong lịch sử nhân loại?","o":["Thế kỷ VIII – VI sau Công nguyên.","Những năm 40 của thế kỷ XIX.","Thế kỷ III sau Công nguyên.","Thế kỷ VIII – VI trước Công nguyên."],"a":3},{"n":21,"q":"Chọn đáp án đúng nhất để điền từ còn thiếu vào chỗ trống: “Nhà nước Việt Nam đặt dưới quyền lãnh đạo của Đảng Cộng sản theo nguyên tắc Đảng lãnh đạo, Nhà nước quản lý, …”","o":["Tầng lớp trí thức làm chủ.","Nhân dân làm chủ.","Giai cấp nông dân làm chủ.","Giai cấp công nhân làm chủ."],"a":1},{"n":22,"q":"Quy luật nào là hạt nhân của phép biện chứng duy vật?","o":["Quy luật phủ định của phủ định.","Quy luật thống nhất và đấu tranh của các mặt đối lập.","Quy luật từ những thay đổi về lượng dẫn đến những thay đổi về chất và quy luật phủ định của phủ định.","Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại."],"a":1},{"n":23,"q":"Trong bối cảnh nền kinh tế số và trí tuệ nhân tạo (AI) phát triển mạnh mẽ hiện nay. Yếu tố tiên quyết nào trong quan hệ sản xuất đòi hỏi phải được đổi mới và hoàn thiện trước tiên ở Việt Nam?","o":["Tỷ trọng đóng góp của khu vực kinh tế nông nghiệp truyền thống trong GDP.","Quy mô lao động phổ thông và số lượng các khu công nghiệp truyền thống.","Việc duy trì hoàn toàn hình thức sở hữu nhà nước đối với mọi ngành nghề sản xuất.","Chế độ sở hữu, cơ chế quản lý và hệ thống phân phối thu nhập dựa trên năng suất số."],"a":3},{"n":24,"q":"Trường phái triết học nào cho rằng vận động của vật chất là tuyệt đối, đứng im là tương đối, tạm thời?","o":["Chủ nghĩa duy vật siêu hình.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy tâm.","Chủ nghĩa duy vật thời cổ đại."],"a":1},{"n":25,"q":"Đâu là nguyên nhân sâu xa của sự xuất hiện giai cấp trong xã hội?","o":["Do sự thay đổi của quan hệ sản xuất trong xã hội.","Do sự xuất hiện chế độ công hữu về tư liệu sản xuất.","Do sự phát triển của lực lượng sản xuất.","Do sự phát triển của cơ sở hạ tầng."],"a":2},{"n":26,"q":"Trong quá trình nghiên cứu khoa học, một nhóm nghiên cứu chỉ căn cứ vào một số hiện tượng quan sát được ban đầu để kết luận về bản chất của toàn bộ sự vật, không tiếp tục kiểm chứng bằng các dữ liệu và mối liên hệ khác. Nhóm nghiên cứu đã mắc hạn chế chủ yếu nào về phương pháp tư duy?","o":["Đã vận dụng đầy đủ phương pháp biện chứng duy vật.","Đã xem xét sự vật trong tính chỉnh thể và hệ thống.","Chưa xem xét sự vật một cách toàn diện và trong quá trình vận động, phát triển.","Đã kết hợp chặt chẽ giữa nhận thức cảm tính và nhận thức lý tính."],"a":2},{"n":27,"q":"Quan điểm nào là biểu hiện của thái độ duy vật tầm thường khi xem xét mối quan hệ giữa kinh tế và tư tưởng?","o":["Phát huy nhân tố con người trong quá trình phát triển sản xuất.","Tuyệt đối hóa vai trò kinh tế, coi tư tưởng chỉ là hệ quả thụ động.","Thừa nhận vai trò định hướng của hệ tư tưởng khoa học tiến bộ.","Coi kinh tế quyết định nhưng tư tưởng có tính độc lập tương đối."],"a":1},{"n":28,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc nào là trực tiếp và quan trọng nhất quyết định sự ra đời và phát triển của ý thức?","o":["Bộ não người và hoạt động của nó.","Sự tác động của tự nhiên vào bộ óc con người và giới tự nhiên.","Lao động, thực tiễn xã hội.","Sự tác động của tự nhiên vào bộ óc con người."],"a":2},{"n":29,"q":"Hình thái ý thức xã hội nào phản ánh hiện thực một cách chân thực và chính xác nhất?","o":["Ý thức nghệ thuật.","Ý thức thẩm mỹ.","Ý thức tôn giáo.","Ý thức khoa học."],"a":3},{"n":30,"q":"Cơ sở hạ tầng và kiến trúc thượng tầng đại diện cho hai phương diện cơ bản nào của đời sống xã hội?","o":["Phương diện văn hóa và phương diện khoa học kỹ thuật.","Phương diện khoa học kỹ thuật và phương diện văn hóa.","Phương diện kinh tế và phương diện chính trị - xã hội.","Phương diện kinh tế và phương diện khoa học kỹ thuật."],"a":2},{"n":31,"q":"Điểm khác biệt cơ bản giữa phương pháp siêu hình và phương pháp biện chứng là gì?","o":["Phương pháp biện chứng chỉ xem xét các yếu tố bên ngoài của sự vật.","Cả hai phương pháp đều phủ nhận sự vận động và phát triển của sự vật.","Phương pháp siêu hình xem xét sự vật trong trạng thái vận động, còn phương pháp biện chứng xem xét sự vật trong trạng thái đứng im.","Phương pháp siêu hình xem xét sự vật trong trạng thái cô lập, tĩnh tại; phương pháp biện chứng xem xét sự vật trong các mối liên hệ và sự vận động, phát triển."],"a":3},{"n":32,"q":"Khả năng “vượt trước” của ý thức xã hội so với tồn tại xã hội bắt nguồn từ nguyên nhân khoa học nào?","o":["Nhờ sự can thiệp trực tiếp của ý niệm tuyệt đối thần thánh.","Nhờ sự tưởng tượng hoang đường tách rời đời sống thực tế.","Nắm bắt được các mối liên hệ khách quan và quy luật vận động.","Nhờ linh cảm huyền bí của các nhà chiêm tinh học cổ."],"a":2},{"n":33,"q":"Bước nhảy tạo sự biến đổi về chất xảy ra trong xã hội thường được gọi là gì?","o":["Tiến hoá xã hội.","Đảo chính.","Cách mạng xã hội.","Cải cách xã hội."],"a":2},{"n":34,"q":"Lịch sử loài người đã, đang và sẽ trải qua các hình thái kinh tế - xã hội nào?","o":["Nguyên thủy, phong kiến, chiếm hữu nô lệ, tư bản chủ nghĩa, cộng sản chủ nghĩa.","Cộng sản nguyên thủy, chiếm hữu nô lệ, phong kiến, tư bản chủ nghĩa, cộng sản chủ nghĩa.","Chiếm hữu nô lệ, phong kiến, tư bản chủ nghĩa, cộng sản chủ nghĩa.","Cộng sản nguyên thủy, phong kiến, chiếm hữu nô lệ, cộng sản chủ nghĩa, tư bản chủ nghĩa."],"a":1},{"n":35,"q":"Ba tiền đề khoa học tự nhiên quan trọng cho sự ra đời của triết học Mác là những thành tựu nào?","o":["Định luật bảo toàn và chuyển hóa năng lượng, thuyết nguyên tử, cơ học cổ điển.","Thuyết tiến hóa, thuyết nguyên tử, học thuyết lượng tử.","Học thuyết tế bào, thuyết tiến hóa, định luật bảo toàn và chuyển hóa năng lượng.","Học thuyết tế bào, thuyết nguyên tử, thuyết tương đối."],"a":2},{"n":36,"q":"Khi nào quan hệ sản xuất trở thành “xiềng xích” kìm hãm sự phát triển của lực lượng sản xuất?","o":["Khi quan hệ sản xuất lỗi thời, lạc hậu hoặc tiên tiến vượt trước quá xa so với trình độ phát triển của lực lượng sản xuất.","Khi quan hệ sản xuất được xây dựng trên nền tảng của lực lượng sản xuất.","Khi quan hệ sản xuất phản ánh đúng lực lượng sản xuất.","Khi quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất."],"a":0},{"n":37,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nhận định nào sau đây là ĐÚNG?","o":["Nguồn gốc của sự phát triển nằm ở bên ngoài của sự vật.","Ý muốn chủ quan của con người quy định sự phát triển của sự vật.","Nguồn gốc của sự phát triển nằm ngay trong bản thân sự vật.","Tinh thần khách quan là yếu tố quan trọng nhất quy định sự phát triển của sự vật."],"a":2},{"n":38,"q":"Hiện nay, \"trọng nam khinh nữ\", \"tâm lý làng xã, gia trưởng\"… vẫn còn tồn tại dai dẳng trong một bộ phận người dân. Hiện tượng này minh chứng rõ nét nhất cho khía cạnh nào của ý thức xã hội?","o":["Tính lạc hậu của ý thức xã hội so với tồn tại xã hội.","Vai trò quyết định tuyệt đối của ý thức xã hội đối với tồn tại xã hội.","Tính vượt trước của ý thức xã hội so với tồn tại xã hội.","Sự biến đổi đồng pha và tức thời giữa kinh tế và tư tưởng."],"a":0},{"n":39,"q":"Nguồn gốc xã hội của ý thức gồm những yếu tố nào?","o":["Thế giới khách quan.","Bộ óc con người.","Lao động và ngôn ngữ.","Sự tác động của thế giới bên ngoài vào bộ óc con người."],"a":2},{"n":40,"q":"Trong các yếu tố cấu thành quan hệ sản xuất, yếu tố nào giữ vai trò quyết định nhất?","o":["Quan hệ về tổ chức và quản lý sản xuất.","Quan hệ về phân phối sản phẩm lao động.","Quan hệ về phân công lao động xã hội.","Quan hệ về sở hữu đối với tư liệu sản xuất."],"a":3},{"n":41,"q":"Lựa chọn những cụm từ dưới đây để điền vào chỗ trống: “Thực tiễn là toàn bộ hoạt động vật chất – cảm tính, có ... của con người nhằm cải tạo tự nhiên và xã hội phục vụ nhân loại tiến bộ”?","o":["Nguồn gốc, mang tính lịch sử - xã hội.","Động lực.","Tính lịch sử - xã hội.","Cơ sở."],"a":2},{"n":42,"q":"Một người cho rằng con người có khả năng nhận thức được thế giới khách quan và phản ánh ngày càng đúng đắn bản chất của sự vật. Quan điểm này phù hợp với học thuyết nào?","o":["Thuyết nhị nguyên.","Bất khả tri luận.","Chủ nghĩa duy tâm chủ quan.","Khả tri luận."],"a":3},{"n":43,"q":"Đâu KHÔNG phải là giải pháp đúng đắn trong việc phát huy vai trò của nhân tố con người ở Việt Nam hiện nay?","o":["Kết hợp giữa lợi ích vật chất và lợi ích tinh thần.","Phải đề cao chủ nghĩa cá nhân.","Con người được đặt ở vị trí trung tâm của sự phát triển kinh tế và xã hội.","Chú trọng tuyên truyền giáo dục, động viên kịp thời các hiện tượng tích cực của con người trong xã hội."],"a":1},{"n":44,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, suy lý (suy luận) trong nhận thức lý tính có đặc điểm cơ bản nào sau đây?","o":["Là hình thức liên kết các phán đoán để rút ra tri thức mới.","Đưa lại cho con người những thông tin trực tiếp, đơn giản nhất về một thuộc tính riêng lẻ.","Phản ánh trực tiếp sự vật.","Là hình thức đầu tiên của quá trình nhận thức."],"a":0},{"n":45,"q":"Quan hệ nào có vai trò quyết định trực tiếp đến quy mô, tốc độ, hiệu quả của nền sản xuất?","o":["Quan hệ về tổ chức quản lý sản xuất và quan hệ về phân phối sản phẩm.","Quan hệ sở hữu về tư liệu sản xuất.","Quan hệ về phân phối sản phẩm.","Quan hệ về tổ chức quản lý sản xuất."],"a":3},{"n":46,"q":"Vì sao quan niệm về vật chất của chủ nghĩa duy vật cổ đại có ý nghĩa tích cực trong lịch sử triết học?","o":["Vì đã xây dựng hoàn chỉnh quan niệm duy vật biện chứng.","Vì đã chứng minh ý thức là nguồn gốc của thế giới.","Vì góp phần chống lại quan điểm duy tâm, tôn giáo và thúc đẩy tư tưởng khoa học về thế giới.","Vì đã giải thích đầy đủ mọi dạng tồn tại của vật chất."],"a":2},{"n":47,"q":"Hai nhiệm vụ chiến lược của giai cấp vô sản trong cuộc đấu tranh giai cấp ở thời kỳ quá độ lên chủ nghĩa xã hội là gì?","o":["Trấn áp tuyệt đối sự phản kháng của các giai cấp bóc lột cũ và duy trì nền kinh tế kế hoạch hóa tập trung.","Bảo vệ vững chắc thành quả cách mạng đã giành được và cải tạo xã hội cũ, xây dựng thành công xã hội mới trên tất cả các lĩnh vực.","Giành chính quyền về tay nhân dân lao động và xóa bỏ hoàn toàn chế độ tư hữu tư bản chủ nghĩa.","Phát triển lực lượng sản xuất hiện đại và xóa bỏ ngay lập tức mọi sự khác biệt giữa các giai cấp, tầng lớp."],"a":1},{"n":48,"q":"Luận điểm của C.Mác: “Trong tính hiện thực của nó, bản chất con người là tổng hòa các quan hệ xã hội”, có ý nghĩa gì?","o":["Nhấn mạnh mặt tự nhiên của con người.","Nhấn mạnh bản chất con người mang tính chất chung chung, trừu tượng.","Nhấn mạnh bản chất xã hội của con người.","Bác bỏ hoàn toàn mặt tự nhiên của con người."],"a":2},{"n":49,"q":"Theo chủ nghĩa duy vật lịch sử, quan điểm nào SAI?","o":["Tồn tại xã hội có mối liên hệ biện chứng với ý thức xã hội.","Ý thức xã hội hoàn toàn thụ động trước tồn tại xã hội.","Tồn tại xã hội quyết định xu hướng vận động, phát triển của ý thức xã hội.","Ý thức xã hội có tính độc lập tương đối so với tồn tại xã hội."],"a":1},{"n":50,"q":"Đâu là quan điểm của chủ nghĩa duy vật biện chứng về phản ánh?","o":["Phản ánh chỉ là ý thức con người tưởng tượng ra.","Phản ánh của thế giới vô cơ mang tính sáng tạo.","Phản ánh là thuộc tính của mọi dạng vật chất, là cái vốn có của mọi dạng vật chất.","Phản ánh không phải là cái vốn có của thế giới vật chất."],"a":2},{"n":51,"q":"Bản chất và mục đích tối thượng của cuộc đấu tranh giai cấp trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam hiện nay là gì?","o":["Duy trì vĩnh viễn cấu trúc giai cấp thống trị và bị trị như một động lực tự nhiên không thể thay đổi.","Làm sâu sắc thêm các mâu thuẫn đối kháng để đẩy nhanh quá trình phân hóa giàu nghèo.","Triệt tiêu hoàn toàn mọi sự khác biệt về năng lực và thu nhập cá nhân trong xã hội.","Giải quyết các mâu thuẫn xã hội dưới hình thức không đối kháng, nhằm từng bước xóa bỏ áp bức bóc lột, xây dựng thành công xã hội công bằng, dân chủ, văn minh."],"a":3},{"n":52,"q":"Theo quan điểm chủ nghĩa duy vật biện chứng, nhận định nào sau đây là ĐÚNG về mối quan hệ giữa cái chung và cái riêng?","o":["Cái riêng tồn tại khách quan không bao hàm cái chung.","Cái chung tồn tại khách quan, bên ngoài cái riêng.","Không có cái chung thuần túy, tồn tại bên ngoài cái riêng.","Cái chung là cái toàn bộ, còn cái riêng là một bộ phận của cái chung."],"a":2},{"n":53,"q":"Trong kiến trúc thượng tầng của xã hội có giai cấp, yếu tố nào là cơ bản nhất, tác động trực tiếp và mạnh mẽ nhất tới cơ sở hạ tầng?","o":["Văn hóa.","Nhà nước.","Tôn giáo và văn hóa.","Tôn giáo."],"a":1},{"n":54,"q":"Đâu KHÔNG phải là quan điểm của chủ nghĩa duy vật trước Mác về phạm trù vật chất?","o":["Vật chất gắn liền với vận động.","Vật chất là phạm trù triết học dùng để chỉ thực tại khách quan.","Khẳng định khởi nguyên của thế giới là vật chất.","Vật chất tồn tại dưới dạng những vật thể cụ thể."],"a":1},{"n":55,"q":"Quan điểm khi nghiên cứu triết học: “Chỉ cần nghiên cứu riêng từng bộ phận của một hệ thống là có thể hiểu đầy đủ bản chất và hoạt động của toàn bộ hệ thống đó”. Theo phương pháp biện chứng, cần phản biện nhận định này như thế nào?","o":["Không đồng ý vì chỉ cần nghiên cứu tổng thể, không cần nghiên cứu các bộ phận.","Đồng ý vì các bộ phận luôn tồn tại độc lập.","Không đồng ý, vì cần nghiên cứu cả các bộ phận, mối liên hệ và sự tác động qua lại giữa chúng trong chỉnh thể.","Đồng ý hoàn toàn vì tổng thể chỉ là phép cộng các bộ phận riêng lẻ."],"a":2},{"n":56,"q":"Hình thái kinh tế - xã hội bao gồm những yếu tố nào?","o":["Lực lượng sản xuất và kiến trúc thượng tầng.","Cơ sở hạ tầng và kiến trúc thượng tầng.","Lực lượng sản xuất, quan hệ sản xuất, kiến trúc thượng tầng.","Lực lượng sản xuất và quan hệ sản xuất."],"a":2},{"n":57,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, phạm trù chất của sự vật được định nghĩa là?","o":["Chất của sự vật là thuộc tính không cơ bản của sự vật.","Chất của sự vật không tồn tại khách quan.","Chất của sự vật do cảm giác của con người quyết định.","Chất của sự vật chỉ tính quy định khách quan vốn có của sự vật, là tổng hợp các thuộc tính của sự vật nói lên đặc trưng của sự vật."],"a":3},{"n":58,"q":"Khi nghiên cứu nguồn gốc lý luận ra đời Triết học Mác có ý kiến cho rằng: Triết học Mác chỉ kế thừa triết học cổ điển Đức, không có mối liên hệ với kinh tế chính trị cổ điển Anh và chủ nghĩa xã hội không tưởng Pháp. Đánh giá nào dưới đây là phù hợp nhất?","o":["Đúng, vì các học thuyết kinh tế và xã hội không liên quan đến triết học.","Sai, vì triết học Mác kế thừa có chọn lọc những thành tựu của cả triết học cổ điển Đức, kinh tế chính trị cổ điển Anh và chủ nghĩa xã hội không tưởng Pháp.","Sai, vì triết học Mác chỉ kế thừa chủ nghĩa xã hội không tưởng Pháp.","Đúng, vì triết học Mác chỉ có nguồn gốc từ triết học cổ điển Đức."],"a":1},{"n":59,"q":"Trong thực tiễn đời sống xã hội, việc không dám thực hiện bước nhảy cần thiết khi tích lũy đủ về lượng đã đạt đến giới hạn điểm nút là biểu hiện của khuynh hướng nào?","o":["Tả khuynh.","Phiến diện.","Phát triển.","Hữu khuynh."],"a":3},{"n":60,"q":"Thứ tự phát triển của các hình thức cộng đồng người trong lịch sử là gì?","o":["Thị tộc - Bộ tộc - Bộ lạc - Dân tộc.","Bộ lạc - Thị tộc - Bộ tộc - Dân tộc.","Thị tộc - Bộ lạc - Bộ tộc - Dân tộc.","Bộ lạc - Bộ tộc - Thị tộc - Dân tộc."],"a":2},{"n":61,"q":"Đâu là sự thống nhất cơ bản tạo nên đặc điểm của triết học Mác – Lênin?","o":["Thế giới quan duy vật và phương pháp luận siêu hình.","Thế giới quan duy tâm và phương pháp luận biện chứng.","Thế giới quan duy tâm và phương pháp luận siêu hình.","Thế giới quan duy vật và phương pháp luận biện chứng."],"a":3},{"n":62,"q":"Lựa chọn những cụm từ sau để điền vào chỗ trống, theo V.I. Lênin: “Quan điểm về đời sống, về thực tiễn phải là … của lý luận nhận thức”?","o":["Quan điểm không cơ bản.","Quan điểm đầu tiên.","Quan điểm thứ yếu.","Quan điểm thứ nhất và cơ bản."],"a":3},{"n":63,"q":"Hiện nay, các thế lực thù địch thường xuyên xuyên tạc lịch sử, xóa bỏ hoàn toàn những thành tựu của công cuộc đổi mới và xây dựng đất nước ta. Luận điệu đó là biểu hiện của quan điểm sai lầm nào sau đây?","o":["Kế thừa có chọn lọc.","Phát triển tuần tự.","Phủ định biện chứng.","Phủ định sạch trơn."],"a":3},{"n":64,"q":"Mâu thuẫn nào nổi lên hàng đầu ở một giai đoạn phát triển của sự vật và quy định các mâu thuẫn khác?","o":["Mâu thuẫn thứ yếu.","Mâu thuẫn bên ngoài.","Mâu thuẫn chủ yếu.","Mâu thuẫn đối kháng."],"a":2},{"n":65,"q":"Theo quan điểm của chủ nghĩa Mác - Lênin, đến giai đoạn cao của xã hội cộng sản, nhà nước sẽ như thế nào?","o":["Biến thành một tổ chức tôn giáo tâm linh.","Tự tiêu vong khi không còn giai cấp.","Tăng cường tối đa bộ máy trấn áp vũ trang.","Trở nên bất biến và tồn tại vĩnh viễn."],"a":1},{"n":66,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là SAI?","o":["Phủ định biện chứng không xoá bỏ tất cả cái cũ.","Phủ định biện chứng loại bỏ những yếu tố không thích hợp của cái cũ.","Phủ định biện chứng xoá bỏ cái cũ hoàn toàn.","Phủ định biện chứng giữ lại và cải biến những yếu tố thích hợp của cái cũ."],"a":2},{"n":67,"q":"Nội dung của việc đổi mới kinh tế ở Việt Nam được đề ra tại Đại hội Đảng toàn quốc lần thứ VI là gì?","o":["Lấy thành phần kinh tế tư nhân làm nền tảng.","Xóa bỏ mô hình kinh tế theo cơ chế tập trung quan liêu bao cấp, chuyển sang kinh tế hàng hóa.","Chuyển mô hình kinh tế với cơ cấu kinh tế nhiều thành phần sang mô hình kinh tế với cơ cấu ít thành phần cơ bản.","Xóa bỏ mô hình kinh tế hàng hóa để chuyển sang mô hình kinh tế theo cơ chế tập trung, quan liêu, bao cấp."],"a":1},{"n":68,"q":"Theo quan niệm của chủ nghĩa duy vật lịch sử, đâu là quan điểm đúng về con người?","o":["Con người chỉ cần cải tạo chứ không cần phải hòa hợp với giới tự nhiên.","Con người chỉ cần tuân theo các quy luật xã hội.","Con người là một bộ phận của giới tự nhiên.","Con người sáng tạo ra toàn bộ giới tự nhiên."],"a":2},{"n":69,"q":"Vì sao triết học chỉ có thể ra đời khi tư duy con người đạt đến trình độ trừu tượng và khái quát hóa nhất định?","o":["Vì con người đã hoàn toàn làm chủ tự nhiên.","Vì xã hội không còn sự phân công lao động.","Vì con người có khả năng khái quát những tri thức riêng lẻ thành hệ thống tri thức lý luận chung nhất về thế giới.","Vì con người không còn cần đến nhận thức cảm tính."],"a":2},{"n":70,"q":"Trong định nghĩa vật chất của Lênin, thuộc tính nào là cơ bản nhất để phân biệt vật chất với ý thức?","o":["Có khối lượng và quảng tính.","Không có khối lượng.","Thực tại khách quan.","Vận động và biến đổi."],"a":2},{"n":71,"q":"Đâu là hình thức đấu tranh đầu tiên của giai cấp vô sản chống giai cấp tư sản?","o":["Đấu tranh tư tưởng.","Đấu tranh chính trị.","Đấu tranh văn hoá.","Đấu tranh kinh tế."],"a":3},{"n":72,"q":"C.Mác khẳng định: “Con người trước hết phải cần ăn, uống, chỗ ở và mặc đã rồi mới có thể làm chính trị, khoa học, nghệ thuật, tôn giáo được”. Luận điểm trên nhấn mạnh vai trò quyết định hình thức nào của thực tiễn?","o":["Hoạt động chính trị - xã hội.","Hoạt động sáng tạo nghệ thuật.","Hoạt động sản xuất vật chất.","Hoạt động thực nghiệm khoa học."],"a":2},{"n":73,"q":"Lịch sử phép biện chứng đã phát triển tuần tự qua những hình thức cơ bản nào?","o":["Phép biện chứng tự phát, phép biện chứng duy tâm, phép biện chứng duy vật.","Phép biện chứng duy tâm, phép biện chứng duy vật, phép biện chứng tự phát.","Phép biện chứng tự phát, phép biện chứng duy vật, phép biện chứng duy tâm.","Phép biện chứng duy vật, phép biện chứng tự phát, phép biện chứng duy tâm."],"a":0},{"n":74,"q":"Quan điểm: “Bản chất thế giới là ý thức” là của trường phái triết học nào?","o":["Nhị nguyên.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy tâm.","Chủ nghĩa duy vật siêu hình."],"a":2},{"n":75,"q":"Trong các đặc trưng của giai cấp thì đặc trưng nào giữ vai trò chi phối?","o":["Khác nhau về địa vị trong hệ thống tổ chức xã hội.","Khác nhau về phần hưởng thụ của cải của xã hội.","Khác nhau về quan hệ sở hữu tư liệu sản xuất xã hội.","Khác nhau về vai trò trong tổ chức lao động xã hội."],"a":2},{"n":76,"q":"Phép biện chứng duy vật nghiên cứu những quy luật nào?","o":["Quy luật riêng.","Quy luật phổ biến trong tự nhiên, xã hội, tư duy.","Quy luật đặc thù.","Quy luật chung chỉ ở một số lĩnh vực."],"a":1},{"n":77,"q":"Nếu \"sùng bái cá nhân\", thổi phồng vai trò của lãnh tụ, sai lầm cốt lõi về mặt phương pháp luận của tư duy này là gì?","o":["Đã xem nhẹ tính tất yếu của các quy luật khách quan trong tự nhiên.","Đã tuyệt đối hóa vai trò sáng tạo lịch sử của quần chúng nhân dân.","Đã phủ nhận hoàn toàn vai trò của các điều kiện kinh tế - xã hội.","Đã vi phạm nguyên tắc kết hợp hài hòa, tách rời mối quan hệ biện chứng giữa quần chúng nhân dân và lãnh tụ."],"a":3},{"n":78,"q":"Đâu không phải là quan điểm của chủ nghĩa duy vật biện chứng về chất?","o":["Chất là phạm trù triết học.","Chất biến đổi nhanh, lượng biến đổi chậm.","Chất là sự thống nhất hữu cơ của những thuộc tính làm cho sự vật là nó chứ không phải cái khác.","Chất chỉ tính quy định khách quan vốn có của sự vật."],"a":1},{"n":79,"q":"Sự tác động của kiến trúc thượng tầng đối với cơ sở hạ tầng trước hết và chủ yếu thông qua yếu tố nào?","o":["Ý thức đạo đức.","Đường lối của Đảng và chính sách của nhà nước.","Văn hóa xã hội.","Nghệ thuật, tôn giáo."],"a":1},{"n":80,"q":"Trong hoạt động nhận thức và thực tiễn, quan điểm lịch sử – cụ thể yêu cầu như thế nào?","o":["Không chú ý đến không gian, thời gian của sự vật.","Cần chú ý đến điều kiện, hoàn cảnh lịch sử- cụ thể của sự vật, hiện tượng đó sinh ra, tồn tại, phát triển.","Không cần chú ý đến điều kiện, hoàn cảnh lịch sử trong sự tồn tại và phát triển của sự vật.","Không cần chú ý đến điều kiện, hoàn cảnh lịch sử, môi trường cụ thể của sự vật sinh ra."],"a":1},{"n":81,"q":"Quy luật nào đóng vai trò là nền tảng nhất cho việc đề ra chủ trương, đường lối của Đảng Cộng sản Việt Nam?","o":["Quy luật biện chứng giữa tồn tại xã hội và ý thức xã hội.","Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.","Quy luật đấu tranh giai cấp.","Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng của xã hội."],"a":1},{"n":82,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nội dung nào thể hiện đúng mặt bản thể luận của vấn đề cơ bản của triết học?","o":["Con người có khả năng nhận thức thế giới hay không?","Con người cần lựa chọn phương pháp nhận thức nào?","Mối quan hệ giữa cá nhân và xã hội như thế nào?","Vật chất và ý thức, cái nào có trước, cái nào quyết định cái nào?"],"a":3},{"n":83,"q":"Các yếu tố cơ bản cấu thành lực lượng sản xuất bao gồm:","o":["Người lao động và đối tượng lao động.","Người lao động và tư liệu sản xuất.","Người lao động và tư liệu lao động.","Người lao động và công cụ lao động."],"a":1},{"n":84,"q":"Nguồn gốc sâu xa dẫn đến cách mạng xã hội là gì?","o":["Mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất.","Mâu thuẫn giai cấp gay gắt không thể điều hòa được.","Mâu thuẫn giữa lợi ích của các giai cấp.","Mâu thuẫn giữa tồn tại xã hội và ý thức xã hội."],"a":0},{"n":85,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nhận định nào sau đây là đúng?","o":["Không có sự đấu tranh thì vẫn có sự thống nhất của các mặt đối lập.","Sự đấu tranh của các mặt đối lập mang tính tương đối.","Không có sự thống nhất thì vẫn có sự đấu tranh của các mặt đối lập.","Sự thống nhất và đấu tranh của các mặt đối lập là không thể tách rời nhau."],"a":3},{"n":86,"q":"Điền thêm từ để hoàn thiện nhận định sau đây của Ph.Ăngghen: “Điểm khác biệt căn bản giữa xã hội loài người với xã hội loài vật là ở chỗ: loài vật may mắn lắm chỉ hái lượm trong khi con người lại…”?","o":["Tiến hành lao động.","Tư duy.","Sản xuất.","Biết sáng tạo."],"a":2},{"n":87,"q":"Quan điểm: “Thế giới vật chất chỉ là sản phẩm do ý thức hoặc tinh thần tạo ra” thuộc trường phái triết học nào?","o":["Chủ nghĩa duy tâm.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy vật chất phác.","Chủ nghĩa duy vật siêu hình."],"a":0},{"n":88,"q":"Ở Việt Nam hiện nay, vì sao việc xoá bỏ các tập quán lạc hậu trong xây dựng đời sống tinh thần không thể tiến hành nóng vội?","o":["Vì đời sống tinh thần hoàn toàn tách rời điều kiện vật chất","Vì ý thức xã hội thường lạc hậu hơn tồn tại xã hội","Vì ý thức xã hội luôn biến đổi nhanh hơn tồn tại xã hội","Vì mọi tập quán truyền thống đều mang giá trị tích cực"],"a":1},{"n":89,"q":"Chọn cụm từ để điền vào chỗ trống theo quan điểm duy vật biện chứng: “Không gian và thời gian….”?","o":["Tồn tại độc lập với vật chất vận động","Mang tính chủ quan","Không gian một chiều và thời gian ba chiều","Gắn liền với nhau và với vật chất vận động"],"a":3},{"n":90,"q":"Trong nhiệm vụ đưa đất nước thoát khỏi chế độ thực dân phong kiến thì Cách mạng tháng Tám năm 1945 là thực hiện theo hình thức bước nhảy nào?","o":["Bước nhảy đột biến","Bước nhảy toàn bộ","Bước nhảy tức thời","Bước nhảy cục bộ"],"a":0,"chk":1},{"n":91,"q":"Yếu tố nào đóng vai trò quan trọng nhất trong kết cấu của tồn tại xã hội?","o":["Dân số và mật độ dân số","Điều kiện tự nhiên - hoàn cảnh địa lý, dân số và mật độ dân số","Phương thức sản xuất","Điều kiện tự nhiên - hoàn cảnh địa lý"],"a":2},{"n":92,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, đặc trưng cơ bản của nhận thức cảm tính là gì?","o":["Mang lại cho con người tri thức khoa học","Giúp con người rút ra được bản chất, quy luật của sự vật","Mang lại cho con người tri thức lý luận, chỉ ra bản chất của sự vật","Mang lại cho con người tri thức kinh nghiệm"],"a":3},{"n":93,"q":"Đâu KHÔNG phải là đáp án đúng: Ở Việt Nam muốn xây dựng và hoàn thiện kiến trúc thượng tầng xã hội chủ nghĩa chúng ta phải làm gì?","o":["Đánh bại mọi âm mưu chống phá của các thế lực thù địch","Xuất phát từ khuynh hướng chủ quan duy ý chí","Tích cực chủ động khắc phục tàn dư của xã hội cũ","Xuất phát từ những đòi hỏi khách quan của sự phát triển kinh tế - xã hội"],"a":1},{"n":94,"q":"Trường phái triết học nào cho rằng ý thức là tính thứ nhất và từ đó sinh ra tất cả?","o":["Chủ nghĩa duy vật biện chứng","Chủ nghĩa duy vật siêu hình","Chủ nghĩa duy tâm","Chủ nghĩa duy vật cổ đại"],"a":2},{"n":95,"q":"Quan niệm đúng về con người theo quan điểm của chủ nghĩa duy vật lịch sử?","o":["Con người chỉ chịu sự tác động của quy luật sinh học","Con người đã có nhân cách ngay từ khi mới sinh ra","Con người là thực thể sinh học - xã hội","Con người chỉ chịu sự tác động của quy luật xã hội"],"a":2},{"n":96,"q":"Trong đại dịch toàn cầu, dù đời sống vật chất gặp nhiều khó khăn, nhưng nhiều cộng đồng phát huy cao tinh thần đoàn kết, tương thân tương ái, vượt qua nghịch cảnh. Hiện tượng này phản ánh?","o":["Tính lạc hậu, bảo thủ của ý thức xã hội trước những biến động của đời sống vật chất.","Sự tuyệt đối độc lập hoàn toàn của ý thức xã hội không chịu bất kỳ sự chi phối nào của kinh tế.","Tính vượt trước và khả năng tác động trở lại tích cực của ý thức xã hội, nhằm thúc đẩy hoặc định hướng việc giải quyết các mâu thuẫn trong đời sống vật chất.","Ý thức xã hội luôn hoàn toàn phụ thuộc một cách thụ động, máy móc vào tồn tại xã hội trong mọi khoảnh khắc."],"a":2},{"n":97,"q":"Đâu là quan điểm của chủ nghĩa duy vật biện chứng về vận động?","o":["Có vận động nhưng không có vật chất","Vận động chỉ là sự tăng giảm về số lượng","Vận động tách rời vật chất","Vận động là tuyệt đối, đứng im là tương đối"],"a":3},{"n":98,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, các mối liên hệ có các tính chất nào?","o":["Tính chủ quan, tính phổ biến, tính cụ thể","Tính khách quan, tính phổ biến, tính đa dạng phong phú","Tính phổ biến, tính chủ quan, tính đa dạng, phong phú","Tính khách quan, tính phổ biến, tính cô lập"],"a":1},{"n":99,"q":"C.Mác và Ph.Ăngghen nói: “Ngay cả chủ nghĩa cộng sản phát triển cũng trực tiếp bắt nguồn từ chủ nghĩa duy vật Pháp” thể hiện đặc điểm nào?","o":["Ý thức xã hội lạc hậu so với tồn tại xã hội","Ý thức xã hội có tính kế thừa","Ý thức xã hội tác động trở lại tồn tại xã hội","Tính vượt trước của ý thức xã hội"],"a":1},{"n":100,"q":"Bổ sung để được một câu đúng theo quan điểm của chủ nghĩa duy vật biện chứng: “Phép biện chứng cho rằng, sự đấu tranh của các mặt đối lập là... của các mặt đối lập”?","o":["Là sự phủ định siêu hình","Sự thủ tiêu lẫn nhau","Tương đối","Sự bài trừ, phủ định lẫn nhau"],"a":3},{"n":101,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, giai đoạn nhận thức lý tính có đặc điểm gì?","o":["Là sự phản ánh trực tiếp khách thể thông qua các giác quan","Phản ánh được bản chất của sự vật, hiện tượng","Là sự phản ánh những thuộc tính bên ngoài của sự vật hiện tượng","Là giai đoạn thấp của quá trình nhận thức"],"a":1},{"n":102,"q":"Lựa chọn cặp từ phù hợp điền vào chỗ trống: “Trong hoạt động thực tiễn, cần tạo điều kiện thuận lợi để ...(1)... có lợi, tiến bộ chuyển hóa thành ...(2)... phổ biến”.","o":["(1) cái chung / (2) cái đơn nhất.","(1) cái đơn nhất / (2) cái chung.","(1) cái riêng / (2) cái riêng.","(1) cái chung / (2) cái chung."],"a":1},{"n":103,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, đâu là nội dung thuộc về nguyên tắc thực tiễn?","o":["Coi trọng thực tiễn hơn lý luận","Gắn lý luận với thực tiễn","Cần tách rời lý luận với thực tiễn","Coi trọng lý luận hơn thực tiễn"],"a":1},{"n":104,"q":"Trong các hình thức phản ánh, hình thức nào cao nhất?","o":["Phản ánh hóa học","Phản ánh tâm lý","Phản ánh ý thức","Phản ánh vật lý"],"a":2},{"n":105,"q":"Nguyên nhân trực tiếp nhất dẫn đến sự ra đời của nhà nước?","o":["Mâu thuẫn giữa lực lượng sản xuất và quan hệ sản xuất có thể điều hòa được","Mâu thuẫn giai cấp trong xã hội gay gắt không thể điều hòa được","Mâu thuẫn giữa lợi ích của các giai cấp có thể điều hòa được","Mâu thuẫn giữa tồn tại xã hội và ý thức xã hội"],"a":1},{"n":106,"q":"Theo chủ nghĩa duy vật biện chứng, nguồn gốc tự nhiên của ý thức gồm những yếu tố nào?","o":["Bộ óc con người và thế giới khách quan tác động vào bộ óc người thông qua quá trình phản ánh.","Thế giới khách quan và ngôn ngữ","Lao động và ngôn ngữ","Bộ óc con người và lao động"],"a":0},{"n":107,"q":"Đâu là quan điểm đúng về kiến trúc thượng tầng?","o":["Kiến trúc thượng tầng quyết định cơ sở hạ tầng","Kiến trúc thượng tầng tồn tại độc lập với cơ sở hạ tầng","Kiến trúc thượng tầng có tính độc lập tương đối và tác động trở lại đối với cơ sở hạ tầng","Kiến trúc thượng tầng luôn luôn kìm hãm cơ sở hạ tầng"],"a":2},{"n":108,"q":"Triết học Mác ra đời vào khoảng thời gian nào?","o":["Những năm 20 của thế kỷ XX.","Những năm 40 của thế kỷ XIX.","Những năm 40 của thế kỷ XX.","Những năm 20 của thế kỷ XIX."],"a":1},{"n":109,"q":"Khi nghiên cứu sự ra đời của triết học Mác, nếu chỉ đề cao tư duy cá nhân C.Mác và Ph.Ăngghen, không đề cập đến điều kiện kinh tế – xã hội, phong trào công nhân và những tiền đề khoa học, lý luận. Theo quan điểm triết học Mác – Lênin, cách nghiên cứu này có hạn chế gì?","o":["Khẳng định đúng vai trò của thực tiễn đối với sự phát triển tư tưởng.","Tuyệt đối hóa yếu tố cá nhân, xem nhẹ các điều kiện lịch sử và tiền đề khách quan của sự ra đời triết học Mác.","Đánh giá quá cao vai trò của điều kiện kinh tế – xã hội.","Đã vận dụng đầy đủ quan điểm lịch sử – cụ thể."],"a":1},{"n":110,"q":"Trong quan hệ sản xuất, quan hệ nào nói lên cách thức và quy mô của cải vật chất mà các tập đoàn người được hưởng?","o":["Quan hệ về tổ chức sản xuất và quan hệ sở hữu về tư liệu sản xuất.","Quan hệ về tổ chức sản xuất.","Quan hệ sở hữu về tư liệu sản xuất.","Quan hệ về phân phối sản phẩm."],"a":3},{"n":111,"q":"Quy luật cơ bản nhất quyết định sự vận động và phát triển xã hội?","o":["Quy luật cơ sở hạ tầng quyết định kiến trúc thượng tầng.","Quy luật tồn tại xã hội quyết định ý thức xã hội.","Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.","Quy luật đấu tranh giai cấp."],"a":2},{"n":112,"q":"Đâu KHÔNG phải là quan niệm của chủ nghĩa duy vật lịch sử về quần chúng nhân dân?","o":["Là một phạm trù vĩnh viễn.","Là toàn thể dân cư đang chống lại những kẻ áp bức, bóc lột thống trị và đối kháng với nhân dân.","Là một phạm trù lịch sử.","Là những người lao động sản xuất ra của cải vật chất và tinh thần, là lực lượng căn bản, chủ chốt."],"a":0},{"n":113,"q":"Quan điểm “con người là chủ thể của lịch sử” được hiểu như thế nào?","o":["Con người là chủ thể duy nhất sáng tạo ra giới tự nhiên.","Con người điều khiển lịch sử phát triển hoàn toàn theo ý muốn chủ quan mà không cần theo các quy luật khách quan.","Con người là chủ thể duy nhất sáng tạo ra giới tự nhiên và xã hội.","Con người nắm vững và vận dụng sáng tạo quy luật khách quan tác động vào tự nhiên, xã hội thúc đẩy nó phát triển phù hợp với nhu cầu của mình."],"a":3},{"n":114,"q":"Lựa chọn các đáp án sau để được một câu trả lời đúng: “Theo quan điểm triết học Mác – Lênin, nhận thức là...”?","o":["Hoàn toàn mang tính chủ quan của con người.","Sự phản ánh hiện thực khách quan một cách sáng tạo.","Sao chép nguyên xi hiện thực khách quan vào bộ não con người.","Sự hồi tưởng lại của linh hồn bất tử về thế giới."],"a":1},{"n":115,"q":"Trong giai đoạn 1975–1986, những sai lầm của sự chủ quan, nóng vội hay của sự bảo thủ, trì trệ của Đảng và Nhà nước ta là do không tôn trọng quy luật cơ bản nào?","o":["Quy luật thống nhất và đấu tranh của các mặt đối lập.","Quy luật đấu tranh giai cấp.","Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại.","Quy luật phủ định của phủ định."],"a":2},{"n":116,"q":"Đâu KHÔNG phải là đặc điểm trong ý nghĩa phương pháp luận rút ra từ mối quan hệ giữa kinh tế và chính trị?","o":["Không tuyệt đối hóa vai trò duy nhất của kinh tế cũng không phủ nhận, hạ thấp vai trò của kinh tế.","Giai cấp nào nắm giữ phần lớn tư liệu sản xuất của xã hội thì sẽ nắm giữ vai trò lãnh đạo, quản lý về chính trị.","Tuyệt đối hóa vai trò của chính trị và hạ thấp vai trò của kinh tế.","Kinh tế là nền tảng và chính trị có sự tác động trở lại đối với kinh tế."],"a":2},{"n":117,"q":"Chủ nghĩa duy vật biện chứng quan niệm về mối quan hệ giữa vật chất và ý thức như thế nào?","o":["Vật chất quyết định ý thức, còn ý thức có tính độc lập tương đối và tác động đến vật chất thông qua hoạt động thực tiễn.","Ý thức và vật chất độc lập với nhau.","Ý thức quyết định vật chất.","Vật chất quyết định ý thức."],"a":0},{"n":118,"q":"Chỉ ra đặc điểm của kế thừa biện chứng?","o":["Không kế thừa những yếu tố tích cực.","Kế thừa những yếu tố tiêu cực.","Xóa bỏ hoàn toàn cái cũ.","Kế thừa những yếu tố thích hợp và loại bỏ yếu tố không thích hợp."],"a":3},{"n":119,"q":"Chọn đáp án đúng nhất về thực chất của quan hệ giai cấp trong xã hội?","o":["Là quan hệ giữa những người đi bóc lột với nhau.","Là quan hệ giữa người giàu và người nghèo.","Là quan hệ giữa bóc lột và bị bóc lột.","Là quan hệ giữa những người cùng bị bóc lột với nhau."],"a":2},{"n":120,"q":"Ý nghĩa phương pháp luận nào được rút ra từ tính độc lập tương đối của ý thức xã hội?","o":["Tuyệt đối hóa vai trò của ý thức xã hội và phủ nhận vai trò của kinh tế.","Coi trọng vai trò của kinh tế và tính độc lập tương đối của ý thức xã hội.","Tuyệt đối hóa vai trò của kinh tế và phủ nhận vai trò tích cực của ý thức xã hội.","Coi kinh tế và ý thức xã hội có vai trò ngang nhau, không cái nào quyết định cái nào"],"a":1},{"n":121,"q":"Trong công cuộc chuyển đổi số ở Việt Nam hiện nay, việc đẩy mạnh tuyên truyền để thay đổi thói quen sử dụng tiền mặt của người dân là vận dụng nội dung nào sau đây?","o":["Phủ nhận hoàn toàn tính kế thừa của các phương thức thanh toán truyền thống.","Tuyệt đối hóa vai trò của tuyên truyền, xem nhẹ đầu tư hạ tầng công nghệ.","Phát huy tính năng động của ý thức xã hội để thúc đẩy tồn tại xã hội phát triển.","Chờ đợi hạ tầng số hoàn thiện tự phát rồi thói quen người dân sẽ tự thay đổi."],"a":2},{"n":122,"q":"Nhận định sau thể hiện lập trường tư tưởng nào trong nghiên cứu triết học? “Khoa học càng phát triển thì những quan niệm trước đây về thế giới vật chất càng có thể được bổ sung, điều chỉnh. Điều đó không có nghĩa là thế giới vật chất không tồn tại khách quan”.","o":["Chủ nghĩa duy tâm chủ quan.","Chủ nghĩa duy vật biện chứng.","Thuyết bất khả tri.","Chủ nghĩa duy tâm khách quan."],"a":1},{"n":123,"q":"Phạm trù “Độ” trong quy luật chuyển hóa từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại được hiểu như thế nào?","o":["Sự biến đổi về chất mà lượng không thay đổi.","Khoảng giới hạn trong đó sự thay đổi về lượng bất kỳ cũng làm biến đổi về chất của sự vật, hiện tượng.","Sự thay đổi về chất thông qua điểm nút","Khoảng giới hạn trong đó sự thay đổi về lượng chưa làm thay đổi căn bản về chất của sự vật, hiện tượng."],"a":3},{"n":124,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nhận định nào sau đây phản ánh đúng bản chất của sự phát triển?","o":["Là quá trình vận động theo khuynh hướng đi lên, cái mới ra đời thay thế cái cũ.","Là quá trình vận động lặp lại y nguyên cái cũ theo vòng tròn khép kín.","Là quá trình vận động mang tính chủ quan, phụ thuộc vào ý thức con người.","Là quá trình chỉ diễn ra sự tăng lên hoặc giảm đi đơn thuần về mặt lượng."],"a":0},{"n":125,"q":"Học thuyết triết học nào khi thừa nhận vai trò vật chất và ý thức đều tham gia vào quá trình vận động của thế giới, có vị trí và vai trò ngang nhau, không có cái nào quyết định cái nào?","o":["Chủ nghĩa duy vật cổ đại.","Chủ nghĩa duy vật biện chứng.","Thuyết nhị nguyên.","Chủ nghĩa duy tâm khách quan."],"a":2},{"n":126,"q":"Đâu là quan điểm chủ nghĩa duy vật lịch sử về mối quan hệ giữa đời sống vật chất và đời sống tinh thần của con người?","o":["Đời sống tinh thần là nền tảng phát triển của đời sống vật chất.","Phải tìm nguồn gốc sâu xa của văn hóa, tư tưởng từ trong đầu óc con người.","Đời sống tinh thần của xã hội hình thành và phát triển trên cơ sở đời sống vật chất.","Đời sống tinh thần độc lập với đời sống vật chất."],"a":2},{"n":127,"q":"Đối tượng nghiên cứu của triết học Mác – Lênin được hiểu đúng nhất là gì?","o":["Nghiên cứu riêng đạo đức và hành vi của con người.","Nghiên cứu riêng các quy luật vận động của xã hội.","Nghiên cứu riêng sự cấu tạo và biến đổi của giới tự nhiên.","Nghiên cứu mối quan hệ giữa vật chất và ý thức trên lập trường duy vật biện chứng, đồng thời nghiên cứu những quy luật vận động, phát triển chung nhất của tự nhiên, xã hội và tư duy."],"a":3},{"n":128,"q":"Trong xã hội, giai cấp nắm quyền lực nhà nước là giai cấp nào?","o":["Giai cấp chiếm thiểu số của xã hội.","Giai cấp nắm quyền sở hữu tư liệu sản xuất của xã hội.","Giai cấp làm ra của cải vật chất cho xã hội.","Giai cấp chiếm số lượng đông đảo về nhân lực trong xã hội."],"a":1},{"n":129,"q":"Đâu là quan điểm của chủ nghĩa duy vật biện chứng?","o":["Tuyệt đối hoá vai trò của vật chất, phủ nhận tính độc lập tương đối của ý thức.","Khẳng định vật chất quyết định nguồn gốc, nội dung, bản chất và sự vận động, phát triển của ý thức.","Phủ nhận tính độc lập tương đối của ý thức.","Tuyệt đối hoá vai trò của ý thức."],"a":1},{"n":130,"q":"Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam hiện nay, quá trình sản xuất và tiêu dùng tuy có mục đích trái ngược nhau nhưng lại là điều kiện tồn tại của nhau. Hiện tượng này phản ánh trực tiếp nội dung triết học nào sau đây?","o":["Hai yếu tố tồn tại biệt lập, không có sự ràng buộc lẫn nhau.","Hai mặt đối lập tạo thành một mâu thuẫn biện chứng.","Hai mặt đồng nhất hoàn toàn về bản chất và khuynh hướng vận động.","Hai mặt đối lập luôn triệt tiêu lẫn nhau một cách tuyệt đối."],"a":1},{"n":131,"q":"Tại sao phương pháp siêu hình thường được ví với cách nhìn “chỉ thấy cây mà không thấy rừng”?","o":["Vì phương pháp này khẳng định mọi sự vật đều vận động và phát triển.","Vì phương pháp này chú trọng xem xét sự vật trong tính chỉnh thể và các mối liên hệ.","Vì phương pháp này luôn xem xét nguyên nhân bên trong của sự vật.","Vì phương pháp này thường tách sự vật khỏi những mối liên hệ với các sự vật khác, chỉ xem xét từng mặt riêng biệt."],"a":3},{"n":132,"q":"Hình thái ý thức xã hội nào phản ánh hư ảo sức mạnh của giới tự nhiên bên ngoài lẫn các quan hệ xã hội vào đầu óc con người?","o":["Ý thức tôn giáo.","Ý thức pháp luật.","Ý thức đạo đức.","Ý thức chính trị."],"a":0},{"n":133,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, sự phân biệt giữa chất và lượng của sự vật, hiện tượng có tính chất nào sau đây?","o":["Mang tính bất biến, không bao giờ chuyển hóa cho nhau.","Mang tính tương đối, tùy thuộc vào từng mối liên hệ cụ thể.","Mang tính tuyệt đối, tách rời nhau trong mọi mối liên hệ.","Mang tính chủ quan, do ý thức con người tự quy định."],"a":1},{"n":134,"q":"Đâu KHÔNG phải là biện pháp xây dựng đời sống tinh thần ở Việt Nam hiện nay?","o":["Không chủ quan, nóng vội trong việc xóa bỏ những tư tưởng lạc hậu.","Đề cao nhiệm vụ giáo dục các giá trị đạo đức lành mạnh.","Xóa bỏ tất cả các giá trị văn hóa truyền thống.","Xóa bỏ dần dần những tư tưởng phong tục tập quán lạc hậu."],"a":2},{"n":135,"q":"Vì sao chủ nghĩa duy vật thời cổ đại thường mang tính trực quan, chất phác?","o":["Vì các nhà triết học thường dựa vào quan sát trực tiếp và đồng nhất vật chất với một hoặc một số dạng tồn tại cụ thể của nó.","Vì các nhà triết học cổ đại cho rằng ý thức quyết định vật chất.","Vì chủ nghĩa duy vật cổ đại đã vận dụng đầy đủ thành tựu khoa học hiện đại.","Vì các nhà triết học cổ đại phủ nhận sự tồn tại của thế giới vật chất."],"a":0},{"n":136,"q":"Theo định nghĩa vật chất của Lênin, khẳng định nào sau đây là đúng?","o":["Vật chất tồn tại phụ thuộc ý thức con người.","Vật chất tồn tại bên ngoài ý thức con người và thông qua các dạng cụ thể.","Đồng nhất vật chất với một dạng cụ thể của vật chất.","Vật chất tồn tại vĩnh viễn, tách rời với các dạng cụ thể của vật chất."],"a":1},{"n":137,"q":"Từ nguyên nhân sâu xa dẫn đến sự phân hóa giai cấp trong lịch sử, bài học kinh nghiệm rút ra trong quá trình phát triển kinh tế - xã hội hiện nay là gì?","o":["Xóa bỏ hoàn toàn mọi hình thức sở hữu tư nhân ngay từ giai đoạn đầu của nền kinh tế thị trường.","Muốn giải quyết các vấn đề xã hội và phân hóa giàu nghèo, trước hết phải chú trọng thúc đẩy lực lượng sản xuất phát triển.","Chỉ cần thay đổi các chính sách phân phối lại của kiến trúc thượng tầng mà không cần quan tâm đến sản xuất vật chất.","Lấy các yếu tố tinh thần và văn hóa làm động lực quyết định duy nhất để xóa bỏ giai cấp."],"a":1},{"n":138,"q":"Điền vào chỗ trống: Theo quan niệm của chủ nghĩa Mác-Lênin “Về bản chất, nhà nước là một tổ chức chính trị của … về mặt kinh tế nhằm bảo vệ trật tự hiện hành và đàn áp sự phản kháng của các giai cấp khác”.","o":["Giai cấp thống trị.","Tất cả lực lượng tiến bộ trong xã hội.","Giai cấp bị trị.","Các tầng lớp xã hội trung gian."],"a":0},{"n":139,"q":"Đâu là yếu tố động nhất, cách mạng nhất trong tư liệu sản xuất?","o":["Đối tượng lao động.","Công cụ lao động.","Đối tượng lao động và phương tiện lao động.","Phương tiện lao động."],"a":1},{"n":140,"q":"Cơ sở hạ tầng là khái niệm dùng để chỉ những yếu tố nào?","o":["Toàn bộ cơ sở hạ tầng vật chất - kỹ thuật của một khu dân cư nhất định.","Toàn bộ đất đai, máy móc, phương tiện để sản xuất và những quan hệ sản xuất hợp thành cơ cấu kinh tế của một xã hội nhất định.","Toàn bộ những quan hệ sản xuất của một xã hội trong sự vận động hiện thực của chúng hợp thành cơ cấu kinh tế của xã hội đó.","Toàn bộ đất đai, máy móc, phương tiện để sản xuất."],"a":2},{"n":141,"q":"Quy luật chuyển hóa từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại yêu cầu trong hoạt động nhận thức và thực tiễn, chúng ta cần phải làm gì?","o":["Chú trọng cả lượng và chất.","Tuân theo khuynh hướng tả khuynh.","Chỉ chú trọng về mặt chất.","Chỉ chú trọng về mặt lượng."],"a":0},{"n":142,"q":"Chủ nghĩa duy vật biện chứng quan niệm về nguồn gốc sâu xa của sự vận động phát triển của sự vật, hiện tượng như thế nào?","o":["Do mâu thuẫn bên trong sự vật, hiện tượng.","Do những nguyên nhân không cơ bản tạo ra.","Do mâu thuẫn bên ngoài của sự vật, hiện tượng.","Do mâu thuẫn giữa lực lượng vật chất và lực lượng tinh thần."],"a":0},{"n":143,"q":"Giai cấp lãnh đạo cách mạng xã hội?","o":["Là giai cấp bảo thủ.","Là giai cấp đại diện cho xu hướng phản cách mạng.","Là giai cấp có hệ tư tưởng lạc hậu.","Là giai cấp có hệ tư tưởng tiến bộ, đại diện cho xu hướng phát triển của xã hội, cho phương thức sản xuất tiến bộ."],"a":3},{"n":144,"q":"Trường phái triết học nào quan niệm: “Trong nhận thức và hoạt động thực tiễn phải lấy hiện thực khách quan làm căn cứ”?","o":["Chủ nghĩa duy vật biện chứng.","Chủ nghĩa kinh nghiệm.","Chủ nghĩa duy tâm.","Chủ nghĩa duy vật siêu hình."],"a":0},{"n":145,"q":"Trong nhận thức và thực tiễn, nếu tuyệt đối hóa kinh tế, hạ thấp và phủ nhận yếu tố chính trị là rơi vào quan điểm nào?","o":["Quan điểm lịch sử - cụ thể.","Quan điểm phát triển.","Quan điểm duy vật tầm thường.","Quan điểm toàn diện."],"a":2},{"n":146,"q":"Câu tục ngữ “Gần mực thì đen, gần đèn thì rạng” phản ánh điều gì?","o":["Con người là chủ thể của lịch sử.","Môi trường xã hội không ảnh hưởng tới nhân cách của con người.","Môi trường xã hội ảnh hưởng tới nhân cách của con người.","Con người không thể sáng tạo ra lịch sử."],"a":2},{"n":147,"q":"Nhân tố nào quyết định nhất đến xu hướng phát triển của các hình thái kinh tế - xã hội?","o":["Quy luật khách quan.","Sự tác động của tình hình quốc tế đối với tiến trình phát triển của mỗi cộng đồng người trong lịch sử.","Ý chí của nhân dân.","Ý thức chủ quan của giai cấp nắm quyền lực nhà nước."],"a":0},{"n":148,"q":"Trong hoạt động nhận thức và thực tiễn khi nghiên cứu cặp phạm trù tất nhiên và ngẫu nhiên, chúng ta cần làm gì?","o":["Phủ nhận, gạt bỏ cái ngẫu nhiên.","Chỉ căn cứ vào cái ngẫu nhiên mà không quan tâm đến cái tất nhiên.","Phủ nhận, gạt bỏ cái tất nhiên.","Phải căn cứ vào cái tất nhiên nhưng đồng thời phải tính đến cái ngẫu nhiên."],"a":3},{"n":149,"q":"Sau khi phân tích về quy luật phát triển không đồng đều của các nước đế quốc đầu thế kỷ XX, Lênin đã chỉ ra cách mạng xã hội có thể xảy ra và thành công ở đâu?","o":["Chỉ ở các nước nghèo Phương Đông.","Chỉ ở các nước tư bản phát triển cao.","Các nước tư bản trung bình, thậm chí chưa trải qua tư bản chủ nghĩa.","Chỉ ở các nước tư bản Châu Âu."],"a":2},{"n":150,"q":"Đâu không phải là quan điểm của chủ nghĩa duy vật biện chứng về mối quan hệ nội dung và hình thức?","o":["Hình thức quyết định nội dung.","Hình thức chỉ phương thức tồn tại, biểu hiện và phát triển của sự vật, hiện tượng.","Nội dung quy định hình thức.","Nội dung là phạm trù chỉ tất cả các mặt, yếu tố tạo nên sự vật."],"a":0},{"n":151,"q":"Nhận định sau thể hiện sự hạn chế của phương pháp tư duy nào trong nghiên cứu triết học? “Mọi sự vật trong xã hội đều tồn tại độc lập, không có mối liên hệ với nhau. Muốn hiểu một hiện tượng chỉ cần nghiên cứu riêng hiện tượng đó, không cần xem xét các yếu tố khác”.","o":["Phương pháp siêu hình.","Phương pháp biện chứng duy tâm.","Phương pháp phân tích hệ thống theo quan điểm toàn diện.","Phương pháp biện chứng duy vật."],"a":0},{"n":152,"q":"Vận dụng quan điểm triết học Mác- Lênin về bản chất của con người, cần làm gì để phát triển nhân cách thế hệ trẻ Việt Nam hiện nay?","o":["Xây dựng môi trường gia đình, nhà trường và xã hội lành mạnh.","Chỉ tập trung rèn luyện thể chất, xem nhẹ giáo dục đạo đức","Tách rời cá nhân khỏi tập thể để phát huy tự do tuyệt đối.","Đề cao lợi ích cá nhân làm động lực phát triển duy nhất."],"a":0},{"n":153,"q":"Cơ sở hạ tầng trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam hiện nay có đặc điểm gì?","o":["Gắn với cơ cấu kinh tế nhiều thành phần trong đó thành phần kinh tế có vốn đầu tư từ nước ngoài giữ vai trò là nền tảng","Gắn với cơ cấu kinh tế ít thành phần trong đó kinh tế tư nhân giữ vai trò là nền tảng","Gắn với cơ cấu kinh tế nhiều thành phần trong đó kinh tế nhà nước giữ vai trò là nền tảng","Gắn với cơ cấu kinh tế nhiều thành phần trong đó kinh tế tư nhân giữ vai trò là nền tảng"],"a":2},{"n":154,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nội dung nào sau đây không thuộc yêu cầu phương pháp luận của nguyên tắc thực tiễn?","o":["Tách lý luận khỏi thực tiễn","Gắn lý luận với thực tiễn","Coi trọng tổng kết thực tiễn","Yêu cầu xem xét sự vật, hiện tượng phải luôn gắn với nhu cầu của thực tiễn"],"a":0},{"n":155,"q":"Theo quan điểm của chủ nghĩa duy vật lịch sử, cần điền cụm từ nào vào chỗ trống để hoàn thiện luận điểm: “Trong tính hiện thực của nó, bản chất con người là…”?","o":["Tổng hòa các quan hệ tự nhiên","Tổng hòa các quan hệ kinh tế","Tổng hòa những quan hệ tôn giáo","Tổng hòa những quan hệ xã hội"],"a":3},{"n":156,"q":"Từ mối quan hệ giữa lãnh tụ và quần chúng nhân dân, chúng ta phải làm gì?","o":["Tuyệt đối hóa vai trò của lãnh tụ","Tách rời mối quan hệ giữa lãnh tụ và quần chúng nhân dân","Kết hợp hài hòa, khoa học vai trò quần chúng nhân dân và lãnh tụ","Tuyệt đối hóa vai trò của quần chúng nhân dân"],"a":2},{"n":157,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, nguyên nhân được hiểu là?","o":["Là cái có sau kết quả","Đồng nhất với nguyên cớ và điều kiện","Là một sự vật, hiện tượng sinh ra sự vật hiện tượng khác","Là phạm trù chỉ sự tác động lẫn nhau giữa các mặt hay giữa các sự vật nhằm gây ra một sự biến đổi nhất định"],"a":3},{"n":158,"q":"Quan hệ sản xuất “đi sau” hay “vượt trước” trình độ phát triển của lực lượng sản xuất thể hiện điều gì?","o":["Lực lượng sản xuất quyết định tính chất, trình độ của quan hệ sản xuất","Quan hệ sản xuất sẽ hỗ trợ lực lượng sản xuất phát triển","Sự phù hợp của quan hệ sản xuất với lực lượng sản xuất","Sự không phù hợp của quan hệ sản xuất với lực lượng sản xuất"],"a":3},{"n":159,"q":"Quan hệ sản xuất nào giữ vai trò chủ đạo và là đặc trưng cho phương thức sản xuất của xã hội đó?","o":["Quan hệ sản xuất thống trị","Quan hệ sản xuất tàn dư","Quan hệ sản xuất quá độ","Quan hệ sản xuất mầm mống"],"a":0},{"n":160,"q":"Mối quan hệ giữa lực lượng sản xuất và quan hệ sản xuất biểu hiện cặp phạm trù nào trong lĩnh vực kinh tế?","o":["Cái riêng- cái chung","Tất nhiên - ngẫu nhiên","Nội dung - hình thức","Nguyên nhân - kết quả"],"a":2},{"n":161,"q":"Theo chủ nghĩa duy vật lịch sử, quan điểm nào đúng?","o":["Tồn tại xã hội phụ thuộc hoàn toàn vào ý thức xã hội","Tồn tại xã hội quyết định ý thức xã hội","Tồn tại xã hội độc lập với ý thức xã hội","Ý thức xã hội quyết định tồn tại xã hội"],"a":1},{"n":162,"q":"Chỉ ra quan điểm của chủ nghĩa duy vật biện chứng về mối quan hệ giữa nguyên nhân và kết quả?","o":["Các kết quả chỉ do một nguyên nhân tạo thành","Các nguyên nhân chỉ sinh ra được một kết quả","Nguyên nhân không ảnh hưởng đến kết quả","Nguyên nhân sinh ra kết quả"],"a":3},{"n":163,"q":"Đặc điểm của quần chúng nhân dân theo quan niệm của chủ nghĩa duy vật lịch sử?","o":["Phụ thuộc hoàn toàn vào lãnh tụ","Phụ thuộc hoàn toàn vào giai cấp thống trị","Phụ thuộc hoàn toàn vào các cá nhân kiệt xuất","Là người sáng tạo chân chính ra lịch sử"],"a":3},{"n":164,"q":"Lựa chọn câu trả lời đúng nhất theo quan điểm của chủ nghĩa duy vật biện chứng?","o":["Thế giới không có tính thống nhất vật chất","Thế giới thống nhất do ý niệm tuyệt đối","Thế giới thống nhất ở tính vật chất của nó","Thế giới thống nhất do ý muốn chủ quan của con người"],"a":2},{"n":165,"q":"Đâu KHÔNG phải là quan điểm của chủ nghĩa duy vật lịch sử?","o":["Quan hệ sản xuất tác động trở lại lực lượng sản xuất","Tương ứng với thực trạng phát triển nhất định của lực lượng sản xuất tất yếu đòi hỏi phải có quan hệ sản xuất phù hợp","Lực lượng sản xuất và quan hệ sản xuất tồn tại trong tính quy định, thống nhất với nhau","Quan hệ sản xuất có vai trò quyết định đối với trình độ phát triển của lực lượng sản xuất"],"a":3},{"n":166,"q":"Nguyên nhân của mâu thuẫn đối kháng giữa các giai cấp là?","o":["Sự đối lập nhau về lợi ích cơ bản - lợi ích kinh tế","Sự đối lập nhau về tư tưởng","Sự đối lập nhau về tư tưởng, văn hoá và lối sống","Sự đối lập nhau về văn hóa"],"a":0},{"n":167,"q":"Theo chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là SAI?","o":["Nội dung quy định hình thức","Sự thống nhất giữa nội dung và hình thức mang tính tạm thời","Nội dung và hình thức luôn luôn phù hợp với nhau","Nội dung và hình thức không tách rời nhau"],"a":2},{"n":168,"q":"C.Mác dự báo “tri thức trở thành lực lượng sản xuất trực tiếp” đang trở thành sự thật trong xã hội của thế kỷ XXI, minh chứng cho điều gì?","o":["Tính kế thừa của ý thức xã hội","Tính lạc hậu của ý thức xã hội đối với tồn tại xã hội","Tính tác động trở lại của ý thức xã hội đối với tồn tại xã hội","Tính vượt trước của ý thức xã hội đối với tồn tại xã hội"],"a":3},{"n":169,"q":"Chọn đáp án đúng nhất, điền từ vào chỗ trống: “Dân tộc là một cộng đồng thống nhất về….”","o":["Ngôn ngữ","Chính trị","Tư tưởng","Phong cách"],"a":0},{"n":170,"q":"Điền vào chỗ trống, C.Mác khẳng định: “Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì mà là ở chỗ chúng sản xuất bằng cách nào, với những … nào”?","o":["Quan hệ sản xuất","Đối tượng lao động","Tư liệu lao động","Phương tiện lao động"],"a":2},{"n":171,"q":"Nghiên cứu mối quan hệ giữa vật chất và ý thức cho thấy trong hoạt động nhận thức và thực tiễn chúng ta phải làm gì?","o":["Xuất phát từ ý muốn của con người, phát huy tính năng động chủ quan","Tôn trọng tính khách quan kết hợp với phát huy tính năng động sáng tạo","Chỉ cần xuất phát từ ý muốn chủ quan của con người","Xuất phát từ mong muốn chủ quan của con người mà không cần quan tâm đến hoàn cảnh"],"a":1},{"n":172,"q":"Biểu hiện trong tính lạc hậu của ý thức xã hội là gì?","o":["Ý thức xã hội có thể vượt trước tồn tại xã hội","Ý thức xã hội có thể tác động trở lại tồn tại xã hội","Tồn tại của xã hội cũ đã mất đi song ý thức xã hội do xã hội đó sản sinh ra vẫn còn tồn tại","Các hình thái ý thức xã hội tác động qua lại với nhau"],"a":2},{"n":173,"q":"Quy luật từ những sự thay đổi về lượng dẫn đến những sự thay đổi về chất có vị trí như thế nào?","o":["Vạch ra khuynh hướng vận động, phát triển của sự vật, hiện tượng","Vạch ra cách thức vận động, phát triển của sự vật, hiện tượng","Chỉ ra nguồn gốc của sự vận động, phát triển của sự vật hiện tượng","Là hạt nhân của phép biện chứng"],"a":1},{"n":174,"q":"Hiện tượng tiêu cực như \"lối sống thực dụng, ích kỷ\" gia tăng trong một bộ phận giới trẻ hiện nay, nguyên nhân cốt lõi xuất phát từ đâu?","o":["Do ý chí tự do tuyệt đối của cá nhân không chịu bất kỳ sự ràng buộc nào.","Do sự biến động và những tác động tiêu cực từ hệ thống các quan hệ xã hội","Do yếu tố di truyền sinh học bẩm sinh của từng cá nhân từ khi sinh ra.","Do sự chi phối hoàn toàn của các hiện tượng tâm lý siêu nhiên."],"a":1},{"n":175,"q":"Đâu KHÔNG phải là quan điểm của chủ nghĩa duy vật biện chứng về tất nhiên và ngẫu nhiên?","o":["Có thể chỉ ra tất nhiên bằng cách nghiên cứu những ngẫu nhiên mà tất nhiên phải đi qua","Không nên bỏ qua ngẫu nhiên mà phải có những phương án dự phòng trường hợp các sự cố ngẫu nhiên bất ngờ xuất hiện","Tất nhiên tồn tại độc lập với ngẫu nhiên","Cần phải căn cứ vào cái tất nhiên chứ không thể dựa hoàn toàn vào cái ngẫu nhiên"],"a":2},{"n":176,"q":"Trong định nghĩa vật chất, Lênin khẳng định vật chất được cảm giác của con người chép lại, chụp lại, phản ánh là muốn khẳng định điều gì?","o":["Con người có khả năng nhận thức được thế giới khách quan","Ý thức có trước vật chất","Ý thức là sự phản ánh nguyên vẹn vật chất","Con người không thể nhận thức được thế giới khách quan"],"a":0},{"n":177,"q":"Mâu thuẫn nào tồn tại trong cả quá trình vận động và phát triển của sự vật hiện tượng?","o":["Mâu thuẫn không cơ bản","Mâu thuẫn thứ yếu","Mâu thuẫn bên ngoài","Mâu thuẫn cơ bản"],"a":3},{"n":178,"q":"Nội dung “Được đem lại cho con người trong cảm giác” trong định nghĩa vật chất của Lênin diễn tả điều gì?","o":["Ý thức là sự phản ánh lại vật chất","Con người không có khả năng nhận thức thế giới vật chất","Vật chất và ý thức tồn tại độc lập với nhau","Ý thức có trước vật chất"],"a":0},{"n":179,"q":"Khái niệm kiến trúc thượng tầng dùng để chỉ những yếu tố nào?","o":["Toàn bộ thiết chế chính trị - xã hội","Toàn bộ thiết chế chính trị của xã hội","Toàn bộ những quan điểm, tư tưởng xã hội với những thiết chế xã hội tương ứng cùng những quan hệ nội tại của thượng tầng hình thành trên một cơ sở hạ tầng nhất định.","Toàn bộ thiết chế chính trị và pháp luật của xã hội"],"a":2},{"n":180,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, phủ định là gì?","o":["Là sự phủ nhận một luận điểm nào đó","Là sự thay thế sự vật này bằng sự vật khác trong quá trình phát triển","Là sự thay thế sự vật do sự tác động của nguyên nhân bên ngoài","Là sự xoá bỏ, thủ tiêu hoàn toàn sự tồn tại của sự vật cũ"],"a":1},{"n":181,"q":"Khái niệm“phương thức sản xuất” dùng để chỉ nội dung nào sau đây?","o":["Cơ chế vận hành kinh tế trong các điều kiện lịch sử của xã hội","Là các phương tiện sản xuất ra của cải vật chất trong một giai đoạn lịch sử nhất định của xã hội loài người","Quá trình sản xuất ra của cải vật chất trong một giai đoạn lịch sử nhất định","Cách thức tiến hành sản xuất ra của cải vật chất trong một giai đoạn lịch sử nhất định của xã hội loài người"],"a":3},{"n":182,"q":"Theo chủ nghĩa duy vật lịch sử, quan điểm nào đúng?","o":["Muốn nhận thức và cải tạo xã hội phải bắt đầu từ xây dựng quan hệ sản xuất","Muốn nhận thức và cải tạo xã hội, xây dựng xã hội mới phải tuyệt đối hoá vai trò quyết định quan hệ sản xuất và kiến trúc thượng tầng","Muốn nhận thức và cải tạo xã hội cũ phải bắt đầu từ việc xây dựng và phát triển kiến trúc thượng tầng","Muốn nhận thức và cải tạo xã hội cũ, xây dựng xã hội mới phải bắt đầu từ sự phát triển của lực lượng sản xuất"],"a":3},{"n":183,"q":"Thành ngữ nào sau đây KHÔNG phản ánh nội dung của quy luật chuyển hóa từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại?","o":["Nước chảy đá mòn","Tích tiểu thành đại","Có công mài sắt có ngày nên kim","Có đi có lại mới toại lòng nhau"],"a":3},{"n":184,"q":"Trường phái triết học nào đồng nhất vật chất với một vài dạng cụ thể của vật chất?","o":["Chủ nghĩa duy tâm","Chủ nghĩa duy vật thế kỷ XVII-XVIII","Chủ nghĩa duy vật biện chứng","Chủ nghĩa duy vật thời cổ đại"],"a":3},{"n":185,"q":"Kết cấu theo chiều dọc (chiều sâu) của ý thức gồm những yếu tố nào?","o":["Cảm giác, khái niệm, phán đoán","Tri thức, niềm tin, ý chí","Phán đoán, suy luận","Tự ý thức, tiềm thức, vô thức"],"a":3},{"n":186,"q":"Định nghĩa vật chất của V.I. Lênin đã khắc phục được hạn chế căn bản nào của chủ nghĩa duy vật trước Mác?","o":["Đồng nhất vật chất nói chung với một hoặc một số dạng tồn tại cụ thể của nó.","Tuyệt đối hóa vai trò của cảm giác và ý thức con người đối với thế giới.","Phủ nhận hoàn toàn sự tồn tại khách quan của thế giới tự nhiên.","Tách rời quá trình nhận thức của con người khỏi hoạt động thực tiễn."],"a":0},{"n":187,"q":"Nội dung cơ bản trong tính kế thừa của ý thức xã hội là gì?","o":["Ý thức xã hội tác động trở lại tồn tại xã hội","Tư tưởng của thời đại sau phủ định sạch trơn với tư tưởng của thời đại trước đó","Ý thức xã hội có thể vượt trước tồn tại xã hội","Tư tưởng của thời đại sau dựa vào những tiền đề tư tưởng đã có trong giai đoạn lịch sử trước đó"],"a":3},{"n":188,"q":"Yếu tố nào đang đóng vai trò là \"chất xúc tác\" mang tính quyết định làm thay đổi tận gốc năng suất lao động và phương thức sản xuất của nhân loại hiện nay?","o":["Tài nguyên thiên nhiên chưa qua khai thác và chế biến công nghiệp.","Khoa học khi thâm nhập trực tiếp vào quá trình sản xuất, trở thành \"lực lượng sản xuất trực tiếp\" thông qua hệ thống công nghệ thông minh.","Số lượng thuần túy của lực lượng lao động phổ thông không có trình độ chuyên môn.","Công cụ lao động thủ công truyền thống được cải tiến bằng sức cơ bắp."],"a":1},{"n":189,"q":"Để chuyển từ học lực trung bình lên xuất sắc, sinh viên cần vận dụng quy luật lượng – chất như thế nào?","o":["Giữ nguyên cách học cũ vì kết quả sẽ tự động thay đổi theo thời gian.","Bỏ qua các môn đại cương, chỉ tập trung vào một môn chuyên ngành duy nhất.","Chỉ cần học dồn ép trong vài tuần cuối khóa để nhanh chóng đạt kết quả cao.","Kiên trì tích lũy kiến thức, kỹ năng và chủ động nắm bắt thời cơ bứt phá."],"a":3},{"n":190,"q":"Lựa chọn cụm từ đúng điền vào chỗ trống theo quan điểm của chủ nghĩa duy vật biện chứng: “Muốn xác định nguyên nhân của một hiện tượng nào đó, chúng ta phải tìm những mối liên hệ giữa những sự kiện xảy ra …”?","o":["Sau khi sự vật, hiện tượng xuất hiện","Đồng thời với hiện tượng này","Trong khi hiện tượng này xuất hiện","Trước khi hiện tượng này xuất hiện"],"a":3},{"n":191,"q":"Trong thời kỳ quá độ lên chủ nghĩa xã hội, để xây dựng cơ sở hạ tầng và kiến trúc thượng tầng xã hội chủ nghĩa, trước hết cần phải làm gì?","o":["Coi văn hóa là động lực, là nền tảng tinh thần để phát triển xã hội","Phát triển kinh tế thị trường theo định hướng xã hội chủ nghĩa","Theo khuynh hướng chủ quan, duy ý chí","Nôn nóng bất chấp các quy luật khách quan"],"a":1},{"n":192,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, bản chất của ý thức là gì?","o":["Ý thức là sự phản ánh nguyên xi hiện thực khách quan vào bộ óc con người","Ý thức là sự phản ánh của mọi dạng vật chất","Ý thức là sự phản ánh sáng tạo hiện thực khách quan vào bộ óc con người","Ý thức là thực thể tinh thần tồn tại độc lập với thế giới vật chất"],"a":2},{"n":193,"q":"Trong thời kỳ quá độ lên chủ nghĩa xã hội, nền tảng chính trị - xã hội của kiểu nhà nước vô sản là khối liên minh giữa:","o":["Đội ngũ doanh nhân với giai cấp nông dân và đội ngũ trí thức","Giai cấp công nhân với giai cấp nông dân và tầng lớp trí thức","Giai cấp công nhân với giai cấp tư sản và các tầng lớp nhân dân lao động","Giai cấp nông dân với tầng lớp trí thức và các chủ thể kinh tế tư nhân"],"a":1},{"n":194,"q":"Chỉ ra đặc điểm chung của quan niệm duy vật về vật chất ở thời kỳ cổ đại?","o":["Đồng nhất vật chất nói chung với ý niệm tuyệt đối","Đồng nhất vật chất với khối lượng","Đồng nhất vật chất nói chung với một dạng cụ thể hữu hình, cảm tính của vật chất","Đồng nhất vật chất với thực tại khách quan tồn tại độc lập với cảm giác"],"a":2},{"n":195,"q":"Chọn câu trả lời đúng nhất về “mối liên hệ”?","o":["Chỉ những sự ràng buộc nhưng không chuyển hoá lẫn nhau.","Chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng giữa các đối tượng với nhau","Chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau bên trong đối tượng","Chỉ các mối ràng buộc tương hỗ, quy định và ảnh hưởng lẫn nhau giữa các yếu tố, bộ phận trong một đối tượng hoặc giữa các đối tượng với nhau."],"a":3},{"n":196,"q":"Chủ thể chân chính sáng tạo ra lịch sử là những ai?","o":["Một số các vĩ nhân","Giai cấp thống trị","Quần chúng nhân dân","Một số các lãnh tụ"],"a":2},{"n":197,"q":"Trong giai đoạn 1975 - 1986, Đảng và Nhà nước ta đã nhận thức và vận dụng quy luật quan hệ sản xuất phù hợp với trình độ của lực lượng sản xuất như thế nào?","o":["Quán triệt quan điểm thực tiễn trong nhận thức và vận dụng","Nhận thức và vận dụng phù hợp","Nhận thức và vận dụng một cách linh hoạt","Nhận thức và vận dụng chưa phù hợp"],"a":3},{"n":198,"q":"Điền vào chỗ trống: Đảng Cộng sản Việt Nam đã chỉ ra “Con đường đi lên chủ nghĩa xã hội ở Việt Nam là sự phát triển quá độ lên chủ nghĩa xã hội, bỏ qua chế độ …”?","o":["Cộng sản chủ nghĩa","Phong kiến","Chiếm hữu nô lệ","Tư bản chủ nghĩa"],"a":3},{"n":199,"q":"Khi kết quả học tập của lớp giảm sút, thay vì chỉ quy lỗi cho ý thức học sinh, giáo viên đã khảo sát đồng bộ nhiều yếu tố như: phương pháp giảng dạy, nội dung bài học, sự phối hợp của gia đình và môi trường lớp học. Cách tiếp cận này thể hiện phương pháp tư duy nào sau đây?","o":["Phương pháp kinh nghiệm chủ nghĩa vì chủ yếu dựa vào những biểu hiện bên ngoài của hoạt động học tập.","Phương pháp siêu hình vì xem xét các yếu tố cấu thành hoạt động học tập một cách tách biệt.","Phương pháp biện chứng vì xem xét kết quả học tập trong mối liên hệ, tác động qua lại giữa nhiều yếu tố và điều kiện cụ thể.","Phương pháp duy tâm vì coi ý thức và động cơ học tập là yếu tố quyết định duy nhất đến kết quả học tập."],"a":2},{"n":200,"q":"Quan niệm của chủ nghĩa duy vật lịch sử về đối tượng của cách mạng xã hội?","o":["Là những giai cấp và những lực lượng đối lập cần phải đánh đổ của cách mạng","Là lực lượng đông đảo nhất của xã hội","Là lực lượng luôn đảm bảo lợi ích cho người dân","Là giai cấp có hệ tư tưởng tiến bộ, đại diện cho xu hướng phát triển của xã hội"],"a":0},{"n":201,"q":"Chọn phương án trả lời SAI: Sự phù hợp của quan hệ sản xuất với lực lượng sản xuất đã mang lại điều gì?","o":["Đem lại năng suất, hiệu quả của nền sản xuất vật chất","Không kích thích được sự sáng tạo của người lao động","Làm cho lực lượng sản xuất phát triển","Tạo điều kiện cho người lao động sáng tạo trong sản xuất và hưởng thụ thành quả vật chất và tinh thần cao"],"a":1},{"n":202,"q":"Ý nghĩa phương pháp luận của học thuyết hình thái kinh tế - xã hội đối với sự nghiệp đổi mới ở Việt Nam là gì?","o":["Cung cấp giải pháp kỹ thuật cụ thể cho từng ngành công nghiệp","Phủ nhận tính kế thừa các thành tựu của cuộc cách mạng công nghệ","Cơ sở lý luận khoa học cho con đường quá độ lên CNXH bỏ qua TBCN","Đòi hỏi áp dụng máy móc mô hình phát triển của các nước tư bản"],"a":2},{"n":203,"q":"Câu tục ngữ “Mưa dầm thấm lâu” thuộc về nội dung của quy luật nào?","o":["Quy luật thống nhất và đấu tranh của các mặt đối lập","Không thuộc về quy luật nào","Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại","Quy luật phủ định của phủ định"],"a":2},{"n":204,"q":"Vì sao trong công cuộc xây dựng CNXH ở nước ta phải kiên quyết đấu tranh chống các tàn dư tư tưởng phong kiến?","o":["Vì mọi tư tưởng cũ đều không thể cải tạo được dưới mọi hình thức","Vì tư tưởng phong kiến đã biến mất hoàn toàn không còn ảnh hưởng","Vì chế độ phong kiến vẫn đang giữ vai trò thống trị nền kinh tế","Vì tư tưởng cũ có tính bảo thủ, kìm hãm sự đổi mới phát triển"],"a":3},{"n":205,"q":"Theo chủ nghĩa duy vật biện chứng, nhận định nào sau đây là SAI?","o":["Trong hoạt động thực tiễn cần phải tạo điều kiện thuận lợi để cái đơn nhất bất lợi trở thành cái chung và cái chung có lợi trở thành cái đơn nhất","Cần phải phân biệt rõ cái chung và cái riêng khi phân tích vấn đề","Cần phải vận dụng cái chung cho phù hợp với đặc điểm của từng trường hợp cụ thể","Trong hoạt động thực tiễn cần phải tạo điều kiện để cái đơn nhất có lợi trở thành cái chung và cái chung bất lợi trở thành cái đơn nhất"],"a":0},{"n":206,"q":"Những phát minh của các nhà khoa học cuối thế kỷ XIX đầu thế kỷ XX trong lĩnh vực vật lý học chứng tỏ điều gì?","o":["Vận động bị tiêu tan","Vật chất bị tiêu tan","Giới hạn nhận thức của con người về vật chất bị tiêu tan","Không gian và thời gian bị tiêu tan"],"a":2},{"n":207,"q":"Mối quan hệ giữa lực lượng sản xuất và quan hệ sản xuất được thể hiện như thế nào?","o":["Lực lượng sản xuất quyết định quan hệ sản xuất còn quan hệ sản xuất tác động trở lại lực lượng sản xuất","Quan hệ sản xuất tồn tại độc lập với lực lượng sản xuất","Quan hệ sản xuất quyết định lực lượng sản xuất còn lực lượng sản xuất tác động trở lại quan hệ sản xuất","Quan hệ sản xuất tồn tại song hành với lực lượng sản xuất"],"a":0},{"n":208,"q":"Đâu không phải là đặc điểm của kiến trúc thượng tầng xã hội chủ nghĩa ở Việt Nam?","o":["Nhà nước xã hội chủ nghĩa Việt Nam có vai trò quan trọng trong việc quản lý, chi phối các yếu tố khác của kiến trúc thượng tầng","Hệ tư tưởng của giai cấp tư sản giữ vai trò chủ đạo","Các hình thái ý thức xã hội khác phát triển phong phú và chứa đựng đầy đủ các giá trị của chủ nghĩa xã hội","Hệ tư tưởng của giai cấp công nhân giữ vai trò chủ đạo"],"a":1},{"n":209,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, con đường biện chứng của quá trình nhận thức chân lý diễn ra như thế nào?","o":["Từ tư duy trừu tượng đến trực quan sinh động, từ trực quan sinh động đến thực tiễn","Từ trực quan sinh động đến thực tiễn, từ thực tiễn đến tư duy trừu tượng","Từ trực quan sinh động đến tư duy trừu tượng, từ tư duy trừu tượng đến thực tiễn","Từ nhận thức lý tính đến nhận thức cảm tính"],"a":2},{"n":210,"q":"Trong các yếu tố cấu thành lực lượng sản xuất, yếu tố nào giữ vai trò quyết định?","o":["Phương tiện lao động","Công cụ lao động","Tư liệu sản xuất","Người lao động"],"a":3},{"n":211,"q":"Bằng cách thức nào để con người phản ánh khái quát hiện thực khách quan và trao đổi thông tin với nhau?","o":["Ngôn ngữ","Công cụ lao động và đối tượng lao động","Đối tượng lao động","Công cụ lao động"],"a":0},{"n":212,"q":"Đối tượng mà cách mạng Việt Nam cần phải lật đổ vào nửa đầu thế kỷ XX là?","o":["Giai cấp công nhân và giai cấp tư sản","Tầng lớp trí thức và thực dân phong kiến","Thực dân Pháp và địa chủ phong kiến","Giai cấp nông dân và địa chủ phong kiến"],"a":2},{"n":213,"q":"Tiền đề vật chất nào quyết định sự ra đời của hình thái kinh tế - xã hội cộng sản chủ nghĩa?","o":["Lực lượng sản xuất hiện đại với tính chất tư nhân hóa cao và giai cấp vô sản tiên tiến cách mạng đã phát triển về số lượng và chất lượng","Lực lượng sản xuất hiện đại với tính chất xã hội hóa cao và giai cấp vô sản tiên tiến cách mạng đã phát triển về số lượng và chất lượng","Lực lượng sản xuất hiện đại với tính chất tư nhân hóa cao và giai cấp tư sản tiên tiến cách mạng đã phát triển về số lượng và chất lượng","Lực lượng sản xuất hiện đại với tính chất xã hội hóa cao và giai cấp tư sản tiên tiến cách mạng đã phát triển về số lượng và chất lượng"],"a":1},{"n":214,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, vai trò cơ bản của giai đoạn nhận thức lý tính là gì?","o":["Là sự phản ánh trực tiếp đời sống","Giúp con người có tri thức khoa học và lý luận","Không có đáp án nào đúng","Chỉ giúp con người có tri thức kinh nghiệm"],"a":1},{"n":215,"q":"Theo chủ nghĩa duy vật lịch sử, trong hoạt động nhận thức và thực tiễn chúng ta phải làm gì?","o":["Giải quyết đúng đắn, hài hòa lợi ích cá nhân và lợi ích xã hội","Tách rời giữa lợi ích cá nhân và lợi ích xã hội","Đặt lợi ích xã hội lên trên lợi ích cá nhân","Đặt lợi ích cá nhân lên trên lợi ích xã hội"],"a":0},{"n":216,"q":"Nhà nước vô sản dựa trên chế độ kinh tế nào?","o":["Chế độ kinh tế lấy lợi ích tư nhân làm động lực của sự phát triển","Chế độ công hữu về tư liệu sản xuất","Không dựa trên chế độ kinh tế nào","Chế độ tư hữu về tư liệu sản xuất"],"a":1},{"n":217,"q":"Đâu KHÔNG phải là nội dung của nguyên tắc toàn diện?","o":["Chỉ nhìn một chiều, thấy mặt này mà không thấy mặt khác","Phải rút ra được các mặt, các mối liên hệ tất yếu và nhận thức chúng trong sự thống nhất hữu cơ","Cần xem xét đối tượng này trong mối liên hệ với đối tượng khác","Khi nghiên cứu đối tượng cần đặt nó trong chỉnh thể thống nhất của tất cả các mặt, các mối liên hệ"],"a":0},{"n":218,"q":"Chỉ ra ý nghĩa phương pháp luận được rút ra từ mối quan hệ giữa cái chung và cái riêng?","o":["Muốn rút ra cái chung phải thông qua nhiều cái riêng","Chỉ cần quan tâm đến cái riêng mà không cần quan tâm đến cái chung","Cái chung luôn luôn tồn tại độc lập với cái riêng","Muốn rút ra cái chung không cần phải thông qua cái riêng"],"a":0},{"n":219,"q":"Từ mối quan hệ giữa cơ sở hạ tầng và kiến trúc thượng tầng, rút ra ý nghĩa phương pháp luận?","o":["Tuyệt đối hóa vai trò của chính trị và phủ nhận vai trò của kinh tế","Kinh tế quyết định chính trị và chính trị tác động trở lại đối với kinh tế","Chính trị quyết định kinh tế và kinh tế tác động trở lại đối với chính trị","Tuyệt đối hóa vai trò của kinh tế và phủ nhận vai trò của chính trị"],"a":1},{"n":220,"q":"V.I.Lênin nói rằng: “Sức mạnh của tập quán ở hàng triệu và hàng chục triệu người là sức mạnh ghê gớm nhất” là muốn khẳng định điều gì?","o":["Tính tác động qua lại của các hình thức ý thức xã hội","Tính lạc hậu của ý thức xã hội đối với tồn tại xã hội","Tính vượt trước của ý thức xã hội đối với tồn tại xã hội","Tính kế thừa của ý thức xã hội"],"a":1},{"n":221,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, mặt đối lập có đặc điểm gì?","o":["Là những mặt không có liên hệ với nhau","Là những thuộc tính luôn đồng nhất với nhau","Là những mặt có những thuộc tính, tính chất giống nhau","Là những mặt có những thuộc tính, tính chất trái ngược nhau"],"a":3},{"n":222,"q":"Đặc điểm cơ bản trong mối quan hệ giữa tồn tại xã hội và ý thức xã hội?","o":["Tồn tại xã hội quyết định sự biến đổi của ý thức xã hội và ý thức xã hội không tác động trở lại tồn tại xã hội","Tồn tại xã hội quyết định sự biến đổi của ý thức xã hội","Ý thức xã hội hoàn toàn phụ thuộc một cách thụ động vào tồn tại xã hội","Ý thức xã hội quyết định tồn tại xã hội"],"a":1},{"n":223,"q":"Chỉ ra quan điểm của chủ nghĩa duy vật biện chứng về nguyên nhân và kết quả?","o":["Nguyên nhân xuất hiện sau kết quả","Sự phân biệt giữa nguyên nhân và kết quả mang tính tuyệt đối","Một nguyên nhân chỉ sinh ra một kết quả","Nguyên nhân và kết quả có thể chuyển hóa cho nhau"],"a":3},{"n":224,"q":"Đâu là quan điểm của chủ nghĩa duy vật biện chứng về quy luật thống nhất và đấu tranh của các mặt đối lập?","o":["Trong mâu thuẫn biện chứng sự thống nhất và đấu tranh giữa các mặt đối lập không tách rời nhau","Thống nhất của các mặt đối lập là tuyệt đối, đấu tranh là tương đối","Có thống nhất của các mặt đối lập nhưng không có đấu tranh giữa chúng","Sự thống nhất và đấu tranh của các mặt đối lập luôn tách rời nhau"],"a":0},{"n":225,"q":"Việt Nam lựa chọn con đường quá độ đi lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa được hiểu như thế nào?","o":["Bỏ qua tất cả những thành tựu của chủ nghĩa tư bản","Bỏ qua việc xác lập vị trí thống trị của kiến trúc thượng tầng tư bản chủ nghĩa","Kế thừa tất cả những đặc điểm của chủ nghĩa tư bản","Bỏ qua việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa"],"a":3},{"n":226,"q":"Chức năng cơ bản của triết học Mác – Lênin đối với hoạt động nhận thức và thực tiễn là gì?","o":["Chỉ cung cấp những nguyên tắc đạo đức trong đời sống.","Cung cấp toàn bộ tri thức chuyên ngành về tự nhiên và xã hội.","Thay thế các khoa học chuyên ngành trong nghiên cứu.","Cung cấp thế giới quan duy vật và phương pháp luận biện chứng cho con người."],"a":3},{"n":227,"q":"Quan điểm xuất phát từ thực tế khách quan, tôn trọng khách quan được rút ra từ mối quan hệ biện chứng nào?","o":["Vật chất có trước, ý thức có sau, vật chất quyết định ý thức","Tính chủ quan của ý thức con người","Ý thức có trước, vật chất có sau, ý thức quyết định vật chất","Vật chất và ý thức tồn tại độc lập, không tác động qua lại lẫn nhau"],"a":0},{"n":228,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng về nguyên tắc toàn diện, luận điểm nào sau đây là ĐÚNG?","o":["Là đánh tráo các mối liên hệ cơ bản thành không cơ bản","Đòi hỏi khi nghiên cứu đối tượng cần đặt nó trong chỉnh thể thống nhất của tất cả các mặt, các mối liên hệ","Là chỉ nhìn một chiều mà không thấy mặt khác","Là lắp ghép vô nguyên tắc các mối liên hệ trái ngược nhau"],"a":1},{"n":229,"q":"Theo quan điểm triết học Mác – Lênin, khẳng định nào sau đây là SAI?","o":["Để nhận thức được sự vật thì phải tìm ra nguyên nhân xuất hiện của nó","Trong quá trình phân tích kết quả, cần phân loại nguyên nhân cơ bản và nguyên nhân không cơ bản","Muốn loại bỏ một sự vật thì phải loại bỏ nguyên nhân sinh ra nó","Trong quá trình nhận thức sự vật không cần phải phân loại nguyên nhân cơ bản và nguyên nhân không cơ bản"],"a":3},{"n":230,"q":"Từ quy luật quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng, để phát triển nền kinh tế nhiều thành phần ở Việt Nam hiện nay, cần tập trung vào giải pháp nào sau đây?","o":["Xóa bỏ sự quản lý của nhà nước để các thành phần kinh tế tự do cạnh tranh.","Hoàn thiện thể chế, pháp luật phù hợp với sự vận động của các thành phần kinh tế.","Ưu tiên đổi mới toàn diện hệ thống chính trị trước khi cải cách quan hệ kinh tế.","Duy trì cơ chế tập trung, bao cấp nhằm giữ vững định hướng xã hội chủ nghĩa."],"a":1},{"n":231,"q":"Theo chủ nghĩa duy vật biện chứng, quan điểm nào sau đây là SAI?","o":["Ý thức có tính sáng tạo","Ý thức mang bản chất xã hội","Ý thức cũng chỉ là một dạng vật chất và không có tính độc lập tương đối","Ý thức là hình ảnh chủ quan của thế giới khách quan"],"a":2},{"n":232,"q":"Câu tục ngữ “Có công mài sắt, có ngày nên kim” thể hiện nội dung của quy luật nào?","o":["Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại","Không thuộc về quy luật nào","Quy luật phủ định của phủ định","Quy luật thống nhất và đấu tranh của các mặt đối lập"],"a":0},{"n":233,"q":"Nhà triết học nào là đưa ra luận điểm: “Vấn đề cơ bản lớn của mọi triết học, đặc biệt là của triết học hiện đại, là vấn đề quan hệ giữa tư duy và tồn tại”?","o":["G.W.F.Hegel.","Ph.Ăngghen.","V.I.Lênin.","C.Mác."],"a":1},{"n":234,"q":"Hai yếu tố cơ bản của một phương thức sản xuất?","o":["Kỹ thuật và tổ chức.","Kỹ thuật và lao động.","Kỹ thuật và công nghệ.","Lực lượng sản xuất và quan hệ sản xuất."],"a":3},{"n":235,"q":"Trong cụm từ “Việt Nam lựa chọn con đường phát triển quá độ lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa”, nội hàm của từ “bỏ qua” được hiểu theo nghĩa của quan điểm nào?","o":["Phủ định biện chứng.","Phủ định sạch trơn.","Kế thừa siêu hình.","Đốt cháy giai đoạn một cách chủ quan"],"a":0},{"n":236,"q":"Theo quan điểm duy vật biện chứng, cái đơn nhất là gì?","o":["Là phạm trù triết học dùng để chỉ các mặt, các đặc điểm chỉ vốn có ở một sự vật, hiện tượng (một cái riêng) nào đó mà không lặp lại ở sự vật, hiện tượng nào khác.","Là cái không liên quan đến cái chung, cái riêng.","Là cái duy nhất thể hiện bản chất, đặc điểm của sự vật, hiện tượng.","Là cái tồn tại phổ biến ở nhiều sự vật, hiện tượng."],"a":0},{"n":237,"q":"Chọn đáp án đúng theo quan niệm của chủ nghĩa duy vật lịch sử về con người?","o":["Con người không thể sáng tạo ra lịch sử mà chỉ là sản phẩm của lịch sử.","Con người chỉ có thể thích ứng hoàn toàn với những điều kiện có sẵn và không có sự cải biến.","Con người vừa là chủ thể vừa là sản phẩm của lịch sử.","Con người sáng tạo ra lịch sử chỉ theo ý muốn chủ quan chứ không tuân theo các quy luật khách quan."],"a":2},{"n":238,"q":"Trong hoạt động nhận thức và thực tiễn phải phát huy tính năng động chủ quan được rút ra từ nội dung lý luận nào?","o":["Bản chất năng động, sáng tạo của ý thức.","Sự tác động qua lại giữa vật chất và ý thức.","Vật chất có trước, ý thức có sau, vật chất quyết định ý thức.","Ý thức có trước, vật chất có sau, ý thức quyết định vật chất."],"a":0,"chk":1},{"n":239,"q":"Quan điểm nào dưới đây là của chủ nghĩa duy vật biện chứng?","o":["Vận động của sự vật phụ thuộc vào ý chí con người.","Vận động là sự tự thân vận động của thế giới vật chất.","Vận động là tương đối, đứng im là tuyệt đối.","Vận động là do sự chi phối của thần linh."],"a":1},{"n":240,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, ý thức tác động trở lại vật chất bằng hoạt động nào?","o":["Ý thức quyết định vật chất.","Ý thức tác động đến vật chất một cách thụ động.","Ý thức tự nó có thể làm thay đổi được hiện thực.","Ý thức tác động trở lại vật chất thông qua hoạt động thực tiễn."],"a":3},{"n":241,"q":"Theo quan điểm của triết học Mác - Lênin, hình thức được hiểu là?","o":["Chỉ tổng thể tất cả các mặt, yếu tố tạo nên sự vật, hiện tượng.","Chỉ những biểu hiện của các mặt, mối liên hệ tất nhiên tương đối ổn định ở bên ngoài.","Chỉ tổng thể các mối liên hệ khách quan, tất nhiên, tương đối ổn định bên trong, quy định sự vận động, phát triển của đối tượng.","Chỉ phương thức tồn tại, biểu hiện và phát triển của sự vật, hiện tượng."],"a":3},{"n":242,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, luận điểm nào sau đây là đúng?","o":["Bản chất hoàn toàn không đồng nhất với các hiện tượng.","Bản chất và hiện tượng tồn tại độc lập với nhau.","Bản chất không được biểu hiện ở hiện tượng.","Bản chất thay đổi thì hiện tượng biểu hiện nó cũng thay đổi."],"a":3},{"n":243,"q":"Từ mối quan hệ giữa cơ sở hạ tầng và kiến trúc thượng tầng cho thấy trong việc giải quyết mối quan hệ giữa kinh tế và chính trị, chúng ta cần phải?","o":["Phủ nhận vai trò của chính trị đối với sự phát triển của xã hội.","Tuyệt đối hóa chính trị và phủ nhận vai trò của yếu tố kinh tế.","Tuyệt đối hóa kinh tế, hạ thấp hoặc phủ nhận yếu tố chính trị.","Không được tuyệt đối hóa kinh tế và hạ thấp vai trò của chính trị."],"a":3},{"n":244,"q":"Sự phân chia giai cấp trong xã hội bắt đầu từ hình thái kinh tế - xã hội nào?","o":["Phong kiến.","Tư bản chủ nghĩa.","Chiếm hữu nô lệ.","Cộng sản nguyên thủy."],"a":2},{"n":245,"q":"Theo chủ nghĩa duy vật lịch sử, quan điểm nào SAI?","o":["Ý thức xã hội có thể vượt trước tồn tại xã hội.","Ý thức xã hội quyết định tồn tại xã hội.","Ý thức xã hội có tính kế thừa.","Ý thức xã hội thường lạc hậu hơn tồn tại xã hội."],"a":1},{"n":246,"q":"Chỉ ra quan điểm của chủ nghĩa duy vật biện chứng về đặc điểm của nguyên tắc lịch sử – cụ thể?","o":["Phân tích sự vật trong điều kiện, hoàn cảnh và quá trình lịch sử của nó.","Không cần quan tâm đến điều kiện, hoàn cảnh của sự vật.","Không cần quan tâm đến quá trình lịch sử của sự vật.","Không cần quan tâm các mối liên hệ liên quan đến sự vật."],"a":0},{"n":247,"q":"Quan niệm nổi tiếng của C. Mác: “Hạnh phúc là đấu tranh” phản ánh trực tiếp nội dung của quy luật cơ bản nào?","o":["Quy luật phủ định của phủ định.","Quy luật lượng – chất.","Quy luật giá trị thặng dư.","Quy luật mâu thuẫn."],"a":3},{"n":248,"q":"Trường phái triết học nào tách rời vật chất với vận động?","o":["Chủ nghĩa duy tâm khách quan.","Chủ nghĩa duy tâm chủ quan.","Chủ nghĩa duy vật biện chứng.","Chủ nghĩa duy vật siêu hình."],"a":3},{"n":249,"q":"Theo quan điểm của chủ nghĩa Mác- Lênin, bản chất của nhà nước là gì?","o":["Là một tổ chức chính trị của các giai cấp thống trị nhằm để đàn áp tất cả sự phản kháng của các giai cấp khác.","Là một tổ chức chính trị, bảo vệ trật tự hiện hành và đàn áp sự phản kháng của các giai cấp khác.","Là một tổ chức chính trị nhằm bảo vệ trật tự xã hội.","Là một tổ chức chính trị của một giai cấp thống trị về mặt kinh tế nhằm bảo vệ trật tự hiện hành và đàn áp sự phản kháng của các giai cấp khác."],"a":3},{"n":250,"q":"Vận dụng ý nghĩa phương pháp luận từ định nghĩa vật chất của Lênin vào hoạt động kinh tế- xã hội ở Việt Nam hiện nay, cần tuân thủ nguyên tắc nào?","o":["Đổi mới toàn diện tư duy lý luận trước khi tác động vào thực tiễn kinh tế.","Lấy ý chí chủ quan của chủ thể làm căn cứ quyết định mục tiêu phát triển.","Tuyệt đối hoá điều kiện vật chất, xem nhẹ tính năng động chủ quan.","Xuất phát từ thực tế khách quan và hành động theo quy luật khách quan."],"a":3},{"n":251,"q":"Hiểu câu nói của C.Mác: “Tôi coi sự phát triển của những hình thái kinh tế - xã hội là một quá trình lịch sử - tự nhiên” như thế nào?","o":["Sự phát triển của các hình thái kinh tế - xã hội tuân theo ý muốn chủ quan của con người.","Sự phát triển của các hình thái kinh tế - xã hội là sự phát triển của giới tự nhiên.","Sự phát triển của các hình thái kinh tế - xã hội không phụ thuộc vào điều kiện lịch sử của mỗi quốc gia.","Sự phát triển của các hình thái kinh tế - xã hội tuân theo quy luật khách quan của xã hội."],"a":3},{"n":252,"q":"Phát triển có tính chất gì?","o":["Tính chủ quan và cô lập.","Tính khách quan, phổ biến, đa dạng phong phú và kế thừa.","Tính khách quan và cô lập.","Tính chủ quan và phổ biến."],"a":1},{"n":253,"q":"Điều kiện đầu tiên và cơ bản nhất để thay đổi ý thức xã hội cũ là gì?","o":["Thay đổi chế độ chính trị.","Thay đổi tôn giáo.","Thay đổi tồn tại xã hội cũ.","Thay đổi văn hóa."],"a":2},{"n":254,"q":"Theo chủ nghĩa duy vật biện chứng, khẳng định nào sau đây ĐÚNG?","o":["Phải tìm nguyên nhân của một sự vật, hiện tượng trong những sự kiện xảy ra sau đó.","Để nhận thức được sự vật, hiện tượng, chỉ cần dựa vào kết quả được tạo ra.","Phải tìm nguyên nhân ở mối liên hệ đã xảy ra trước khi sự vật, hiện tượng xuất hiện.","Trong quá trình nhận thức sự vật, chỉ cần quan tâm tới nguyên nhân cơ bản mà không quan tâm tới nguyên nhân không cơ bản."],"a":2},{"n":255,"q":"Chủ nghĩa duy vật siêu hình thế kỷ XVII – XVIII có hạn chế cơ bản nào so với chủ nghĩa duy vật biện chứng?","o":["Thường xem xét sự vật một cách cô lập, máy móc và ít chú ý đến quá trình vận động, phát triển.","Phủ nhận hoàn toàn sự tồn tại của thế giới vật chất.","Cho rằng thế giới vật chất chỉ tồn tại trong tư duy con người.","Tuyệt đối hóa vai trò của ý thức cá nhân."],"a":0},{"n":256,"q":"Bài học kinh nghiệm: “Công cuộc xây dựng chủ nghĩa xã hội phải xuất phát từ tình hình cụ thể của từng đất nước” được rút ra từ luận điểm nào?","o":["Áp dụng cái riêng phải dựa vào cái chung","Áp dụng cái chung vào cái riêng không cần xem xét đến cái đặc thù","Áp dụng cái chung vào cái riêng phải chú ý đến hoàn cảnh cụ thể","Áp dụng cái chung vào cái riêng một cách phiến diện"],"a":2},{"n":257,"q":"Theo chủ nghĩa duy vật biện chứng khi xem xét sự vật, hiện tượng, chúng ta cần tránh quan điểm nào?","o":["Quan điểm toàn diện","Quan điểm lịch sử - cụ thể","Quan điểm phát triển","Quan điểm phiến diện, chiết trung, ngụy biện"],"a":3},{"n":258,"q":"Hãy chỉ ra đặc điểm của chủ nghĩa duy vật lịch sử?","o":["Là kết quả của sự vận dụng phương pháp luận của chủ nghĩa duy vật biện chứng và phép biện chứng duy vật vào việc nghiên cứu đời sống xã hội","Một trong những phát hiện vĩ đại của các nhà triết học duy tâm","Là hệ thống quan điểm của các nhà duy vật siêu hình khi nghiên cứu xã hội","Hệ thống quan điểm của các nhà duy vật siêu hình khi nghiên cứu xã hội và là phát hiện vĩ đại của chủ nghĩa Mác"],"a":0},{"n":259,"q":"Để phát huy mạnh mẽ vai trò con người trong giai đoạn cách mạng hiện nay chúng ta phải làm gì?","o":["Chỉ tập trung giải quyết lợi ích vật chất","Kết hợp giữa lợi ích vật chất và lợi ích tinh thần","Chỉ tập trung giải quyết lợi ích tinh thần","Đề cao chủ nghĩa cá nhân"],"a":1},{"n":260,"q":"Hình thức vận động nào đặc trưng cho xã hội loài người?","o":["Vận động hoá học","Vận động cơ học","Vận động vật lý","Vận động xã hội"],"a":3},{"n":261,"q":"Theo chủ nghĩa duy vật lịch sử, quan hệ nào quy định địa vị kinh tế - xã hội của các tập đoàn người trong sản xuất?","o":["Quan hệ về phân phối sản phẩm lao động","Quan hệ về tổ chức quản lý sản xuất và phân phối sản phẩm lao động","Quan hệ sở hữu về tư liệu sản xuất","Quan hệ về tổ chức quản lý sản xuất"],"a":2},{"n":262,"q":"Quy luật thống nhất và đấu tranh của các mặt đối lập có vai trò như thế nào?","o":["Vạch ra cách thức của sự phát triển","Vạch ra con đường của sự phát triển","Vạch ra nguồn gốc, động lực của sự vận động và phát triển","Vạch ra xu hướng của sự phát triển"],"a":2},{"n":263,"q":"Chủ nghĩa duy vật lịch sử dựa trên cơ sở nào để phân chia lịch sử xã hội?","o":["Hình thái ý thức xã hội","Hình thức tôn giáo","Hình thức nhà nước","Hình thái kinh tế - xã hội"],"a":3},{"n":264,"q":"Đấu tranh giai cấp giữ vai trò gì trong sự phát triển của xã hội có giai cấp đối kháng?","o":["Là nhân tố quyết định trực tiếp đến sự ra đời của lực lượng sản xuất mới.","Là động lực duy nhất thúc đẩy sự vận động của mọi hình thái kinh tế - xã hội.","Là một động lực trực tiếp và quan trọng của sự phát triển xã hội.","Là nguyên nhân sâu xa làm nảy sinh mọi mâu thuẫn trong đời sống xã hội."],"a":2},{"n":265,"q":"Theo quan điểm của triết học Mác - Lênin, nội dung được hiểu là gì?","o":["Chỉ phương thức tồn tại, biểu hiện và phát triển của sự vật, hiện tượng","Chỉ những biểu hiện của các mặt, mối liên hệ tất nhiên tương đối ổn định ở bên ngoài","Chỉ tổng thể tất cả các mặt, yếu tố tạo nên sự vật, hiện tượng","Chỉ các kết cấu để hình thành sự vật"],"a":2},{"n":266,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, vì sao ý thức có thể thúc đẩy hoặc kìm hãm sự phát triển của thế giới vật chất?","o":["Vì ý thức luôn phản ánh đúng đắn và đầy đủ mọi quy luật của thế giới khách quan.","Vì ý thức tự thân nó có sức mạnh vật chất để làm thay đổi hiện thực khách quan.","Vì ý thức tồn tại độc lập và quyết định trực tiếp sự biến đổi của thế giới vật chất.","Vì ý thức chỉ đạo hoạt động thực tiễn của con người theo hướng đúng đắn hoặc sai lầm."],"a":3},{"n":267,"q":"Trường phái nào quan niệm tồn tại xã hội quyết định ý thức xã hội, nhưng ý thức xã hội lại có tính độc lập tương đối?","o":["Chủ nghĩa duy vật lịch sử","Chủ nghĩa duy vật siêu hình","Chủ nghĩa duy vật","Chủ nghĩa duy tâm"],"a":0},{"n":268,"q":"Theo chủ nghĩa duy vật biện chứng, hình thức phản ánh nào đặc trưng cho động vật bậc cao?","o":["Tính sáng tạo","Phản ánh tâm lý động vật","Phản ánh ý thức","Tính kích thích"],"a":1},{"n":269,"q":"Đặc điểm không đúng về cơ sở hạ tầng xã hội chủ nghĩa ở Việt Nam hiện nay?","o":["Thành phần kinh tế nhà nước đóng vai trò là nền tảng trong cơ cấu kinh tế","Là cơ cấu kinh tế có nhiều thành phần khác nhau","Trong cơ cấu kinh tế còn tồn tại sự đối lập về lợi ích căn bản","Không còn mâu thuẫn đối kháng, trong kết cấu kinh tế không bao hàm sự đối lập về lợi ích căn bản"],"a":2},{"n":270,"q":"Từ vai trò của thực tiễn đối với nhận thức, chúng ta phải rút ra nguyên tắc gì?","o":["Nguyên tắc thực tiễn","Nguyên tắc phát triển","Nguyên tắc kế thừa","Nguyên tắc toàn diện"],"a":0},{"n":271,"q":"Theo chủ nghĩa duy vật biện chứng, vật chất với tư cách là phạm trù triết học được hiểu như thế nào?","o":["Vật chất có giới hạn","Vật chất vô hạn, vô tận, vĩnh viễn tồn tại","Vật chất được đồng nhất với vật thể.","Vật chất được sinh ra và bị mất đi"],"a":1},{"n":272,"q":"Xét đến cùng, sự vận động và phát triển của các hình thái kinh tế - xã hội là do sự phát triển của yếu tố nào?","o":["Kiến trúc thượng tầng","Quan hệ xã hội","Quan hệ sản xuất","Lực lượng sản xuất"],"a":3},{"n":273,"q":"“Muốn phát triển kinh tế thì trước tiên cần phải phát triển lực lượng lao động và công cụ lao động” là ý nghĩa cơ bản nhất được rút ra từ quy luật nào?","o":["Quy luật biện chứng giữa tồn tại xã hội và ý thức xã hội","Quy luật về mối quan hệ biện chứng giữa cơ sở hạ tầng và kiến trúc thượng tầng của xã hội","Quy luật đấu tranh giai cấp","Quy luật quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất"],"a":3},{"n":274,"q":"Bản chất và hiện tượng có mối quan hệ như thế nào?","o":["Hiện tượng luôn luôn thống nhất với bản chất","Hiện tượng tồn tại độc lập với bản chất","Hiện tượng luôn luôn đối lập với bản chất","Bản chất có tính ổn định hơn hiện tượng"],"a":3},{"n":275,"q":"Theo chủ nghĩa duy vật biện chứng, nguồn gốc ra đời của ý thức bao gồm những yếu tố nào?","o":["Ngôn ngữ, thế giới khách quan và lao động","Bộ óc người và thế giới khách quan tác động vào bộ óc người; lao động và ngôn ngữ","Thế giới khách quan và công cụ lao động","Bộ óc người và thế giới khách quan"],"a":1},{"n":276,"q":"Một nhà quản lý cho rằng kết quả hoạt động của một tổ chức chỉ phụ thuộc vào năng lực của người đứng đầu, không liên quan đến chất lượng đội ngũ, cơ chế phối hợp, nguồn lực và môi trường hoạt động. Dưới góc độ phương pháp luận biện chứng, hạn chế căn bản trong nhận định này là gì?","o":["Xem xét sự vật phiến diện, không đặt nó trong hệ thống các mối liên hệ.","Tuyệt đối hóa vai trò của các yếu tố bên ngoài.","Vận dụng nguyên tắc toàn diện một cách triệt để.","Đánh giá quá cao vai trò của quy luật khách quan."],"a":0},{"n":277,"q":"Muốn xóa bỏ một quan hệ sản xuất cũ, thiết lập một quan hệ sản xuất mới trước tiên phải căn cứ vào yếu tố nào?","o":["Ý muốn chủ quan, duy ý chí của người lao động.","Mệnh lệnh hành chính.","Mọi sắc lệnh từ trên ban xuống và do ý muốn chủ quan của con người.","Trình độ phát triển của lực lượng sản xuất."],"a":3},{"n":278,"q":"Câu ca dao “Một cây làm chẳng nên non – Ba cây chụm lại nên hòn núi cao” thể hiện nội dung chính của quy luật nào?","o":["Quy luật thống nhất và đấu tranh của các mặt đối lập.","Không thuộc về quy luật nào.","Quy luật chuyển hoá từ những thay đổi về lượng dẫn đến những thay đổi về chất và ngược lại.","Quy luật phủ định của phủ định."],"a":2,"chk":1},{"n":279,"q":"Trong xã hội xã hội chủ nghĩa, sự phù hợp giữa quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất đòi hỏi tất yếu phải thiết lập chế độ nào?","o":["Chế độ công hữu về tư liệu sản xuất chủ yếu của xã hội.","Chế độ sở hữu tư nhân về tư liệu sản xuất chủ yếu của xã hội.","Chế độ tư hữu về tư liệu sản xuất chủ yếu của xã hội.","Chế độ sở hữu tư nhân và sở hữu xã hội về tư liệu sản xuất."],"a":0},{"n":280,"q":"Vận dụng ý nghĩa phương pháp luận của cặp phạm trù nguyên nhân và kết quả, để khắc phục tình trạng ùn tắc giao thông ở các đô thị lớn hiện nay, cần làm gì?","o":["Tìm đúng nguyên nhân chủ yếu và tác động đồng bộ vào các nguyên nhân liên quan.","Chỉ xử lý các biểu hiện bề ngoài mà không cần tìm nguồn gốc phát sinh.","Giải quyết từng nguyên nhân riêng lẻ theo một trình tự cố định, bất biến.","Chỉ cần loại bỏ một nguyên nhân duy nhất để chấm dứt hoàn toàn hiện tượng."],"a":0},{"n":281,"q":"Việc đồng nhất vật chất với khối lượng trong một số quan niệm duy vật trước đây thể hiện hạn chế nào?","o":["Thừa nhận vật chất có nhiều hình thức tồn tại khác nhau.","Khẳng định vật chất tồn tại độc lập với ý thức.","Đồng nhất một thuộc tính hoặc dạng biểu hiện cụ thể của vật chất với toàn bộ vật chất.","Phủ nhận hoàn toàn sự tồn tại khách quan của thế giới."],"a":2},{"n":282,"q":"Nguyên nhân, nguyên cớ và điều kiện có quan hệ như thế nào?","o":["Hoàn toàn giống nhau.","Nguyên nhân, nguyên cớ sinh ra điều kiện.","Khác nhau nhưng có mối liên hệ với nhau.","Tồn tại độc lập với nhau."],"a":2},{"n":283,"q":"Phản ánh năng động, sáng tạo (phản ánh ý thức) là gì?","o":["Là hình thức phản ánh đặc trưng cho giới tự nhiên hữu sinh.","Là hình thức phản ánh đặc trưng cho vật chất vô sinh.","Là hình thức phản ánh cao nhất trong các hình thức phản ánh, nó chỉ được thực hiện ở dạng vật chất phát triển cao nhất, có tổ chức cao nhất là bộ óc người.","Là hình thức phản ánh đặc trưng cho giới động vật có hệ thần kinh trung ương."],"a":2},{"n":284,"q":"Theo quan điểm duy vật biện chứng, cái riêng là gì?","o":["Dùng để chỉ các mặt, thuộc tính không có ở bất kỳ sự vật, hiện tượng nào.","Dùng để chỉ các mặt, các thuộc tính chỉ có ở một sự vật, hiện tượng.","Dùng để chỉ các mặt, các thuộc tính lặp lại trong nhiều sự vật, hiện tượng.","Là phạm trù triết học dùng để chỉ một sự vật, hiện tượng nhất định."],"a":3},{"n":285,"q":"Trường phái triết học tuyệt đối hoá vai trò của cảm giác, coi cảm giác là yếu tố duy nhất sinh ra thế giới vật chất?","o":["Chủ nghĩa duy vật cổ đại.","Chủ nghĩa duy tâm khách quan.","Chủ nghĩa duy vật siêu hình.","Chủ nghĩa duy tâm chủ quan."],"a":3},{"n":286,"q":"Phạm trù hình thái kinh tế - xã hội là phạm trù được áp dụng cho xã hội nào?","o":["Cho xã hội tư bản.","Cho xã hội cộng sản chủ nghĩa.","Cho xã hội trong từng giai đoạn lịch sử nhất định.","Cho xã hội phong kiến."],"a":2},{"n":287,"q":"Con đường phát triển quá độ lên chủ nghĩa xã hội bỏ qua chế độ tư bản chủ nghĩa ở Việt Nam phù hợp với điều gì?","o":["Tính quy luật của việc bỏ qua một hay vài cuộc cách mạng xã hội.","Tính quy luật của việc bỏ qua một hay vài hình thái kinh tế - xã hội.","Tính quy luật của việc bỏ qua một hay vài hình thái ý thức xã hội.","Tính quy luật quan hệ sản xuất quyết định lực lượng sản xuất."],"a":1},{"n":288,"q":"Xét đến cùng, đấu tranh giai cấp có vai trò gì?","o":["Giành chính quyền nhà nước.","Giải quyết mâu thuẫn giai cấp.","Là động lực phát triển xã hội.","Lật đổ sự áp bức của giai cấp thống trị bóc lột."],"a":2},{"n":289,"q":"Những trung tâm triết học lớn xuất hiện sớm nhất trong lịch sử nhân loại là những trung tâm nào?","o":["Hy Lạp – La Mã, Ấn Độ, Nga.","Trung Quốc, Ấn Độ, Nga.","Trung Quốc, Hy Lạp, Ai Cập.","Ấn Độ, Trung Quốc, Hy Lạp – La Mã."],"a":3},{"n":290,"q":"Chức năng nào giữ vị trí quyết định, chi phối và định hướng chức năng xã hội của nhà nước?","o":["Chức năng trấn áp.","Chức năng đối nội.","Chức năng đối ngoại.","Chức năng thống trị chính trị."],"a":3},{"n":291,"q":"Theo quan điểm triết học Mác – Lênin, luận điểm nào sau đây là SAI?","o":["Tính quy định về chất không có tính ổn định.","Lượng biến đổi nhanh, chất biến đổi chậm.","Tính quy định về chất có tính ổn định.","Sự vật nào cũng là thể thống nhất giữa chất và lượng."],"a":0},{"n":292,"q":"Hiện nay ở Việt Nam, để xây dựng đời sống tinh thần thì chúng ta cần phải làm gì?","o":["Coi văn hóa là lĩnh vực thứ yếu.","Tiếp thu tất cả các giá trị văn hóa của nhân loại.","Chủ quan nóng vội trong việc xóa bỏ những tư tưởng, tập quán lạc hậu.","Xóa bỏ dần những tư tưởng phong tục tập quán lạc hậu."],"a":3},{"n":293,"q":"Mâu thuẫn đối kháng tồn tại ở đâu?","o":["Trong tự nhiên và tư duy.","Trong tư duy.","Trong tự nhiên.","Trong xã hội có giai cấp đối kháng."],"a":3},{"n":294,"q":"Để xây dựng cơ sở hạ tầng và kiến trúc thượng tầng xã hội chủ nghĩa ở Việt Nam hiện nay cần phải làm gì?","o":["Xuất phát theo khuynh hướng tả khuynh, hữu khuynh.","Tránh khuynh hướng chủ quan duy ý chí.","Xuất phát từ mệnh lệnh hành chính.","Xuất phát từ khuynh hướng chủ quan duy ý chí."],"a":1},{"n":295,"q":"Nếu một quốc gia tiến hành cải cách sâu rộng về kinh tế thị trường, nhưng hệ thống pháp luật, thể chế quản lý nhà nước vẫn giữ nguyên, quan liêu, thì hiện tượng triết học nào sẽ tất yếu xảy ra?","o":["Ý thức xã hội sẽ hoàn toàn tách biệt và không chịu sự chi phối của kinh tế.","Kiến trúc thượng tầng lập tức tiêu vong theo quy luật khách quan.","Kiến trúc thượng tầng cũ sẽ trở thành lực cản mạnh mẽ, kìm hãm và phá hoại sự phát triển của cơ sở hạ tầng kinh tế mới.","Cơ sở hạ tầng mới sẽ tự động thích ứng mà không cần kiến trúc thượng tầng tác động."],"a":2},{"n":296,"q":"Quá trình tác động giữa thế giới tự nhiên với bộ óc con người đã tạo ra hình thức phản ánh gì?","o":["Phản ánh hoá học.","Phản ánh sinh học.","Phản ánh vật lý.","Phản ánh năng động, sáng tạo."],"a":3},{"n":297,"q":"Tính ưu việt của kiến trúc thượng tầng xã hội chủ nghĩa là gì?","o":["Mang hệ tư tưởng của giai cấp tư sản.","Mang hệ tư tưởng của giai cấp công nhân.","Mang hệ tư tưởng của tất cả các giai cấp trong xã hội.","Mang hệ tư tưởng của giai cấp nông dân."],"a":1},{"n":298,"q":"Theo quan điểm triết học Mác – Lênin, luận điểm nào sau đây là SAI?","o":["Cái riêng tồn tại độc lập so với cái chung.","Cái riêng là cái toàn bộ còn cái chung là cái bộ phận.","Cái đơn nhất và cái chung có thể chuyển hóa qua lại lẫn nhau.","Cái chung tồn tại trong những cái riêng; thông qua những cái riêng mà cái chung biểu hiện sự tồn tại."],"a":0},{"n":299,"q":"Theo quan điểm duy vật lịch sử, tư liệu sản xuất bao gồm những yếu tố nào?","o":["Người lao động và công cụ lao động","Tư liệu lao động và đối tượng lao động","Người lao động và đối tượng lao động","Công cụ lao động và người lao động"],"a":1},{"n":300,"q":"Theo quan điểm của chủ nghĩa duy vật biện chứng, quá trình nhận thức của con người được chia thành những giai đoạn cơ bản nào?","o":["Nhận thức cảm tính và nhận thức lý tính.","Tri thức kinh nghiệm và tri thức khoa học.","Cảm giác và tri giác.","Khái niệm và phán đoán."],"a":0}]</script>
+<canvas id="fx"></canvas>
+
+<script>
+{
+/* ================= DATA: lộ trình ôn ================= */
+const EXAM = new Date(2026, 11, 30);
+const STAGES = [
+  {id:'c1', name:'Chặng 1', from:1,   to:40,  when:'19/12 · ca 15:45', days:['2026-12-19'], c:'#e63946'},
+  {id:'c2', name:'Chặng 2', from:41,  to:100, when:'20/12 · ca 13:30', days:['2026-12-20'], c:'#2b6fd6'},
+  {id:'c3', name:'Chặng 3', from:101, to:140, when:'20/12 · ca 15:45', days:['2026-12-20'], c:'#f4a300'},
+  {id:'c4', name:'Chặng 4', from:141, to:200, when:'21/12 · ca 13:30', days:['2026-12-21'], c:'#2a9d55'},
+  {id:'c5', name:'Chặng 5', from:201, to:240, when:'21/12 · ca 15:45', days:['2026-12-21'], c:'#c2398f'},
+  {id:'c6', name:'Chặng 6', from:241, to:300, when:'22/12 · ca 13:30', days:['2026-12-22'], c:'#1aa3a3'},
+];
+const REVIEWS = [
+  {id:'sai',  name:'Làm lại câu sai', when:'22/12 · 15:45 và 23/12 · 13:30', days:['2026-12-22','2026-12-23'], c:'#e63946', desc:'Các câu bạn làm sai ở lần gần nhất.'},
+  {id:'pv',   name:'Câu phân vân', when:'24/12 · ca 13:30', days:['2026-12-24'], c:'#ff9a3c', desc:'Các câu bạn bấm đánh dấu Phân vân.'},
+  {id:'de',   name:'Đề thử trắc nghiệm', when:'26/12 · ca 13:30', days:['2026-12-26'], c:'#2b6fd6', desc:'Bốc ngẫu nhiên từ cả ngân hàng, chấm như thi thật.'},
+  {id:'nham', name:'Câu dễ nhầm', when:'27/12 · ca 13:30', days:['2026-12-27'], c:'#c2398f', desc:'Các câu bạn đã sai từ 2 lần trở lên.'},
+  {id:'tc',   name:'Tự chọn khoảng câu', when:'Bất cứ lúc nào', days:[], c:'#1aa3a3', desc:'Chọn từ câu nào đến câu nào tuỳ bạn.'},
+];
+const L = i => String.fromCharCode(65 + i);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt10 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+const pad = n => String(n).padStart(2, '0');
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const now = () => Date.now();
+
+/* ================= STATE ================= */
+const KEY = 'triet300.v1';
+let S = {bank:{}, prog:{}, flag:{}, best:{}, pref:{mode:1, shufQ:false, shufO:false}, ct:{}, pt:0, cur:null};
+function loadLocal(){ try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.bank) S = Object.assign(S, j); } catch(e){} }
+let saveT = 0;
+function saveLocal(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 250); }
+const cleanQ = q => { const o = {n:+q.n, q:String(q.q||''), o:q.o.map(String), a:(Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length ? q.a : null)}; if (q.chk) o.chk = 1; return o; };
+const SEED_T = Date.UTC(2026, 11, 20, 9);
+function seedBank(force){ let qs = []; try { qs = JSON.parse($('seed').textContent); } catch(e){ return 0; } const ns = []; qs.forEach(q => { if (force || !S.bank[q.n]) { S.bank[q.n] = cleanQ(q); ns.push(q.n); } }); new Set(ns.map(chunkOf)).forEach(k => { S.ct[k] = force ? now() : Math.max(S.ct[k] || 0, SEED_T); dirty('b'+k); }); S.seedV = 1; saveLocal(); return ns.length; }
+const chunkOf = n => Math.max(0, Math.floor((n - 1) / 50));
+const bankNs = () => Object.keys(S.bank).map(Number).sort((a,b)=>a-b);
+function touchChunks(ns){ const t = now(); new Set(ns.map(chunkOf)).forEach(k => { S.ct[k] = t; dirty('b'+k); }); saveLocal(); }
+function record(n, right){ const p = S.prog[n] || {r:0,w:0}; S.prog[n] = {r:p.r + (right?1:0), w:p.w + (right?0:1), l:right?1:0, t:now()}; S.pt = now(); dirty('prog'); saveLocal(); }
+function setFlag(n, v){ S.flag[n] = {v:v?1:0, t:now()}; S.pt = now(); dirty('prog'); saveLocal(); }
+const flagged = n => !!(S.flag[n] && S.flag[n].v);
+
+/* ================= SYNC (db, per-viewer private) ================= */
+let COL = null, ready = false, remoteT = {}, dirtySet = new Set(), flushT = 0, writing = false, syncState = 'local';
+function dirty(id){ dirtySet.add(id); if (ready) { clearTimeout(flushT); flushT = setTimeout(flush, 1500); } }
+function docBody(id){
+  if (id === 'prog') return {t:S.pt || now(), prog:S.prog, flag:S.flag, best:S.best};
+  const k = +id.slice(1); return {t:S.ct[k] || now(), qs:bankNs().filter(n => chunkOf(n) === k).map(n => S.bank[n])};
+}
+async function flush(){
+  if (!COL || !ready || writing) return;
+  writing = true;
+  try {
+    while (dirtySet.size) {
+      const id = dirtySet.values().next().value; dirtySet.delete(id);
+      const body = docBody(id);
+      try { await COL.doc(id).set(body); remoteT[id] = body.t; syncState = 'ok'; }
+      catch(e){ if (e && (e.code === 'invalid_argument' || e.code === 'revoked' || e.code === 'not_granted')) { syncState = 'off'; COL = null; break; } dirtySet.add(id); syncState = 'retry'; setTimeout(flush, 5000); break; }
+    }
+  } finally { writing = false; showSync(); }
+}
+function mergeSnap(snap){
+  let changed = false;
+  snap.docs.forEach(d => {
+    if (!d.exists) return; const x = d.data() || {}; remoteT[d.id] = x.t || 0;
+    if (d.id[0] === 'b') {
+      const k = +d.id.slice(1);
+      if ((x.t || 0) > (S.ct[k] || 0)) {
+        bankNs().filter(n => chunkOf(n) === k).forEach(n => delete S.bank[n]);
+        (x.qs || []).forEach(q => { if (q && q.n && Array.isArray(q.o)) S.bank[q.n] = cleanQ(q); });
+        S.ct[k] = x.t; changed = true;
+      }
+    } else if (d.id === 'prog') {
+      for (const [n, r] of Object.entries(x.prog || {})) if (!S.prog[n] || (r.t||0) > (S.prog[n].t||0)) { S.prog[n] = r; changed = true; }
+      for (const [n, r] of Object.entries(x.flag || {})) if (!S.flag[n] || (r.t||0) > (S.flag[n].t||0)) { S.flag[n] = r; changed = true; }
+      for (const [k, v] of Object.entries(x.best || {})) if (!(S.best[k] >= v)) { S.best[k] = v; changed = true; }
+    }
+  });
+  return changed;
+}
+function localNewer(){
+  Object.keys(S.ct).forEach(k => { if ((S.ct[k]||0) > (remoteT['b'+k]||0)) dirtySet.add('b'+k); });
+  const rp = remoteT.prog || 0;
+  const newer = Object.values(S.prog).some(r => (r.t||0) > rp) || Object.values(S.flag).some(r => (r.t||0) > rp);
+  if (newer) dirtySet.add('prog');
+}
+function showSync(){
+  const m = {local:'Tiến độ được lưu trong máy này.', wait:'Đang kết nối bản lưu trên tài khoản Claude của bạn…', ok:'Đã lưu vào tài khoản Claude của bạn, mở trên máy khác vẫn còn.', retry:'Chưa lưu được lên tài khoản, trang sẽ thử lại. Dữ liệu vẫn còn trong máy này.', off:'Chỉ lưu được trong máy này. Nên bấm "Sao chép bản sao lưu" để giữ dữ liệu.', slow:'Chưa kết nối được bản lưu trên tài khoản, tạm dùng bản trong máy này.'};
+  $('syncNote').textContent = m[syncState]; $('mbSync').textContent = m[syncState];
+}
+async function initSync(){
+  if (!window.claude || !window.claude.use) return;
+  syncState = 'wait'; showSync();
+  let db, user;
+  try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch(e){}
+  if (!db || !user) { syncState = 'local'; showSync(); return; }
+  let uid = null; try { uid = await user.id(); } catch(e){}
+  if (!uid) { syncState = 'local'; showSync(); return; }
+  try { COL = db.collection('data/users/' + uid); } catch(e){ syncState = 'local'; showSync(); return; }
+  const tmr = setTimeout(() => { if (!ready) { syncState = 'slow'; showSync(); } }, 10000);
+  COL.onSnapshot(snap => {
+    const ch = mergeSnap(snap);
+    if (!snap.metadata.fromCache) {
+      clearTimeout(tmr);
+      if (!ready) { ready = true; syncState = 'ok'; localNewer(); }
+      flush();
+    }
+    if (ch) { saveLocal(); if (!document.body.classList.contains('inquiz')) renderHome(); }
+    showSync();
+  }, e => { clearTimeout(tmr); syncState = 'off'; COL = null; showSync(); });
+}
+
+/* ================= PARSER ================= */
+const RX_Q = /^(?:câu|cau|question)\s*(?:hỏi\s*|số\s*)?(\d{1,4})\s*[:.)\-–—]?\s*/i;
+const RX_NUM = /^(\d{1,4})\s*[.):]\s+(?=\S)/;
+const RX_ANS = /^(?:đáp\s*án(?:\s*đúng)?|đ\.?\s*án|đ\/a|answer|ans|key|=>|→)\s*(?:là\s*)?[:.\-=]?\s*\(?([A-Fa-f])\)?(?=$|[\s.,;)])/i;
+const RX_KEYHEAD = /^(?:bảng\s*)?(?:đáp\s*án|dap\s*an|answer\s*key|key)(?:\s*(?:trắc\s*nghiệm|tham\s*khảo|chi\s*tiết|câu\s*hỏi))?\s*[:.]?$/i;
+const RX_PAIR = /(\d{1,4})\s*[.\-:)]?\s*([A-Fa-f])(?=$|[\s,;.|)])/g;
+const RX_TOK = /(^|\s)(\*?)\s?([A-Fa-f])\s?[.)]\s*/g;
+const MARKS = /\s*(?:\(\s*đúng\s*\)|\(\s*Đ\s*\)|[✓✔√]|\*)\s*$/i;
+
+function mkLine(s, f){ // trim and keep format flags in step
+  f = f || new Uint8Array(s.length);
+  let a = 0, b = s.length; while (a < b && /\s/.test(s[a])) a++; while (b > a && /\s/.test(s[b-1])) b--;
+  return {s: s.slice(a, b), f: f.slice(a, b)};
+}
+function keyPairs(s){
+  const out = []; let left = s; let m; RX_PAIR.lastIndex = 0;
+  while ((m = RX_PAIR.exec(s))) out.push([+m[1], m[2].toUpperCase().charCodeAt(0) - 65]);
+  left = s.replace(RX_PAIR, '');
+  return {pairs: out, clean: /^[\s,;.|\-:]*$/.test(left)};
+}
+function splitOpts(ln, expect){
+  const s = ln.s, toks = []; let m, e = expect, lower = null; RX_TOK.lastIndex = 0;
+  while ((m = RX_TOK.exec(s))) {
+    const ch = m[3], idx = ch.toUpperCase().charCodeAt(0) - 65, at = m.index + m[1].length;
+    if (idx !== e) continue;
+    const isLow = ch !== ch.toUpperCase();
+    if (toks.length === 0 && at !== 0) return null;
+    if (isLow && toks.length === 0 && at !== 0) continue;
+    if (lower === null) lower = isLow; else if (lower !== isLow) continue;
+    const rest = s.slice(RX_TOK.lastIndex);
+    if (idx === 2 && /^(Mác|Mac|Marx|Mark)/i.test(rest) && toks.length) continue;
+    if (!rest.trim() && toks.length === 0 && s.length < 4) return null;
+    toks.push({at, star: m[2] === '*', idx, tEnd: RX_TOK.lastIndex}); e++;
+  }
+  if (!toks.length) return null;
+  return toks.map((t, i) => {
+    const end = i + 1 < toks.length ? toks[i+1].at : s.length;
+    let txt = s.slice(t.tEnd, end).replace(/\s*\|\s*$/, '').trim();
+    let star = t.star;
+    if (MARKS.test(txt)) { star = true; txt = txt.replace(MARKS, '').trim(); }
+    let tot = 0, on = 0; for (let j = t.at; j < end; j++) if (!/\s/.test(s[j])) { tot++; if (ln.f[j]) on++; }
+    let li = t.at; while (li < end && !/[A-Fa-f]/.test(s[li])) li++;
+    return {txt, star, fm: tot > 0 && on / tot >= .6, lm: !!ln.f[li]};
+  });
+}
+function parseLines(lines, opt = {}){
+  const qs = [], skipped = [], key = {};
+  let cur = null, keyMode = false;
+  const fin = () => {
+    if (!cur) return;
+    const stem = cur.stem.join(' ').replace(/\s+/g, ' ').trim();
+    if (cur.opts.length >= 2) {
+      let a = cur.ans;
+      if (a == null) { const st = cur.opts.map((o,i)=>o.star?i:-1).filter(i=>i>=0); if (st.length === 1) a = st[0]; }
+      if (a == null) { const fm = cur.opts.map((o,i)=>o.fm?i:-1).filter(i=>i>=0); if (fm.length === 1) a = fm[0]; }
+      if (a == null) { const lm = cur.opts.map((o,i)=>o.lm?i:-1).filter(i=>i>=0); if (lm.length === 1) a = lm[0]; }
+      if (a != null && a >= cur.opts.length) a = null;
+      qs.push({n: cur.n, q: stem, o: cur.opts.map(o => o.txt.replace(/\s+/g,' ').trim()), a, lab: cur.lab});
+    } else if (cur.opts.length === 1 || (cur.lab && stem)) skipped.push((cur.n ? 'Câu ' + cur.n + ': ' : '') + stem.slice(0, 80));
+    cur = null;
+  };
+  for (const raw of lines) {
+    const ln = mkLine(raw.s, raw.f); const s = ln.s;
+    if (!s) continue;
+    if (RX_KEYHEAD.test(s)) { fin(); keyMode = true; continue; }
+    const kh = s.match(/^(?:bảng\s*)?(?:đáp\s*án|answer\s*key)\s*[:.\-]?\s*/i);
+    if (kh) { const kr = keyPairs(s.slice(kh[0].length)); if (kr.pairs.length && kr.clean) { fin(); keyMode = true; kr.pairs.forEach(([n,i]) => key[n] = i); continue; } }
+    const kp = keyPairs(s);
+    if (kp.pairs.length >= 2 && kp.clean) { fin(); kp.pairs.forEach(([n,i]) => key[n] = i); continue; }
+    if (keyMode) {
+      const cells = s.split('|').map(x => x.trim()).filter(Boolean);
+      if (cells.length && cells.every(c => /^\d{1,4}$/.test(c))) { keyMode = {nums: cells.map(Number)}; continue; }
+      if (keyMode.nums && cells.length && cells.every(c => /^[A-Fa-f]$/.test(c))) { keyMode.nums.forEach((n,i) => { if (cells[i]) key[n] = cells[i].toUpperCase().charCodeAt(0) - 65; }); keyMode = true; continue; }
+      if (kp.pairs.length) { kp.pairs.forEach(([n,i]) => key[n] = i); continue; }
+      if (RX_Q.test(s)) keyMode = false; else continue;
+    }
+    let m;
+    if ((m = s.match(RX_Q))) {
+      fin(); cur = {n: +m[1], lab: true, stem: [], opts: [], ans: null};
+      const restAt = m[0].length; const rest = {s: s.slice(restAt), f: ln.f.slice(restAt)};
+      const op = rest.s && splitOpts(mkLine(rest.s, rest.f), 0);
+      if (op && op.length >= 2) cur.opts.push(...op); else if (rest.s.trim()) {
+        // stem might be followed by inline options on the same line
+        const r2 = mkLine(rest.s, rest.f); const i2 = r2.s.search(/\s(\*?)A\s?[.)]\s/);
+        if (i2 > 0) { const tail = mkLine(r2.s.slice(i2), r2.f.slice(i2)); const op2 = splitOpts(tail, 0); if (op2 && op2.length >= 2) { cur.stem.push(r2.s.slice(0, i2)); cur.opts.push(...op2); continue; } }
+        cur.stem.push(r2.s);
+      }
+      continue;
+    }
+    if (cur && (m = s.match(RX_ANS))) { cur.ans = m[1].toUpperCase().charCodeAt(0) - 65; continue; }
+    const expect = cur ? cur.opts.length : 0;
+    const op = splitOpts(ln, expect);
+    if (op) {
+      if (!cur) cur = {n: null, lab: false, stem: [], opts: [], ans: null};
+      if (expect === 0 && !cur.stem.length && !cur.lab && cur.n == null && qs.length && op[0].idx !== 0) {}
+      cur.opts.push(...op); continue;
+    }
+    if ((m = s.match(RX_NUM)) && (!cur || cur.opts.length >= 2)) { fin(); cur = {n: +m[1], lab: true, stem: [s.slice(m[0].length)], opts: [], ans: null}; continue; }
+    if (cur && cur.opts.length >= 2 && !cur.lab) { fin(); cur = {n: null, lab: false, stem: [s], opts: [], ans: null}; continue; }
+    if (cur && cur.opts.length) { const last = cur.opts[cur.opts.length - 1]; last.txt += ' ' + s; continue; }
+    if (!cur) cur = {n: null, lab: false, stem: [], opts: [], ans: null};
+    // a stem line (cur.opts empty): an inline "A." later in the line?
+    const i2 = s.search(/\s(\*?)A\s?[.)]\s/);
+    if (i2 > 0) { const tail = mkLine(s.slice(i2), ln.f.slice(i2)); const op2 = splitOpts(tail, 0); if (op2 && op2.length >= 2) { cur.stem.push(s.slice(0, i2)); cur.opts.push(...op2); continue; } }
+    cur.stem.push(s);
+  }
+  fin();
+  // numbering
+  let prev = opt.renum ? (opt.from || 1) - 1 : 0;
+  qs.forEach(q => { if (opt.renum || q.n == null) q.n = prev + 1; prev = q.n; });
+  let conflicts = 0; const used = new Set();
+  qs.forEach(q => { if (key[q.n] != null) { if (q.a != null && q.a !== key[q.n]) conflicts++; if (key[q.n] < q.o.length) q.a = key[q.n]; used.add(q.n); } });
+  const keyOnly = Object.entries(key).filter(([n]) => !used.has(+n)).map(([n,i]) => [+n, i]);
+  const seen = {}, dup = [];
+  qs.forEach(q => { if (seen[q.n]) dup.push(q.n); seen[q.n] = 1; });
+  return {qs: qs.map(({n,q,o,a}) => ({n,q,o,a})), skipped, keyOnly, conflicts, dup};
+}
+const textLines = t => t.replace(/\r\n?/g, '\n').replace(/[\u00a0\u2007\u202f\t]/g, ' ').replace(/[\u200b\ufeff]/g, '').split('\n').map(s => ({s, f:null}));
+
+/* ---- .docx reading (JSZip, loaded on demand) ---- */
+let zipP = null;
+const loadZip = () => window.JSZip ? Promise.resolve(window.JSZip) : zipP || (zipP = new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'; sc.onload = () => ok(window.JSZip); sc.onerror = () => { zipP = null; no(new Error('zip')); }; document.head.appendChild(sc); }));
+async function docxLines(file){
+  const JSZip = await loadZip();
+  const zip = await JSZip.loadAsync(await file.arrayBuffer());
+  const xml = await zip.file('word/document.xml').async('string');
+  const nf = zip.file('word/numbering.xml'); const nxml = nf ? await nf.async('string') : '';
+  const P = new DOMParser(); const doc = P.parseFromString(xml, 'application/xml');
+  const kids = (el, nm) => Array.from(el.childNodes).filter(n => n.localName === nm);
+  const kid = (el, nm) => el && kids(el, nm)[0];
+  const att = (el, nm) => el && (el.getAttribute('w:' + nm) ?? el.getAttribute(nm));
+  // numbering definitions
+  const NUM = {}, ABS = {};
+  if (nxml) {
+    const nd = P.parseFromString(nxml, 'application/xml');
+    Array.from(nd.getElementsByTagName('*')).forEach(el => {
+      if (el.localName === 'abstractNum') { const lv = {}; kids(el, 'lvl').forEach(l => { lv[att(l,'ilvl')] = {fmt: att(kid(l,'numFmt'),'val') || 'decimal', txt: att(kid(l,'lvlText'),'val') ?? '%1.', start: +(att(kid(l,'start'),'val') || 1)}; }); ABS[att(el,'abstractNumId')] = lv; }
+    });
+    Array.from(nd.getElementsByTagName('*')).forEach(el => { if (el.localName === 'num') NUM[att(el,'numId')] = att(kid(el,'abstractNumId'),'val'); });
+  }
+  const cnt = {}; let lastNum = null;
+  const roman = n => { const r = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let s=''; for (const [v,c] of r) while (n >= v) { s += c; n -= v; } return s; };
+  const fmtN = (n, f) => f === 'upperLetter' ? L((n-1)%26) : f === 'lowerLetter' ? L((n-1)%26).toLowerCase() : f === 'upperRoman' ? roman(n) : f === 'lowerRoman' ? roman(n).toLowerCase() : f === 'bullet' || f === 'none' ? '' : String(n);
+  function numLabel(pPr){
+    const np = kid(pPr, 'numPr'); if (!np) { lastNum = null; return ''; }
+    const id = att(kid(np,'numId'),'val'), il = att(kid(np,'ilvl'),'val') || '0';
+    const lv = ABS[NUM[id]]; if (!id || id === '0' || !lv || !lv[il]) { lastNum = null; return ''; }
+    const k = id + ':' + il, d = lv[il];
+    if (/Letter/.test(d.fmt) && lastNum !== k) cnt[k] = d.start - 1;
+    cnt[k] = (cnt[k] ?? d.start - 1) + 1;
+    Object.keys(cnt).forEach(x => { const [a, b] = x.split(':'); if (a === id && +b > +il) delete cnt[x]; });
+    lastNum = k;
+    if (d.fmt === 'bullet' || d.fmt === 'none') return '';
+    return d.txt.replace(/%(\d)/g, (_, j) => { const kk = id + ':' + (j-1); const dd = lv[j-1] || d; return fmtN(cnt[kk] ?? dd.start, dd.fmt); }) + ' ';
+  }
+  const isFmt = rPr => {
+    if (!rPr) return 0;
+    const on = nm => { const e = kid(rPr, nm); if (!e) return false; const v = att(e,'val'); return !(v === '0' || v === 'false' || v === 'none'); };
+    const col = att(kid(rPr,'color'),'val'); const hl = att(kid(rPr,'highlight'),'val'); const sh = att(kid(rPr,'shd'),'fill');
+    return (on('b') || on('u') || (col && !/^(auto|000000)$/i.test(col)) || (hl && hl !== 'none') || (sh && !/^(auto|ffffff)$/i.test(sh))) ? 1 : 0;
+  };
+  function para(p){ // -> array of {s,f} (split on line breaks)
+    const out = []; let s = '', f = [];
+    const pPr = kid(p, 'pPr'); const lab = numLabel(pPr); s += lab; for (let i = 0; i < lab.length; i++) f.push(0);
+    const push = () => { out.push({s, f: Uint8Array.from(f)}); s = ''; f = []; };
+    Array.from(p.getElementsByTagName('*')).forEach(r => {
+      if (r.localName !== 'r') return;
+      const fm = isFmt(kid(r, 'rPr'));
+      Array.from(r.childNodes).forEach(c => {
+        const t = c.localName === 't' ? c.textContent : c.localName === 'tab' ? ' ' : c.localName === 'noBreakHyphen' ? '-' : null;
+        if (t != null) { s += t; for (let i = 0; i < t.length; i++) f.push(fm); }
+        else if (c.localName === 'br' || c.localName === 'cr') push();
+      });
+    });
+    push(); return out;
+  }
+  const lines = [];
+  const walk = el => Array.from(el.childNodes).forEach(c => {
+    if (c.localName === 'p') lines.push(...para(c));
+    else if (c.localName === 'tbl') kids(c, 'tr').forEach(tr => {
+      let s = '', f = [];
+      kids(tr, 'tc').forEach((tc, ci) => { if (ci) { s += ' | '; f.push(0,0,0); } kids(tc, 'p').forEach((p, pi) => para(p).forEach((x, xi) => { if (pi || xi) { s += ' '; f.push(0); } s += x.s; f.push(...x.f); })); });
+      lines.push({s, f: Uint8Array.from(f)});
+    });
+    else if (c.localName === 'sdt') { const sc = kid(c, 'sdtContent'); if (sc) walk(sc); }
+  });
+  const body = Array.from(doc.getElementsByTagName('*')).find(e => e.localName === 'body');
+  walk(body);
+  return lines.map(x => ({s: x.s.replace(/[\u00a0\t]/g, ' '), f: x.f}));
+}
+
+/* ================= HOME ================= */
+function stageNs(st){ return bankNs().filter(n => n >= st.from && n <= st.to); }
+function reviewNs(id){
+  const ns = bankNs();
+  if (id === 'sai') return ns.filter(n => S.prog[n] && S.prog[n].l === 0);
+  if (id === 'pv') return ns.filter(flagged);
+  if (id === 'nham') return ns.filter(n => S.prog[n] && S.prog[n].w >= 2);
+  return ns;
+}
+const todayKey = () => dayKey(new Date());
+function podHTML(o, ns, total, kind){
+  const tk = todayKey(), isToday = o.days.includes(tk);
+  const right = ns.filter(n => S.prog[n] && S.prog[n].l === 1).length, wrong = ns.filter(n => S.prog[n] && S.prog[n].l === 0).length;
+  const den = Math.max(total, 1);
+  const best = S.best[o.id];
+  const range = kind === 'st' ? `Câu ${o.from}–${o.to}` : '';
+  let meta;
+  if (kind === 'st') meta = ns.length ? `Đã nhập <b>${ns.length}/${total}</b> · Đúng <b>${right}</b> · Sai <b>${wrong}</b>${best != null ? ` · Cao nhất <b>${fmt10(best)}</b>` : ''}` : 'Chưa có câu nào. Bấm để nhập câu hỏi.';
+  else meta = o.id === 'de' || o.id === 'tc' ? (ns.length ? `Ngân hàng có <b>${ns.length}</b> câu${best != null ? ` · Cao nhất <b>${fmt10(best)}</b>` : ''}` : 'Cần nhập câu hỏi trước.') : `<b>${ns.length}</b> câu · ${esc(o.desc)}`;
+  return `<button class="pod${isToday ? ' today' : ''}${ns.length ? '' : ' empty'}" type="button" data-id="${o.id}" style="--c:${o.c}">
+    <div class="top"><span class="nm">${esc(o.name)}</span>${range ? `<span class="rg">${range}</span>` : ''}${isToday ? '<span class="badge">Hôm nay</span>' : ''}</div>
+    <div class="when"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>${esc(o.when)}</div>
+    ${kind === 'st' ? `<div class="track"><i class="g" style="width:${right/den*100}%"></i><i class="r" style="width:${wrong/den*100}%"></i></div>` : ''}
+    <div class="meta">${meta}</div></button>`;
+}
+function renderHome(){
+  const ns = bankNs(), inRange = ns.filter(n => n >= 1 && n <= 300).length;
+  const tried = n => S.prog[n] && (S.prog[n].r + S.prog[n].w) > 0;
+  const done = ns.filter(tried).length, right = ns.filter(n => S.prog[n] && S.prog[n].l === 1).length;
+  const t = new Date(); const days = Math.round((EXAM - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+  $('stats').innerHTML = [
+    [`${inRange}<small style="font-size:.55em">/300</small>`, 'câu đã nhập'],
+    [done, 'câu đã làm'],
+    [done ? Math.round(right / done * 100) + '%' : '–', 'đúng ở lần gần nhất'],
+    [days > 0 ? days : days === 0 ? 'Hôm nay' : '–', days > 0 ? 'ngày nữa thi' : 'thi Triết'],
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('stages').innerHTML = STAGES.map(st => podHTML(st, stageNs(st), st.to - st.from + 1, 'st')).join('');
+  $('reviews').innerHTML = REVIEWS.map(r => podHTML(r, reviewNs(r.id), 0, 'rv')).join('');
+  const c = S.cur;
+  if (c && c.ns && c.ns.length && !c.fin) { $('bResume').classList.remove('hide'); $('bResume').textContent = `Làm tiếp: ${c.title} · câu ${c.i + 1}/${c.ns.length}`; }
+  else $('bResume').classList.add('hide');
+  showSync();
+}
+
+/* ================= MODALS ================= */
+const open = id => { $(id).classList.add('on'); const f = $(id).querySelector('.panel'); if (f) f.scrollTop = 0; };
+const close = id => $(id).classList.remove('on');
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m && m.id !== 'mRes') close(m.id); if (e.target.closest('[data-close]')) close(m.id); });
+});
+let askCb = null;
+function ask(title, text, yes, cb){ $('maT').textContent = title; $('maS').textContent = text; $('maYes').textContent = yes || 'Đồng ý'; askCb = cb; open('mAsk'); }
+$('maYes').onclick = () => { close('mAsk'); const f = askCb; askCb = null; f && f(); };
+$('maNo').onclick = () => { close('mAsk'); askCb = null; };
+let toastT = 0;
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2400); }
+
+/* ---- choose mode ---- */
+let pending = null;
+function pickMode(m){ S.pref.mode = m; document.querySelectorAll('.mcard').forEach(c => c.classList.toggle('on', +c.dataset.m === m)); }
+document.querySelectorAll('.mcard').forEach(c => c.onclick = () => pickMode(+c.dataset.m));
+function openMode(id){
+  const st = STAGES.find(s => s.id === id), rv = REVIEWS.find(r => r.id === id);
+  const o = st || rv; let ns = st ? stageNs(st) : reviewNs(id);
+  if (!bankNs().length) { openImport(); return; }
+  if (st && !ns.length) { toast(`Chưa có câu ${st.from}–${st.to}. Hãy nhập câu hỏi cho chặng này.`); openImport(); return; }
+  if (rv && !ns.length) { toast(id === 'sai' ? 'Chưa có câu sai nào, làm bài trước nhé.' : id === 'pv' ? 'Chưa có câu nào được đánh dấu Phân vân.' : 'Chưa có câu nào bị sai từ 2 lần.'); return; }
+  pending = {id, title: st ? `${st.name} · câu ${st.from}–${st.to}` : o.name};
+  $('mmT').textContent = st ? `${st.name}: câu ${st.from}–${st.to}` : o.name;
+  $('mmS').textContent = st ? `${ns.length} câu · theo lịch ôn ${st.when}` : id === 'de' ? 'Chọn số câu, rồi chọn cách xem đáp án.' : id === 'tc' ? 'Chọn khoảng câu muốn làm.' : `${ns.length} câu · ${o.desc}`;
+  $('mmRange').classList.toggle('hide', id !== 'tc'); $('mmCount').classList.toggle('hide', id !== 'de');
+  if (id === 'tc') { $('rFrom').value = 1; $('rTo').value = Math.max(...bankNs()); }
+  pickMode(id === 'de' ? 2 : (S.pref.mode || 1));
+  $('shufQ').checked = id === 'de' ? true : !!S.pref.shufQ; $('shufO').checked = !!S.pref.shufO;
+  open('mMode');
+}
+$('bGo').onclick = () => {
+  if (!pending) return;
+  const id = pending.id; let ns = STAGES.find(s => s.id === id) ? stageNs(STAGES.find(s => s.id === id)) : reviewNs(id);
+  let title = pending.title, limit = 0;
+  if (id === 'tc') { const a = +$('rFrom').value || 1, b = +$('rTo').value || a; const lo = Math.min(a,b), hi = Math.max(a,b); ns = bankNs().filter(n => n >= lo && n <= hi); title = `Câu ${lo}–${hi}`; if (!ns.length) { toast('Khoảng này chưa có câu nào.'); return; } }
+  if (id === 'de') { const k = +$('deN').value; ns = shuffle(ns); if (k) ns = ns.slice(0, k); ns.sort((a,b)=>a-b); title = `Đề thử ${ns.length} câu`; limit = +$('deT').value * 60; }
+  S.pref.shufQ = $('shufQ').checked; S.pref.shufO = $('shufO').checked; saveLocal();
+  close('mMode');
+  startQuiz({id, title, ns, mode: S.pref.mode, shufQ: S.pref.shufQ, shufO: S.pref.shufO, limit});
+};
+
+/* ================= QUIZ ================= */
+let Q = null, clockT = 0;
+function startQuiz(o){
+  const ns = o.shufQ ? shuffle(o.ns) : o.ns.slice();
+  const perm = {}; ns.forEach(n => { const k = S.bank[n].o.length; const p = [...Array(k).keys()]; perm[n] = o.shufO ? shuffle(p) : p; });
+  Q = {id:o.id, title:o.title, ns, perm, mode:o.mode, i:0, pick:{}, lock:{}, t0:now(), el:0, limit:o.limit||0, fin:false};
+  S.cur = Q; saveLocal(); showQuiz();
+}
+function showQuiz(){
+  document.body.classList.add('inquiz'); window.scrollTo(0, 0);
+  $('bSubmit').classList.toggle('hide', Q.mode !== 2);
+  clearInterval(clockT); Q.tStart = now() - (Q.el || 0);
+  clockT = setInterval(tick, 1000); tick(); drawQ();
+  hotSave();
+}
+function tick(){
+  if (!Q) return; Q.el = now() - Q.tStart; let sec = Math.floor(Q.el / 1000);
+  if (Q.limit) { const left = Q.limit - sec; sec = Math.max(0, left); $('clock').style.color = left <= 300 ? '#ff6b6b' : '#fff'; if (left <= 0 && Q.mode === 2 && !Q.fin) { toast('Hết giờ, bài đã được nộp.'); grade(); return; } }
+  $('clock').textContent = `${pad(Math.floor(sec / 60))}:${pad(sec % 60)}`;
+  if (sec % 15 === 0) { S.cur = Q; saveLocal(); }
+}
+function drawQ(){
+  const n = Q.ns[Q.i], q = S.bank[n];
+  if (!q) { Q.ns.splice(Q.i, 1); if (!Q.ns.length) return quit(true); Q.i = Math.min(Q.i, Q.ns.length - 1); return drawQ(); }
+  const p = Q.perm[n] || [...q.o.keys()];
+  $('qtitle').innerHTML = `${esc(Q.title)}<span>${Q.mode === 1 ? 'Xem đáp án từng câu' : 'Làm hết mới chấm'}</span>`;
+  $('qnum').textContent = 'Câu ' + n; $('qpos').textContent = `${Q.i + 1}/${Q.ns.length}`;
+  $('qnokey').classList.toggle('hide', q.a != null);
+  $('qchk').classList.toggle('hide', !q.chk);
+  $('bFlag').classList.toggle('on', flagged(n));
+  $('qtext').textContent = q.q || '(Không có nội dung câu hỏi)';
+  const picked = Q.pick[n], locked = Q.lock[n];
+  $('opts').innerHTML = p.map((oi, di) => {
+    let cls = '';
+    if (Q.mode === 2 && picked === oi) cls = 'sel';
+    if (locked) { if (q.a === oi) cls = 'ok'; else if (picked === oi) cls = 'bad'; else cls = 'dim'; if (q.a == null && picked === oi) cls = 'sel'; }
+    return `<button class="opt ${cls}" type="button" data-o="${oi}" ${locked ? 'disabled' : ''}><span class="k">${L(di)}</span><span>${esc(q.o[oi])}</span></button>`;
+  }).join('');
+  const fb = $('fb'); fb.className = ''; fb.innerHTML = '';
+  if (locked) showFb(n);
+  $('qbar').firstElementChild.style.width = ((Q.mode === 1 ? Object.keys(Q.lock).length : Object.keys(Q.pick).length) / Q.ns.length * 100) + '%';
+  $('bPrev').disabled = Q.i === 0;
+  const last = Q.i === Q.ns.length - 1;
+  $('bNext').innerHTML = Q.mode === 1 ? (last ? 'Xem kết quả' : 'Câu tiếp <kbd>→</kbd>') : (last ? 'Nộp bài' : 'Câu tiếp <kbd>→</kbd>');
+  $('qcard').scrollTop = 0;
+}
+function dispLetter(n, oi){ const p = Q.perm[n] || []; const d = p.indexOf(oi); return L(d < 0 ? oi : d); }
+function showFb(n){
+  const q = S.bank[n], pk = Q.pick[n], fb = $('fb');
+  if (q.a == null) { fb.className = 'on nokey'; fb.innerHTML = `Ngân hàng chưa có đáp án cho câu này.<br><button type="button" id="bSetKey">Lưu ${dispLetter(n, pk)} làm đáp án đúng</button>`; $('bSetKey').onclick = () => { q.a = pk; touchChunks([n]); record(n, true); drawQ(); toast('Đã lưu đáp án.'); }; return; }
+  if (pk === q.a) { fb.className = 'on ok'; fb.textContent = 'Chính xác!'; }
+  else { fb.className = 'on bad'; fb.textContent = `Chưa đúng. Đáp án đúng là ${dispLetter(n, q.a)}: ${q.o[q.a]}`; }
+}
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled || !Q) return;
+  const n = Q.ns[Q.i], q = S.bank[n], oi = +b.dataset.o;
+  if (Q.mode === 1) {
+    Q.pick[n] = oi; Q.lock[n] = 1;
+    if (q.a != null) record(n, oi === q.a);
+    drawQ();
+    if (q.a != null && oi !== q.a) { const bad = $('opts').querySelector(`[data-o="${oi}"]`); bad && bad.classList.add('nudge'); }
+    else if (q.a != null) burst($('opts').querySelector(`[data-o="${oi}"]`));
+  } else { Q.pick[n] = Q.pick[n] === oi ? undefined : oi; if (Q.pick[n] === undefined) delete Q.pick[n]; drawQ(); }
+  S.cur = Q; saveLocal(); hotSave();
+});
+function go(d){ if (!Q) return; const j = Q.i + d; if (j < 0) return; if (j >= Q.ns.length) { if (Q.mode === 1) return finish1(); return trySubmit(); } Q.i = j; drawQ(); S.cur = Q; saveLocal(); hotSave(); }
+$('bPrev').onclick = () => go(-1);
+$('bNext').onclick = () => go(1);
+$('bFlag').onclick = () => { const n = Q.ns[Q.i]; setFlag(n, !flagged(n)); $('bFlag').classList.toggle('on', flagged(n)); toast(flagged(n) ? `Đã đánh dấu câu ${n} để ôn ngày 24/12.` : `Bỏ đánh dấu câu ${n}.`); };
+$('bSubmit').onclick = () => trySubmit();
+function trySubmit(){
+  const miss = Q.ns.filter(n => Q.pick[n] === undefined).length;
+  if (miss) ask('Nộp bài?', `Còn ${miss} câu chưa chọn đáp án. Câu bỏ trống tính là sai.`, 'Nộp bài', grade);
+  else ask('Nộp bài?', 'Bạn đã làm hết các câu. Nộp để chấm điểm và xem đáp án.', 'Nộp bài', grade);
+}
+$('bQuit').onclick = () => {
+  if (Q.mode === 2 && Object.keys(Q.pick).length) ask('Thoát bài làm?', 'Bài sẽ được giữ lại, lần sau bấm "Làm tiếp" để làm nốt. Bài chưa nộp nên chưa được chấm.', 'Thoát', () => quit(false));
+  else quit(false);
+};
+function quit(clear){ clearInterval(clockT); if (clear) S.cur = null; else S.cur = Q; Q = null; saveLocal(); document.body.classList.remove('inquiz'); close('mRes'); renderHome(); hotSave(); }
+$('bResume').onclick = () => { if (S.cur) { Q = S.cur; showQuiz(); } };
+$('bPal').onclick = () => {
+  $('pal').innerHTML = Q.ns.map((n, i) => {
+    let c = ''; const pk = Q.pick[n];
+    if (Q.mode === 1 && Q.lock[n]) c = S.bank[n] && S.bank[n].a != null ? (pk === S.bank[n].a ? 'g' : 'r') : 'a'; else if (pk !== undefined) c = 'a';
+    return `<button type="button" class="${c}${i === Q.i ? ' cur' : ''}${flagged(n) ? ' f' : ''}" data-i="${i}">${n}</button>`;
+  }).join('');
+  $('palLeg').innerHTML = (Q.mode === 1 ? '<span><i style="background:#2a9d55"></i>Đúng</span><span><i style="background:#e63946"></i>Sai</span>' : '<span><i style="background:#fff1b8;border:2px solid #f4a300"></i>Đã chọn</span>') + '<span><i style="background:#fff;border:2px solid #e6d5b8"></i>Chưa làm</span><span><i style="background:#ff7a00;border-radius:50%"></i>Phân vân</span>';
+  $('mpT').textContent = `Bảng câu · ${Q.mode === 1 ? Object.keys(Q.lock).length : Object.keys(Q.pick).length}/${Q.ns.length} đã làm`;
+  open('mPal');
+};
+$('pal').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.i = +b.dataset.i; close('mPal'); drawQ(); });
+function finish1(){
+  const done = Q.ns.filter(n => Q.lock[n]);
+  if (done.length < Q.ns.length) ask('Kết thúc lượt này?', `Bạn đã làm ${done.length}/${Q.ns.length} câu. Câu chưa làm sẽ không tính.`, 'Xem kết quả', () => results());
+  else results();
+}
+function grade(){
+  if (!Q || Q.fin) return;
+  Q.ns.forEach(n => { const q = S.bank[n]; if (q && q.a != null) record(n, Q.pick[n] === q.a); Q.lock[n] = 1; });
+  results();
+}
+function results(){
+  Q.fin = true; clearInterval(clockT);
+  const scored = Q.ns.filter(n => S.bank[n] && S.bank[n].a != null && (Q.mode === 2 || Q.lock[n]));
+  const right = scored.filter(n => Q.pick[n] === S.bank[n].a), wrong = scored.filter(n => Q.pick[n] !== undefined && Q.pick[n] !== S.bank[n].a), blank = scored.filter(n => Q.pick[n] === undefined);
+  const sc = scored.length ? right.length / scored.length * 10 : 0;
+  if (scored.length && (STAGES.some(s => s.id === Q.id) || Q.id === 'de')) { if (!(S.best[Q.id] >= sc)) S.best[Q.id] = sc; S.pt = now(); dirty('prog'); }
+  S.cur = null; saveLocal();
+  const sec = Math.floor((Q.el || 0) / 1000);
+  $('mrT').textContent = `Hoàn thành ${Q.title}`;
+  $('rScore').textContent = fmt10(sc);
+  $('rMeta').innerHTML = [`Đúng ${right.length}/${scored.length}`, `Sai ${wrong.length}`, blank.length ? `Bỏ trống ${blank.length}` : '', `Thời gian ${pad(Math.floor(sec/60))}:${pad(sec%60)}`, scored.length < Q.ns.length && Q.mode === 2 ? `${Q.ns.length - scored.length} câu chưa có đáp án` : ''].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
+  $('rCheer').textContent = !scored.length ? 'Các câu này chưa có đáp án để chấm.' : sc >= 9 ? 'Xuất sắc, phi thuyền cất cánh rồi!' : sc >= 7 ? 'Tốt lắm, làm lại câu sai một lượt nữa là chắc.' : sc >= 5 ? 'Qua ải rồi, giờ làm lại các câu sai để chắc điểm.' : 'Chưa sao, làm lại câu sai ngay bây giờ sẽ nhớ lâu hơn.';
+  const errs = wrong.concat(blank);
+  $('rActs').innerHTML = (errs.length ? `<button class="pbtn pgo" type="button" data-a="redo">Làm lại ${errs.length} câu sai</button>` : '') + `<button class="pbtn psoft" type="button" data-a="again">Làm lại cả bài</button><button class="pbtn psoft" type="button" data-a="home">Về sảnh</button>`;
+  const last = Q; const tabs = [['err', `Câu sai (${errs.length})`, errs], ['all', `Tất cả (${Q.ns.length})`, Q.ns]];
+  const showList = key => { const t = tabs.find(x => x[0] === key); $('rTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === key)); $('rList').innerHTML = t[2].length ? t[2].map(n => reviewRow(n, last.pick[n], last)).join('') : '<p class="sub" style="margin-top:12px">Không có câu sai nào. Tuyệt vời!</p>'; };
+  $('rTabs').innerHTML = tabs.map(t => `<button type="button" data-t="${t[0]}">${t[1]}</button>`).join('');
+  $('rTabs').onclick = e => { const b = e.target.closest('button'); if (b) showList(b.dataset.t); };
+  showList(errs.length ? 'err' : 'all');
+  $('rActs').onclick = e => {
+    const a = e.target.closest('button'); if (!a) return; close('mRes');
+    if (a.dataset.a === 'home') return quit(true);
+    const ns = a.dataset.a === 'redo' ? errs.slice().sort((x,y)=>x-y) : last.ns.slice().sort((x,y)=>x-y);
+    startQuiz({id: a.dataset.a === 'redo' ? 'redo' : last.id, title: a.dataset.a === 'redo' ? 'Làm lại câu sai' : last.title, ns, mode: last.mode, shufQ: S.pref.shufQ, shufO: S.pref.shufO, limit: last.limit});
+  };
+  open('mRes');
+  if (sc >= 8) confetti();
+  hotSave();
+}
+function reviewRow(n, pk, qz){
+  const q = S.bank[n]; if (!q) return '';
+  const p = (qz && qz.perm[n]) || [...q.o.keys()];
+  return `<div class="qrow"><p>Câu ${n}. ${esc(q.q)}</p><div class="ol">${p.map((oi, di) => `<div class="${q.a === oi ? 'c' : pk === oi ? 'y' : ''}">${L(di)}. ${esc(q.o[oi])}${q.a === oi ? ' ✓' : ''}</div>`).join('')}${pk === undefined ? '<div style="color:#a4161a;font-weight:800">Bạn bỏ trống câu này.</div>' : ''}${q.a == null ? '<div style="color:#7a3a12;font-weight:800">Chưa có đáp án trong ngân hàng.</div>' : ''}</div></div>`;
+}
+
+/* keyboard (computer) */
+document.addEventListener('keydown', e => {
+  if (!Q || !document.body.classList.contains('inquiz') || document.querySelector('.modal.on') || /input|textarea|select/i.test(e.target.tagName)) return;
+  const k = e.key.toUpperCase();
+  if (/^[A-F1-6]$/.test(k)) { const d = /\d/.test(k) ? +k - 1 : k.charCodeAt(0) - 65; const b = $('opts').children[d]; if (b && !b.disabled) b.click(); }
+  else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); go(1); }
+  else if (e.key === 'ArrowLeft') go(-1);
+});
+
+/* ================= IMPORT ================= */
+let parsed = null;
+function openImport(){ $('pv').innerHTML = ''; parsed = null; open('mImport'); }
+$('bImport').onclick = openImport;
+$('bClearTxt').onclick = () => { $('src').value = ''; $('pv').innerHTML = ''; parsed = null; hotSave(); };
+$('src').addEventListener('input', () => hotSave());
+let fileLines = null;
+$('file').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    if (/\.docx$/i.test(f.name)) { toast('Đang đọc file Word…'); fileLines = await docxLines(f); $('src').value = fileLines.map(l => l.s).join('\n'); }
+    else if (/\.(txt|text|csv)$/i.test(f.name) || f.type.startsWith('text/')) { fileLines = null; $('src').value = await f.text(); }
+    else { toast('Trang đọc được file .docx hoặc .txt. File khác hãy mở ra rồi sao chép nội dung dán vào ô.'); return; }
+    fileLines && ($('src').dataset.from = 'docx');
+    hotSave(); doParse();
+  } catch(err) { toast('Không đọc được file này. Hãy mở file, sao chép nội dung rồi dán vào ô.'); }
+};
+$('src').addEventListener('input', () => { fileLines = null; delete $('src').dataset.from; });
+$('bParse').onclick = doParse;
+function doParse(){
+  const txt = $('src').value.trim();
+  if (!txt) { toast('Hãy dán nội dung câu hỏi hoặc chọn file.'); return; }
+  if (/^\{\s*"triet300"/.test(txt)) return restoreJSON(txt);
+  const lines = fileLines && fileLines.map(l => l.s).join('\n') === $('src').value ? fileLines : textLines($('src').value);
+  parsed = parseLines(lines, {renum: $('renum').checked, from: +$('renumFrom').value || 1});
+  drawPreview();
+}
+function drawPreview(){
+  const r = parsed; const qs = r.qs;
+  if (!qs.length && !r.keyOnly.length) { $('pv').innerHTML = `<div class="sumbox"><div class="big">Chưa tìm thấy câu nào</div><p class="sub">Mỗi câu cần có số câu (Câu 1, Câu 2…) hoặc nội dung câu hỏi, rồi ít nhất 2 phương án bắt đầu bằng A. B. C. D.</p></div>`; return; }
+  const ns = qs.map(q => q.n), lo = Math.min(...ns), hi = Math.max(...ns);
+  const noKey = qs.filter(q => q.a == null);
+  const over = qs.filter(q => S.bank[q.n]).length;
+  const stagesHit = STAGES.map(st => [st, qs.filter(q => q.n >= st.from && q.n <= st.to).length]).filter(x => x[1]);
+  $('pv').innerHTML = `<div class="sumbox">
+    <div class="big">${qs.length ? `Tìm thấy ${qs.length} câu (câu ${lo}–${hi})` : `Tìm thấy bảng đáp án ${r.keyOnly.length} câu`}</div>
+    <ul>
+      ${qs.length ? `<li>${qs.length - noKey.length} câu có đáp án${noKey.length ? `, <b style="color:#a4161a">${noKey.length} câu chưa có đáp án</b> (chọn ngay bên dưới, hoặc lưu rồi chọn khi làm bài)` : ''}.</li>` : ''}
+      ${stagesHit.length ? `<li>${stagesHit.map(([st, k]) => `${st.name}: ${k} câu`).join(' · ')}</li>` : ''}
+      ${over ? `<li>${over} câu trùng số với câu đã có sẽ được thay bằng bản mới.</li>` : ''}
+      ${r.keyOnly.length && qs.length ? `<li>Bảng đáp án có thêm ${r.keyOnly.length} câu không nằm trong phần vừa dán, sẽ dùng cho các câu đã có trong ngân hàng.</li>` : ''}
+      ${!qs.length ? `<li>Đáp án sẽ được gắn vào các câu đã có trong ngân hàng (${r.keyOnly.filter(([n]) => S.bank[n]).length} câu khớp).</li>` : ''}
+      ${r.dup.length ? `<li style="color:#a4161a">Có số câu bị lặp: ${r.dup.slice(0, 12).join(', ')}${r.dup.length > 12 ? '…' : ''}. Câu sau sẽ thay câu trước; nếu file đánh số lại từ đầu ở mỗi phần, hãy bật "Đánh số lại".</li>` : ''}
+      ${r.conflicts ? `<li>${r.conflicts} câu có đáp án đánh dấu khác với bảng đáp án; trang dùng bảng đáp án.</li>` : ''}
+      ${r.skipped.length ? `<li>Bỏ qua ${r.skipped.length} đoạn không đủ phương án: ${esc(r.skipped.slice(0, 3).join(' · '))}${r.skipped.length > 3 ? '…' : ''}</li>` : ''}
+    </ul>
+    <div class="row"><button class="pbtn pgo" type="button" id="bSave">Lưu ${qs.length ? qs.length + ' câu' : 'đáp án'} vào ngân hàng</button></div>
+  </div>
+  <div class="tabs" id="pvTabs"><button type="button" data-t="nokey" class="${noKey.length ? 'on' : ''}">Chưa có đáp án (${noKey.length})</button><button type="button" data-t="all" class="${noKey.length ? '' : 'on'}">Xem lại tất cả</button></div>
+  <div id="pvList"></div>`;
+  const list = t => { const arr = t === 'nokey' ? noKey : qs; $('pvTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('pvList').innerHTML = arr.slice(0, 400).map(q => editRow(q, 'pv')).join('') || '<p class="sub" style="margin-top:10px">Câu nào cũng đã có đáp án.</p>'; };
+  $('pvTabs').onclick = e => { const b = e.target.closest('button'); if (b) list(b.dataset.t); };
+  list(noKey.length ? 'nokey' : 'all');
+  $('pvList').onclick = e => { const b = e.target.closest('[data-set]'); if (!b) return; const q = qs.find(x => x.n === +b.dataset.n); q.a = +b.dataset.set; b.parentElement.querySelectorAll('[data-set]').forEach(x => x.classList.toggle('on', x === b)); };
+  $('bSave').onclick = saveParsed;
+}
+function editRow(q, ctx){
+  return `<div class="qrow"><p>Câu ${q.n}. ${esc(q.q)}${q.chk ? ' <span class="chip warn">Nên đối chiếu</span>' : ''}</p><div class="ol">${q.o.map((o, i) => `<div class="${q.a === i ? 'c' : ''}">${L(i)}. ${esc(o)}</div>`).join('')}</div>
+    <div class="letters"><span style="font-weight:800;font-size:13.5px;color:#6b5b4a">Đáp án:</span>${q.o.map((_, i) => `<button type="button" data-set="${i}" data-n="${q.n}" class="${q.a === i ? 'on' : ''}" aria-label="Đáp án ${L(i)} cho câu ${q.n}">${L(i)}</button>`).join('')}${ctx === 'bank' ? `<button type="button" class="del" data-del="${q.n}">Xoá câu</button>` : ''}</div></div>`;
+}
+function saveParsed(){
+  const r = parsed; if (!r) return;
+  const ns = [];
+  r.qs.forEach(q => { S.bank[q.n] = {n:q.n, q:q.q, o:q.o, a:q.a}; ns.push(q.n); });
+  let keyed = 0; r.keyOnly.forEach(([n, i]) => { if (S.bank[n] && i < S.bank[n].o.length) { S.bank[n].a = i; ns.push(n); keyed++; } });
+  touchChunks(ns);
+  close('mImport'); renderHome();
+  toast(r.qs.length ? `Đã lưu ${r.qs.length} câu vào ngân hàng.` : `Đã gắn đáp án cho ${keyed} câu.`);
+  $('src').value = ''; fileLines = null; parsed = null; hotSave();
+}
+
+/* ================= BANK ================= */
+let bankTab = 'nokey';
+function openBank(){ drawBank(); open('mBank'); }
+$('bBank').onclick = openBank;
+function drawBank(){
+  const ns = bankNs(), noKey = ns.filter(n => S.bank[n].a == null);
+  $('mbS').textContent = ns.length ? `${ns.length} câu trong ngân hàng (câu ${ns[0]}–${ns[ns.length-1]}), ${noKey.length} câu chưa có đáp án.` : 'Ngân hàng đang trống. Bấm "Nhập câu hỏi" ở sảnh để thêm.';
+  $('bankTabs').innerHTML = [['nokey', `Chưa có đáp án (${noKey.length})`], ...STAGES.map(s => [s.id, `${s.from}–${s.to}`])].map(([k, t]) => `<button type="button" data-t="${k}" class="${bankTab === k ? 'on' : ''}">${t}</button>`).join('');
+  const qv = $('bankQ').value.trim().toLowerCase();
+  let list;
+  if (qv) list = ns.filter(n => String(n) === qv || (S.bank[n].q + ' ' + S.bank[n].o.join(' ')).toLowerCase().includes(qv)).slice(0, 60);
+  else if (bankTab === 'nokey') list = noKey;
+  else { const st = STAGES.find(s => s.id === bankTab); list = ns.filter(n => n >= st.from && n <= st.to); }
+  $('bankList').innerHTML = list.length ? list.map(n => editRow(S.bank[n], 'bank')).join('') : `<p class="sub" style="margin-top:10px">${qv ? 'Không tìm thấy câu nào.' : 'Không có câu nào ở mục này.'}</p>`;
+}
+$('bankTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; bankTab = b.dataset.t; $('bankQ').value = ''; drawBank(); };
+$('bankQ').addEventListener('input', drawBank);
+$('bankList').onclick = e => {
+  const s = e.target.closest('[data-set]'), d = e.target.closest('[data-del]');
+  if (s) { const n = +s.dataset.n; S.bank[n].a = +s.dataset.set; delete S.bank[n].chk; touchChunks([n]); s.parentElement.querySelectorAll('[data-set]').forEach(x => x.classList.toggle('on', x === s)); const rows = s.closest('.qrow').querySelectorAll('.ol div'); rows.forEach((r, i) => r.className = i === +s.dataset.set ? 'c' : ''); toast(`Câu ${n}: đáp án ${L(+s.dataset.set)}`); renderHome(); }
+  if (d) { const n = +d.dataset.del; ask(`Xoá câu ${n}?`, 'Câu này sẽ bị xoá khỏi ngân hàng. Bạn có thể nhập lại sau.', 'Xoá', () => { delete S.bank[n]; touchChunks([n]); drawBank(); renderHome(); }); }
+};
+$('bCopy').onclick = async () => {
+  const data = JSON.stringify({triet300: 1, bank: bankNs().map(n => S.bank[n]), prog: S.prog, flag: S.flag, best: S.best});
+  try { await navigator.clipboard.writeText(data); toast('Đã sao chép. Dán vào Ghi chú hoặc Zalo để giữ lại.'); }
+  catch(e) { $('src').value = data; close('mBank'); open('mImport'); toast('Không sao chép tự động được. Bản sao lưu đang nằm trong ô nhập, hãy tự chọn và sao chép.'); }
+};
+$('bReseed').onclick = () => ask('Nạp lại bộ 300 câu?', 'Câu 1–300 sẽ trở về nội dung và đáp án có sẵn. Đáp án bạn đã sửa sẽ bị thay. Tiến độ làm bài vẫn giữ.', 'Nạp lại', () => { const k = seedBank(true); drawBank(); renderHome(); toast(`Đã nạp lại ${k} câu.`); });
+$('bRestore').onclick = () => { close('mBank'); openImport(); toast('Dán bản sao lưu vào ô rồi bấm "Đọc câu hỏi".'); };
+function restoreJSON(txt){
+  let j; try { j = JSON.parse(txt); } catch(e) { toast('Bản sao lưu bị lỗi, hãy sao chép lại đầy đủ.'); return; }
+  const ns = [];
+  (j.bank || []).forEach(q => { if (q && q.n && Array.isArray(q.o)) { S.bank[q.n] = cleanQ(q); ns.push(+q.n); } });
+  for (const [n, r] of Object.entries(j.prog || {})) if (!S.prog[n] || (r.t||0) > (S.prog[n].t||0)) S.prog[n] = r;
+  for (const [n, r] of Object.entries(j.flag || {})) if (!S.flag[n] || (r.t||0) > (S.flag[n].t||0)) S.flag[n] = r;
+  for (const [k, v] of Object.entries(j.best || {})) if (!(S.best[k] >= v)) S.best[k] = v;
+  S.pt = now(); dirty('prog'); touchChunks(ns);
+  close('mImport'); $('src').value = ''; renderHome(); toast(`Đã khôi phục ${ns.length} câu và tiến độ.`);
+}
+$('bResetProg').onclick = () => ask('Xoá tiến độ làm bài?', 'Điểm, câu sai và câu phân vân sẽ được đặt lại. Câu hỏi vẫn giữ nguyên.', 'Xoá tiến độ', () => {
+  const t = now(); Object.keys(S.prog).forEach(n => S.prog[n] = {r:0, w:0, l:null, t}); Object.keys(S.flag).forEach(n => S.flag[n] = {v:0, t});
+  // keep tombstones so other devices also reset; drop them from counts
+  Object.keys(S.prog).forEach(n => { S.prog[n].l = undefined; }); S.best = {}; S.pt = t; S.cur = null; dirty('prog'); saveLocal(); renderHome(); drawBank(); toast('Đã xoá tiến độ.');
+});
+$('bResetAll').onclick = () => ask('Xoá toàn bộ câu hỏi?', 'Tất cả câu hỏi và tiến độ sẽ bị xoá. Nên sao chép bản sao lưu trước.', 'Xoá hết', () => {
+  const ns = bankNs(); S.bank = {}; touchChunks(ns); S.cur = null; saveLocal(); renderHome(); drawBank(); toast('Đã xoá toàn bộ câu hỏi.');
+});
+
+/* ================= HOME CLICKS ================= */
+$('stages').onclick = e => { const b = e.target.closest('.pod'); if (b) openMode(b.dataset.id); };
+$('reviews').onclick = e => { const b = e.target.closest('.pod'); if (b) openMode(b.dataset.id); };
+
+/* ================= HERO SCENE ================= */
+function drawSky(){
+  let h = `<defs>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0a2b"/><stop offset=".7" stop-color="#2b2668"/><stop offset="1" stop-color="#4a3f8f"/></linearGradient>
+    <radialGradient id="gDome" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#e9fbff"/><stop offset=".6" stop-color="#9ff3ff" stop-opacity=".75"/><stop offset="1" stop-color="#5ec8e6" stop-opacity=".6"/></radialGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5fa"/><stop offset=".55" stop-color="#b8c0d0"/><stop offset="1" stop-color="#7c8598"/></linearGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffd23c" stop-opacity=".08"/></linearGradient>
+  </defs><rect width="1000" height="430" fill="url(#gSky)"/>`;
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 70; i++) h += `<circle cx="${(rnd()*1000).toFixed(0)}" cy="${(rnd()*300).toFixed(0)}" r="${(rnd()*1.6+.5).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.3).toFixed(2)}"${i % 5 === 0 ? ` class="tw" style="animation-delay:${(rnd()*3).toFixed(1)}s"` : ''}/>`;
+  h += `<circle cx="868" cy="92" r="40" fill="#fff4c9"/><circle cx="884" cy="84" r="40" fill="#1a1545" opacity=".9"/>`;
+  // hills + village
+  h += `<path d="M0 352 Q160 300 330 336 T660 326 T1000 318 V430 H0Z" fill="#26205a"/>`;
+  [[90,318,'#7a4a26'],[160,326,'#a8543a'],[780,312,'#5b3a8a'],[858,318,'#7a4a26']].forEach(([x,y,c]) => h += `<g><rect x="${x}" y="${y}" width="56" height="44" fill="${c}"/><path d="M${x-6} ${y} L${x+28} ${y-26} L${x+62} ${y}Z" fill="#3d220f"/><rect x="${x+10}" y="${y+12}" width="13" height="13" fill="#ffd23c"/><rect x="${x+33}" y="${y+12}" width="13" height="13" fill="#ffd23c" opacity=".7"/></g>`);
+  h += `<path d="M0 382 Q250 344 520 372 T1000 360 V430 H0Z" fill="#1c3a3a"/><path d="M0 408 Q300 386 600 404 T1000 398 V430 H0Z" fill="#163030"/>`;
+  // UFO with beam and a rising book
+  h += `<g transform="translate(500 186)"><g class="bob" style="transform-box:fill-box">
+    <path d="M-40 26 L40 26 L150 210 L-150 210Z" fill="url(#gBeam)"/>
+    <g class="float" style="transform-box:fill-box;transform-origin:50% 50%"><g transform="translate(0 130)">
+      <path d="M-40 -18 Q-20 -26 0 -16 Q20 -26 40 -18 V16 Q20 8 0 18 Q-20 8 -40 16Z" fill="#fdf6e6" stroke="#7a4a26" stroke-width="3"/><path d="M0 -16 V18" stroke="#7a4a26" stroke-width="3"/>
+      <text x="-20" y="5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="#b8321a">300</text><text x="20" y="5" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="13" fill="#1b2a4a">câu</text></g></g>
+    <ellipse cx="0" cy="-20" rx="56" ry="48" fill="url(#gDome)" stroke="#fff" stroke-width="3"/>
+    <g transform="translate(0 -26)"><ellipse cx="0" cy="0" rx="16" ry="20" fill="#7ddc6a"/><ellipse cx="-6" cy="-4" rx="5.5" ry="7.5" fill="#111"/><ellipse cx="6" cy="-4" rx="5.5" ry="7.5" fill="#111"/><path d="M-9 -18 l-7 -16 M9 -18 l7 -16" stroke="#7ddc6a" stroke-width="3"/><circle cx="-16" cy="-34" r="4" fill="#ffd23c"/><circle cx="16" cy="-34" r="4" fill="#ffd23c"/></g>
+    <ellipse cx="0" cy="12" rx="140" ry="34" fill="url(#gMetal)" stroke="#4a5262" stroke-width="3"/><ellipse cx="0" cy="25" rx="64" ry="11" fill="#4a5262"/>
+    ${[-110,-74,-37,0,37,74,110].map((x,i) => `<circle cx="${x}" cy="${19 - Math.abs(x)*.06}" r="6.5" fill="#ffd23c"><animate attributeName="fill" values="#ffd23c;#ff5d8f;#3ddc97;#ffd23c" dur="1.2s" begin="${i*.15}s" repeatCount="indefinite"/></circle>`).join('')}
+  </g></g>`;
+  $('sky').innerHTML = h;
+}
+
+/* ================= FX ================= */
+const cv = $('fx'), cx = cv.getContext && cv.getContext('2d'); let parts = [], raf = 0;
+function fxLoop(){ if (!cx) return; cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const step = () => { cx.clearRect(0,0,innerWidth,innerHeight); parts = parts.filter(p => p.l > 0); parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .18; p.l--; cx.globalAlpha = Math.min(1, p.l/30); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, p.s, p.s*.6); }); if (parts.length) raf = requestAnimationFrame(step); else { cx.clearRect(0,0,innerWidth,innerHeight); raf = 0; } };
+  if (!raf) raf = requestAnimationFrame(step); }
+const COLS = ['#ffd23c','#3ddc97','#ff5d8f','#2b6fd6','#fff'];
+function burst(el){ if (!el || !cx || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el.getBoundingClientRect(); for (let i = 0; i < 22; i++) parts.push({x:r.left + 30, y:r.top + r.height/2, vx:(Math.random()-.3)*7, vy:-Math.random()*6-1, s:6+Math.random()*5, l:50+Math.random()*20, c:COLS[i%5]}); fxLoop(); }
+function confetti(){ if (!cx || matchMedia('(prefers-reduced-motion: reduce)').matches) return; for (let i = 0; i < 140; i++) parts.push({x:Math.random()*innerWidth, y:-20-Math.random()*200, vx:(Math.random()-.5)*3, vy:Math.random()*3+1, s:7+Math.random()*6, l:140+Math.random()*60, c:COLS[i%5]}); fxLoop(); }
+
+/* ================= HOT RELOAD + BOOT ================= */
+const hot = window.claude && window.claude.hot;
+function hotSave(){ try { hot && hot.snapshot && hot.snapshot(() => ({Q: Q && !Q.fin ? Q : null, draft: $('src').value.slice(0, 400000)})); } catch(e){} }
+function start(d){
+  d = d || {};
+  loadLocal(); if (!S.seedV) seedBank(false); drawSky(); renderHome();
+  if (d.draft) $('src').value = d.draft;
+  if (d.Q && d.Q.ns) { Q = d.Q; showQuiz(); }
+  initSync();
+}
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+}
+</script>
+</body>
+</html>
