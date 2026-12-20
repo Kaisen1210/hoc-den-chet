@@ -194,6 +194,7 @@ details.help li{font-size:14px;font-weight:600;margin:4px 0 0 18px}
 .prow .pick b{display:block;font-size:16px;color:var(--ink)}
 .prow .pick span{font-size:13px;font-weight:600;color:#6b5b4a}
 .prow .del{border-radius:999px;padding:0 14px;min-height:44px;background:#fde3e4;color:#a4161a;font-weight:800;font-size:13.5px}
+body:not(.owner) .own{display:none!important}
 #toast{position:fixed;left:50%;bottom:calc(24px + var(--sab));transform:translateX(-50%) translateY(20px);background:#fff;color:var(--ink);font-weight:800;border-radius:999px;padding:10px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:92vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:85}
@@ -217,7 +218,7 @@ details.help li{font-size:14px;font-weight:600;margin:4px 0 0 18px}
     <div class="acts" style="margin-bottom:-10px"><button class="who" type="button" id="bWho"></button></div>
     <div class="acts">
       <button class="bigbtn" id="bResume" type="button"></button>
-      <button class="bigbtn" id="bImport" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Nhập câu hỏi</button>
+      <button class="bigbtn own" id="bImport" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Nhập câu hỏi</button>
       <button class="roundbtn" id="bBank" type="button" title="Ngân hàng câu hỏi và sao lưu" aria-label="Ngân hàng câu hỏi và sao lưu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg></button>
     </div>
     <h2 class="sec">Lộ trình 6 chặng</h2>
@@ -309,6 +310,7 @@ A. Phương án thứ nhất   B. Phương án thứ hai
   <div class="panel">
     <h2 id="mbT">Ngân hàng câu hỏi</h2>
     <p class="sub" id="mbS"></p>
+    <p class="sub" id="mbLock"></p>
     <div class="tabs" id="bankTabs"></div>
     <div class="fields"><label class="fld">Tìm câu theo số hoặc chữ<input type="search" id="bankQ" placeholder="Ví dụ: 45 hoặc ý thức xã hội"></label></div>
     <div id="bankList"></div>
@@ -316,15 +318,15 @@ A. Phương án thứ nhất   B. Phương án thứ hai
     <p class="sub" id="mbSync"></p>
     <div class="row" style="justify-content:flex-start">
       <button class="pbtn psoft" type="button" id="bCopy">Sao chép bản sao lưu</button>
-      <button class="pbtn psoft" type="button" id="bRestore">Khôi phục từ bản sao lưu</button>
+      <button class="pbtn psoft own" type="button" id="bRestore">Khôi phục từ bản sao lưu</button>
       <button class="pbtn psoft" type="button" id="bReseed">Nạp lại bộ 300 câu có sẵn</button>
     </div>
     <h3>Xoá dữ liệu</h3>
     <div class="row" style="justify-content:flex-start">
       <button class="pbtn pdang" type="button" id="bResetProg">Xoá tiến độ làm bài</button>
-      <button class="pbtn pdang" type="button" id="bResetAll">Xoá toàn bộ câu hỏi</button>
+      <button class="pbtn pdang own" type="button" id="bResetAll">Xoá toàn bộ câu hỏi</button>
     </div>
-    <div class="row"><button class="pbtn pgo" type="button" data-close>Xong</button></div>
+    <div class="row"><button class="pbtn psoft own" type="button" id="bOwnerOff">Tắt chế độ quản lý trên máy này</button><button class="pbtn pgo" type="button" data-close>Xong</button></div>
   </div>
 </div>
 
@@ -505,6 +507,7 @@ async function initSync(){
   let db, user;
   try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]); } catch(e){}
   if (!db || !user) { syncState = 'local'; showSync(); return; }
+  try { if (await user.isOwner()) { S.owner = 1; saveLocal(); applyOwner(); } } catch(e){}
   let uid = null; try { uid = await user.id(); } catch(e){}
   if (!uid) { syncState = 'local'; showSync(); return; }
   try { COL = db.collection('data/users/' + uid); } catch(e){ syncState = 'local'; showSync(); return; }
@@ -778,8 +781,9 @@ function openMode(id){
   if (!S.me) { openWho(); return; }
   const st = STAGES.find(s => s.id === id), rv = REVIEWS.find(r => r.id === id);
   const o = st || rv; let ns = st ? stageNs(st) : reviewNs(id);
-  if (!bankNs().length) { openImport(); return; }
-  if (st && !ns.length) { toast(`Chưa có câu ${st.from}–${st.to}. Hãy nhập câu hỏi cho chặng này.`); openImport(); return; }
+  const noQ = 'Đề trên máy này đang trống. Bấm nút bánh răng rồi chọn "Nạp lại bộ 300 câu có sẵn".';
+  if (!bankNs().length) { if (S.owner) openImport(); else toast(noQ); return; }
+  if (st && !ns.length) { if (S.owner) { toast(`Chưa có câu ${st.from}–${st.to}. Hãy nhập câu hỏi cho chặng này.`); openImport(); } else toast(noQ); return; }
   if (rv && !ns.length) { toast(id === 'sai' ? 'Chưa có câu sai nào, làm bài trước nhé.' : id === 'pv' ? 'Chưa có câu nào được đánh dấu Phân vân.' : 'Chưa có câu nào bị sai từ 2 lần.'); return; }
   pending = {id, title: st ? `${st.name} · câu ${st.from}–${st.to}` : o.name};
   $('mmT').textContent = st ? `${st.name}: câu ${st.from}–${st.to}` : o.name;
@@ -850,6 +854,7 @@ function drawQ(){
 function dispLetter(n, oi){ const p = Q.perm[n] || []; const d = p.indexOf(oi); return L(d < 0 ? oi : d); }
 function showFb(n){
   const q = S.bank[n], pk = Q.pick[n], fb = $('fb');
+  if (q.a == null && !S.owner) { fb.className = 'on nokey'; fb.textContent = 'Ngân hàng chưa có đáp án cho câu này.'; return; }
   if (q.a == null) { fb.className = 'on nokey'; fb.innerHTML = `Ngân hàng chưa có đáp án cho câu này.<br><button type="button" id="bSetKey">Lưu ${dispLetter(n, pk)} làm đáp án đúng</button>`; $('bSetKey').onclick = () => { q.a = pk; touchChunks([n]); record(n, true); drawQ(); toast('Đã lưu đáp án.'); }; return; }
   if (pk === q.a) { fb.className = 'on ok'; fb.textContent = 'Chính xác!'; }
   else { fb.className = 'on bad'; fb.textContent = `Chưa đúng. Đáp án đúng là ${dispLetter(n, q.a)}: ${q.o[q.a]}`; }
@@ -1005,7 +1010,7 @@ function drawPreview(){
 }
 function editRow(q, ctx){
   return `<div class="qrow"><p>Câu ${q.n}. ${esc(q.q)}${q.chk ? ' <span class="chip warn">Nên đối chiếu</span>' : ''}</p><div class="ol">${q.o.map((o, i) => `<div class="${q.a === i ? 'c' : ''}">${L(i)}. ${esc(o)}</div>`).join('')}</div>
-    <div class="letters"><span style="font-weight:800;font-size:13.5px;color:#6b5b4a">Đáp án:</span>${q.o.map((_, i) => `<button type="button" data-set="${i}" data-n="${q.n}" class="${q.a === i ? 'on' : ''}" aria-label="Đáp án ${L(i)} cho câu ${q.n}">${L(i)}</button>`).join('')}${ctx === 'bank' ? `<button type="button" class="del" data-del="${q.n}">Xoá câu</button>` : ''}</div></div>`;
+    <div class="letters own"><span style="font-weight:800;font-size:13.5px;color:#6b5b4a">Đáp án:</span>${q.o.map((_, i) => `<button type="button" data-set="${i}" data-n="${q.n}" class="${q.a === i ? 'on' : ''}" aria-label="Đáp án ${L(i)} cho câu ${q.n}">${L(i)}</button>`).join('')}${ctx === 'bank' ? `<button type="button" class="del" data-del="${q.n}">Xoá câu</button>` : ''}</div></div>`;
 }
 function saveParsed(){
   const r = parsed; if (!r) return;
@@ -1023,6 +1028,7 @@ let bankTab = 'nokey';
 function openBank(){ drawBank(); open('mBank'); }
 $('bBank').onclick = openBank;
 function drawBank(){
+  $('mbLock').textContent = S.owner ? 'Chế độ quản lý đang bật trên máy này: bạn sửa được đáp án, xoá câu và nhập câu mới.' : 'Chỉ người quản lý mới sửa hay xoá được đề. Lỡ mất câu hỏi thì bấm "Nạp lại bộ 300 câu có sẵn" ở dưới.';
   const ns = bankNs(), noKey = ns.filter(n => S.bank[n].a == null);
   $('mbS').textContent = ns.length ? `${ns.length} câu trong ngân hàng (câu ${ns[0]}–${ns[ns.length-1]}), ${noKey.length} câu chưa có đáp án.` : 'Ngân hàng đang trống. Bấm "Nhập câu hỏi" ở sảnh để thêm.';
   $('bankTabs').innerHTML = [['nokey', `Chưa có đáp án (${noKey.length})`], ...STAGES.map(s => [s.id, `${s.from}–${s.to}`])].map(([k, t]) => `<button type="button" data-t="${k}" class="${bankTab === k ? 'on' : ''}">${t}</button>`).join('');
@@ -1091,6 +1097,13 @@ $('whoList').addEventListener('click', e => {
       saveLocal(); renderHome(); openWho(); }); }
 });
 
+/* ================= CHẾ ĐỘ QUẢN LÝ ĐỀ ================= */
+// Mở trang với #quan-ly ở cuối địa chỉ để bật trên máy đó (chỉ để các bạn khỏi bấm nhầm, không phải bảo mật).
+function applyOwner(){ document.body.classList.toggle('owner', !!S.owner); }
+function checkOwnerHash(){ if (location.hash === '#quan-ly' && !S.owner) { S.owner = 1; saveLocal(); applyOwner(); toast('Đã bật chế độ quản lý đề trên máy này.'); } }
+addEventListener('hashchange', checkOwnerHash);
+$('bOwnerOff').onclick = () => { S.owner = 0; saveLocal(); applyOwner(); close('mBank'); toast('Đã tắt chế độ quản lý trên máy này.'); };
+
 /* ================= HOME CLICKS ================= */
 $('stages').onclick = e => { const b = e.target.closest('.pod'); if (b) openMode(b.dataset.id); };
 $('reviews').onclick = e => { const b = e.target.closest('.pod'); if (b) openMode(b.dataset.id); };
@@ -1138,7 +1151,7 @@ const hot = window.claude && window.claude.hot;
 function hotSave(){ try { hot && hot.snapshot && hot.snapshot(() => ({Q: Q && !Q.fin ? Q : null, draft: $('src').value.slice(0, 400000)})); } catch(e){} }
 function start(d){
   d = d || {};
-  loadLocal(); if (!S.seedV) seedBank(false); drawSky(); if (S.me) activate(S.me); renderHome(); if (!S.me || (Object.keys(S.users).length > 1 && !(d && d.Q))) openWho();
+  loadLocal(); if (!S.seedV) seedBank(false); applyOwner(); checkOwnerHash(); drawSky(); if (S.me) activate(S.me); renderHome(); if (!S.me || (Object.keys(S.users).length > 1 && !(d && d.Q))) openWho();
   if (d.draft) $('src').value = d.draft;
   if (d.Q && d.Q.ns) { Q = d.Q; showQuiz(); }
   initSync();
